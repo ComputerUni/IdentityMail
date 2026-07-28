@@ -157,3 +157,4 @@ C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\refint\Ide
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.pdb
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.genruntimeconfig.cache
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\ref\IdentityMailProject.dll
+C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.sourcelink.json
