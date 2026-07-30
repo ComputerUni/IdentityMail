@@ -1,0 +1,25 @@
+﻿@model SendMailDto
+
+@{
+    ViewData["Title"] = "SendMail";
+}
+
+<form method="post">
+    <div class="mt-3">
+        <label>Alıcı Mail</label>
+        <input type="text" asp-for="ReceiverMail" class="form-control" required />
+    </div>
+    <div class="mt-3">
+        <label>Konu</label>
+        <input type="text" asp-for="Subject" class="form-control" required />
+    </div>
+    <div class="mt-3">
+        <label>Mail İçeriği</label>
+        <textarea asp-for="Body" class="form-control" required rows="10"></textarea>
+    </div>
+    <div class="mt-3">
+        <span class="text-danger">@Html.ValidationSummary()</span>
+        <button class="btn btn-outline-primary">Gönder</button>
+    </div>
+</form>
+

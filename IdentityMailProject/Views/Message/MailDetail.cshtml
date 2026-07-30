@@ -1,0 +1,21 @@
+﻿@model UserMessage
+
+@{
+    ViewData["Title"] = "Mail Detay";
+}
+
+<div class="card shadow-sm mt-3">
+    <div class="card-header">
+        <h5>@Model.Subject</h5>
+    </div>
+    <div class="card-body">
+        <p><strong>Gönderen:</strong> @Model.Sender.FirstName @Model.Sender.LastName</p>
+        <p><strong>Email:</strong> @Model.Sender.Email</p>
+        <p><strong>Tarih:</strong> @Model.SendDate.ToLongDateString()</p>
+        <hr />
+        <p>@Model.Body</p>
+    </div>
+    <div class="card-footer">
+        <a asp-action="Index" class="btn btn-outline-secondary">Geri Dön</a>
+    </div>
+</div>
