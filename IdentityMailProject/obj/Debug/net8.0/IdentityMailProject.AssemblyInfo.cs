@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("IdentityMailProject")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+13a7fe265193af59d39bf7455c4a528e3e914136")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9557738f15554b0bc195676e68044bb9c7bcf5dc")]
 [assembly: System.Reflection.AssemblyProductAttribute("IdentityMailProject")]
 [assembly: System.Reflection.AssemblyTitleAttribute("IdentityMailProject")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -2,9 +2,10 @@
 
 @{
     ViewData["Title"] = "Register";
+    Layout = null;
 }
 
-<h1>Kullanıcı Kaydı</h1>
+@* <h1>Kullanıcı Kaydı</h1>
 
 <form method="post">
 
@@ -50,4 +51,349 @@
 </form>
 
 
+ *@
 
+
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Kayıt Ol | Identity Mail</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "on-error": "#690005",
+                            "on-tertiary-fixed-variant": "#004e5a",
+                            "outline": "#908fa0",
+                            "inverse-on-surface": "#283044",
+                            "on-primary": "#1000a9",
+                            "surface-variant": "#2d3449",
+                            "tertiary": "#2fd9f4",
+                            "on-primary-fixed-variant": "#2f2ebe",
+                            "secondary": "#ddb7ff",
+                            "inverse-primary": "#494bd6",
+                            "on-secondary-fixed-variant": "#6900b3",
+                            "on-surface-variant": "#c7c4d7",
+                            "tertiary-fixed-dim": "#2fd9f4",
+                            "inverse-surface": "#dae2fd",
+                            "on-background": "#dae2fd",
+                            "surface-container-high": "#222a3d",
+                            "primary-fixed-dim": "#c0c1ff",
+                            "outline-variant": "#464554",
+                            "primary-fixed": "#e1e0ff",
+                            "secondary-fixed-dim": "#ddb7ff",
+                            "on-tertiary": "#00363e",
+                            "surface-container": "#171f33",
+                            "tertiary-container": "#008395",
+                            "surface-dim": "#0b1326",
+                            "on-surface": "#dae2fd",
+                            "secondary-container": "#6f00be",
+                            "on-secondary-container": "#d6a9ff",
+                            "on-secondary": "#490080",
+                            "surface-container-highest": "#2d3449",
+                            "on-error-container": "#ffdad6",
+                            "primary": "#c0c1ff",
+                            "on-primary-fixed": "#07006c",
+                            "background": "#0b1326",
+                            "tertiary-fixed": "#a2eeff",
+                            "error": "#ffb4ab",
+                            "surface-container-lowest": "#060e20",
+                            "on-secondary-fixed": "#2c0051",
+                            "on-tertiary-fixed": "#001f25",
+                            "surface-bright": "#31394d",
+                            "surface-tint": "#c0c1ff",
+                            "secondary-fixed": "#f0dbff",
+                            "primary-container": "#8083ff",
+                            "error-container": "#93000a",
+                            "surface": "#0b1326",
+                            "on-primary-container": "#0d0096",
+                            "on-tertiary-container": "#000608",
+                            "surface-container-low": "#131b2e"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "gutter": "20px",
+                            "xs": "8px",
+                            "xl": "48px",
+                            "lg": "32px",
+                            "list-width": "400px",
+                            "sidebar-width": "280px",
+                            "sm": "16px",
+                            "base": "4px",
+                            "md": "24px"
+                        },
+                        "fontFamily": {
+                            "body-lg": ["Inter"],
+                            "label-sm": ["Geist"],
+                            "display": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "headline-md": ["Inter"],
+                            "headline-lg-mobile": ["Inter"],
+                            "body-sm": ["Inter"],
+                            "label-md": ["Geist"],
+                            "body-md": ["Inter"]
+                        },
+                        "fontSize": {
+                            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                            "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                            "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                            "headline-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                            "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                            "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                            "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                            "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                        }
+                    },
+                },
+            }
+    </script>
+    <style>
+            body {
+                background-color: #0b1326;
+                color: #dae2fd;
+                overflow-x: hidden;
+            }
+
+            .glass-panel {
+                background: rgba(23, 31, 51, 0.4);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .input-glow:focus-within {
+                box-shadow: 0 0 0 1px rgba(192, 193, 255, 0.3), 0 0 15px rgba(192, 193, 255, 0.1);
+                border-color: rgba(192, 193, 255, 0.5);
+            }
+
+            .atmospheric-glow {
+                position: absolute;
+                width: 600px;
+                height: 600px;
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(73, 75, 214, 0.15) 0%, rgba(11, 19, 38, 0) 70%);
+                filter: blur(60px);
+                z-index: -1;
+            }
+
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+                vertical-align: middle;
+            }
+    </style>
+</head>
+<body class="font-body-md text-body-md min-h-screen flex items-center justify-center p-gutter relative">
+    <!-- Atmospheric Background Effects -->
+    <div class="atmospheric-glow top-[-200px] left-[-200px]"></div>
+    <div class="atmospheric-glow bottom-[-200px] right-[-200px]"></div>
+    <!-- Main Registration Container -->
+    <main class="w-full max-w-[1100px] grid lg:grid-cols-2 gap-xl items-center relative z-10">
+        <!-- Left Side: Branding & Visuals -->
+        <div class="hidden lg:flex flex-col justify-center space-y-lg px-lg">
+            <header class="space-y-sm">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">mail</span>
+                    <h1 class="font-display text-headline-lg font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        Identity Mail
+                    </h1>
+                </div>
+                <h2 class="font-headline-lg text-on-surface leading-tight">
+                    Odaklı zihinler için akıllı iletişim.
+                </h2>
+                <p class="text-on-surface-variant text-body-lg max-w-md">
+                    Netliği, gizliliği ve verimliliği ön planda tutan profesyonellerin tercih ettiği platforma katılın.
+                </p>
+            </header>
+            <!-- Feature Showcase Bento-ish Cards -->
+            <div class="grid grid-cols-2 gap-sm pt-md">
+                <div class="glass-panel p-md rounded-xl space-y-base hover:bg-white/5 transition-all">
+                    <span class="material-symbols-outlined text-tertiary">lock</span>
+                    <p class="font-label-md text-on-surface">Uçtan Uca Şifreleme</p>
+                    <p class="text-xs text-on-surface-variant">Gizliliğiniz her zaman güvende.</p>
+                </div>
+                <div class="glass-panel p-md rounded-xl space-y-base hover:bg-white/5 transition-all">
+                    <span class="material-symbols-outlined text-secondary">auto_awesome</span>
+                    <p class="font-label-md text-on-surface">Akıllı Gelen Kutusu</p>
+                    <p class="text-xs text-on-surface-variant">Mesajlarınız otomatik olarak düzenlenir.</p>
+                </div>
+            </div>
+            <!-- Footer Branding -->
+            @*             <div class="pt-xl flex items-center gap-md opacity-40">
+                <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-outline-variant"></div>
+                <p class="font-label-sm uppercase tracking-widest text-outline">Established MMXXIV</p>
+            </div> *@
+        </div>
+        <!-- Right Side: Registration Form -->
+        <div class="w-full">
+            <div class="glass-panel p-lg md:p-xl rounded-2xl shadow-2xl relative overflow-hidden">
+                <!-- Subtle Gradient Accent at the top -->
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-secondary to-tertiary"></div>
+                <div class="mb-lg text-center lg:text-left">
+                    <div class="lg:hidden flex items-center justify-center gap-sm mb-md">
+                        <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">mail</span>
+                        <span class="font-display text-headline-md font-bold text-primary">Identity Mail</span>
+                    </div>
+                    <h3 class="font-headline-md text-on-surface mb-base">Hesap Oluştur</h3>
+                    <p class="text-body-sm text-on-surface-variant">Bugün hesabınızı oluşturun ve farkı hissedin.</p>
+                </div>
+                <form class="space-y-md" method="post">
+                    <!-- Full Name -->
+                    <div class="grid md:grid-cols-2 gap-md">
+                        <div class="space-y-base">
+                            <label class="font-label-md text-on-surface-variant ml-1" for="fullname">Ad</label>
+                            <div class="relative group input-glow border border-outline-variant bg-surface-container-lowest rounded-lg transition-all">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">person</span>
+                                <input class="w-full bg-transparent border-none py-3 pl-11 pr-4 text-on-surface placeholder:text-outline/50 focus:ring-0 font-body-md" id="fullname" asp-for="FirstName" placeholder="Ahmet" type="text" />
+                            </div>
+                        </div>
+                        <div class="space-y-base">
+                            <label class="font-label-md text-on-surface-variant ml-1" for="fullname">Soyad</label>
+                            <div class="relative group input-glow border border-outline-variant bg-surface-container-lowest rounded-lg transition-all">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">person</span>
+                                <input class="w-full bg-transparent border-none py-3 pl-11 pr-4 text-on-surface placeholder:text-outline/50 focus:ring-0 font-body-md" id="fullname" asp-for="LastName" placeholder="Yılmaz" type="text" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-base">
+                        <label class="font-label-md text-on-surface-variant ml-1" for="fullname">Kullanıcı Adı</label>
+                        <div class="relative group input-glow border border-outline-variant bg-surface-container-lowest rounded-lg transition-all">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">person</span>
+                            <input class="w-full bg-transparent border-none py-3 pl-11 pr-4 text-on-surface placeholder:text-outline/50 focus:ring-0 font-body-md" id="fullname" asp-for="UserName" placeholder="ahmetyilmaz" type="text" />
+                        </div>
+                    </div>
+                    <!-- Email Address -->
+                    <div class="space-y-base">
+                        <label class="font-label-md text-on-surface-variant ml-1" for="email">Email Adresi</label>
+                        <div class="relative group input-glow border border-outline-variant bg-surface-container-lowest rounded-lg transition-all">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">alternate_email</span>
+                            <input class="w-full bg-transparent border-none py-3 pl-11 pr-4 text-on-surface placeholder:text-outline/50 focus:ring-0 font-body-md" id="email" asp-for="Email" placeholder="name@workspace.com" type="email" />
+                        </div>
+                    </div>
+                    <!-- Password Section -->
+                    <div class="grid md:grid-cols-2 gap-md">
+                        <!-- Password -->
+                        <div class="space-y-base">
+                            <label class="font-label-md text-on-surface-variant ml-1" for="password">Şifre</label>
+                            <div class="relative group input-glow border border-outline-variant bg-surface-container-lowest rounded-lg transition-all">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock</span>
+                                <input class="w-full bg-transparent border-none py-3 pl-11 pr-4 text-on-surface placeholder:text-outline/50 focus:ring-0 font-body-md" id="password" asp-for="Password" placeholder="••••••••" type="password" />
+                            </div>
+                        </div>
+                        <!-- Confirm Password -->
+                        <div class="space-y-base">
+                            <label class="font-label-md text-on-surface-variant ml-1" for="confirm_password">Şifre Tekrar</label>
+                            <div class="relative group input-glow border border-outline-variant bg-surface-container-lowest rounded-lg transition-all">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">verified_user</span>
+                                <input class="w-full bg-transparent border-none py-3 pl-11 pr-4 text-on-surface placeholder:text-outline/50 focus:ring-0 font-body-md" id="confirm_password" asp-for="ConfirmPassword" placeholder="••••••••" type="password" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Terms Checkbox -->
+                    <div class="flex items-start gap-sm pt-xs">
+                        <input class="mt-1 rounded border-outline-variant bg-surface-container-lowest text-primary focus:ring-primary focus:ring-offset-background" id="terms" type="checkbox" />
+                        <label class="text-body-sm text-on-surface-variant" for="terms">
+                            <a href="#">Kullanım Şartları</a> ve <a href="#">Gizlilik Politikası</a>'nı kabul ediyorum.
+                        </label>
+                    </div>
+                    <!-- Action Buttons -->
+                    <span class="text-error text-body-sm">@Html.ValidationSummary()</span>
+                    <div class="pt-sm space-y-md">
+                        <button class="w-full py-4 bg-gradient-to-r from-primary to-secondary text-on-primary font-bold rounded-lg shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-sm" type="submit">
+                            Hesap Oluştur
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+
+                    </div>
+                </form>
+                <footer class="mt-xl text-center">
+                    <p class="text-on-surface-variant text-body-sm">
+                        Zaten Hesabın Var mı?
+                        <a class="text-primary font-bold hover:underline ml-1" href="/Auth/Login">Giriş Yap</a>
+                    </p>
+                </footer>
+            </div>
+        </div>
+    </main>
+    <!-- Visual Polish: Floating Particles (JS) -->
+    <canvas class="fixed inset-0 pointer-events-none z-0 opacity-20" id="particleCanvas"></canvas>
+    <script>
+            // Micro-interaction for input fields and atmospheric particle effect
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 1.5 + 0.5;
+                    this.speedX = Math.random() * 0.2 - 0.1;
+                    this.speedY = Math.random() * 0.2 - 0.1;
+                    this.life = Math.random() * 1000;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                        this.reset();
+                    }
+                }
+                draw() {
+                    ctx.fillStyle = '#c0c1ff';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function init() {
+                resize();
+                for (let i = 0; i < 50; i++) {
+                    particles.push(new Particle());
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            init();
+            animate();
+
+            // Button hover sound effect simulation / scale
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    // Potential sound trigger here
+                });
+            });
+    </script>
+</body></html>

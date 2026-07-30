@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | Midnight Mail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#004e5a",
+                    "outline": "#908fa0",
+                    "inverse-on-surface": "#283044",
+                    "on-primary": "#1000a9",
+                    "surface-variant": "#2d3449",
+                    "tertiary": "#2fd9f4",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary": "#ddb7ff",
+                    "inverse-primary": "#494bd6",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "on-surface-variant": "#c7c4d7",
+                    "tertiary-fixed-dim": "#2fd9f4",
+                    "inverse-surface": "#dae2fd",
+                    "on-background": "#dae2fd",
+                    "surface-container-high": "#222a3d",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "outline-variant": "#464554",
+                    "primary-fixed": "#e1e0ff",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "on-tertiary": "#00363e",
+                    "surface-container": "#171f33",
+                    "tertiary-container": "#008395",
+                    "surface-dim": "#0b1326",
+                    "on-surface": "#dae2fd",
+                    "secondary-container": "#6f00be",
+                    "on-secondary-container": "#d6a9ff",
+                    "on-secondary": "#490080",
+                    "surface-container-highest": "#2d3449",
+                    "on-error-container": "#ffdad6",
+                    "primary": "#c0c1ff",
+                    "on-primary-fixed": "#07006c",
+                    "background": "#0b1326",
+                    "tertiary-fixed": "#a2eeff",
+                    "error": "#ffb4ab",
+                    "surface-container-lowest": "#060e20",
+                    "on-secondary-fixed": "#2c0051",
+                    "on-tertiary-fixed": "#001f25",
+                    "surface-bright": "#31394d",
+                    "surface-tint": "#c0c1ff",
+                    "secondary-fixed": "#f0dbff",
+                    "primary-container": "#8083ff",
+                    "error-container": "#93000a",
+                    "surface": "#0b1326",
+                    "on-primary-container": "#0d0096",
+                    "on-tertiary-container": "#000608",
+                    "surface-container-low": "#131b2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "20px",
+                    "xs": "8px",
+                    "xl": "48px",
+                    "lg": "32px",
+                    "list-width": "400px",
+                    "sidebar-width": "280px",
+                    "sm": "16px",
+                    "base": "4px",
+                    "md": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Geist"],
+                    "display": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Geist"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .glass-card {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .atmospheric-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 30%, rgba(192, 193, 255, 0.08) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(221, 183, 255, 0.08) 0%, transparent 40%);
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(192, 193, 255, 0.15);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Input field inner glow on focus */
+        .input-focus-glow:focus {
+            box-shadow: inset 0 0 8px rgba(192, 193, 255, 0.2), 0 0 0 2px rgba(192, 193, 255, 0.1);
+            outline: none;
+        }
+
+        .brand-gradient {
+            background: linear-gradient(to right, #c0c1ff, #ddb7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen font-body-md text-on-surface">
+<!-- Atmospheric Background Layers -->
+<div class="atmospheric-bg"></div>
+<div class="absolute inset-0 z-[-2] overflow-hidden">
+<div class="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] bg-primary/10 blur-[120px] rounded-full animate-pulse"></div>
+<div class="absolute -bottom-[10%] -right-[10%] w-[50%] h-[50%] bg-secondary/10 blur-[120px] rounded-full animate-pulse" style="animation-delay: 2s;"></div>
+</div>
+<main class="relative z-10 w-full max-w-[440px] px-gutter">
+<!-- Logo / Brand Section -->
+<div class="text-center mb-lg">
+<h1 class="font-display text-headline-lg brand-gradient mb-base">Midnight Mail</h1>
+<p class="font-body-sm text-on-surface-variant">Precision communication for the focused professional.</p>
+</div>
+<!-- Login Card -->
+<div class="glass-card rounded-xl p-xl flex flex-col gap-md">
+<div class="space-y-base">
+<h2 class="font-headline-md text-on-surface">Welcome back</h2>
+<p class="font-body-sm text-on-surface-variant">Please enter your details to sign in.</p>
+</div>
+<form class="flex flex-col gap-sm" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="flex flex-col gap-base">
+<label class="font-label-md text-on-surface-variant ml-1" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded-lg py-3 pl-12 pr-4 font-body-md input-focus-glow transition-all placeholder:text-on-surface-variant/40" id="email" placeholder="name@workspace.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-base">
+<div class="flex justify-between items-center px-1">
+<label class="font-label-md text-on-surface-variant" for="password">Password</label>
+<a class="font-label-sm text-primary hover:text-secondary transition-colors" href="#">Forgot?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded-lg py-3 pl-12 pr-4 font-body-md input-focus-glow transition-all placeholder:text-on-surface-variant/40" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<label class="flex items-center gap-2 cursor-pointer w-fit py-1">
+<input class="w-4 h-4 rounded border-outline-variant bg-surface-container-lowest text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="font-label-sm text-on-surface-variant select-none">Remember me for 30 days</span>
+</label>
+<!-- CTA Button -->
+<button class="mt-base bg-gradient-to-r from-primary to-secondary text-on-primary font-body-md font-bold py-4 rounded-lg active:scale-[0.98] transition-all hover:brightness-110 glow-effect" type="submit">
+                    Sign in to Inbox
+                </button>
+</form>
+<!-- Social Login / Alternative -->
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-outline-variant/30"></div>
+<span class="flex-shrink mx-4 font-label-sm text-on-surface-variant/60">or continue with</span>
+<div class="flex-grow border-t border-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<button class="flex items-center justify-center gap-2 py-3 border border-outline-variant rounded-lg hover:bg-white/5 transition-colors group">
+<div class="w-5 h-5 flex items-center justify-center">
+<svg height="18" viewbox="0 0 18 18" width="18"><path d="M17.64 9.2c0-.63-.06-1.25-.16-1.84H9v3.49h4.84a4.14 4.14 0 0 1-1.8 2.71v2.26h2.91c1.71-1.58 2.69-3.9 2.69-6.62z" fill="#4285F4"></path><path d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.91-2.26c-.8.54-1.83.85-3.05.85-2.34 0-4.32-1.58-5.03-3.71H.95v2.34A8.997 8.997 0 0 0 9 18z" fill="#34A853"></path><path d="M3.97 10.71a5.41 5.41 0 0 1 0-3.42V4.95H.95a8.997 8.997 0 0 0 0 8.1l3.02-2.34z" fill="#FBBC05"></path><path d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.47.89 11.43 0 9 0 5.48 0 2.44 2.02.95 4.95l3.02 2.34c.71-2.13 2.69-3.71 5.03-3.71z" fill="#EA4335"></path></svg>
+</div>
+<span class="font-label-sm text-on-surface group-hover:text-primary transition-colors">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-3 border border-outline-variant rounded-lg hover:bg-white/5 transition-colors group">
+<span class="material-symbols-outlined text-[20px] text-on-surface">file_download</span>
+<span class="font-label-sm text-on-surface group-hover:text-primary transition-colors">Apple</span>
+</button>
+</div>
+</div>
+<!-- Footer Link -->
+<p class="text-center mt-lg font-body-sm text-on-surface-variant">
+            Don't have an account? 
+            <a class="text-primary font-bold hover:underline hover:text-secondary transition-all" href="#">Sign up for free</a>
+</p>
+</main>
+<!-- Micro-interaction script for atmospheric mouse effect -->
+<script>
+        const body = document.querySelector('body');
+        const bg = document.querySelector('.atmospheric-bg');
+
+        window.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            const moveX = (x - 0.5) * 30;
+            const moveY = (y - 0.5) * 30;
+            
+            bg.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+
+        // Simple button active state visual
+        const primaryBtn = document.querySelector('button[type="submit"]');
+        primaryBtn.addEventListener('mousedown', () => {
+            primaryBtn.style.transform = 'scale(0.97)';
+        });
+        primaryBtn.addEventListener('mouseup', () => {
+            primaryBtn.style.transform = 'scale(1)';
+        });
+    </script>
+</body></html>

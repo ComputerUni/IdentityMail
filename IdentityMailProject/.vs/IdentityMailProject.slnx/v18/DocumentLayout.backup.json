@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\wwwroot\\stitch_darkflow_mail_system\\stitch_darkflow_mail_system\\giri_yap_midnight_mail\\code.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:wwwroot\\stitch_darkflow_mail_system\\stitch_darkflow_mail_system\\giri_yap_midnight_mail\\code.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\views\\message\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:views\\message\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -47,10 +55,6 @@
       "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\views\\auth\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:views\\auth\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -74,7 +78,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 705,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Bookmark",
@@ -95,32 +99,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "MailDetail.cshtml",
-              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Message\\MailDetail.cshtml",
-              "RelativeDocumentMoniker": "Views\\Message\\MailDetail.cshtml",
-              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Message\\MailDetail.cshtml",
-              "RelativeToolTip": "Views\\Message\\MailDetail.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-30T18:33:33.508Z",
+              "Title": "code.html",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\wwwroot\\stitch_darkflow_mail_system\\stitch_darkflow_mail_system\\giri_yap_midnight_mail\\code.html",
+              "RelativeDocumentMoniker": "wwwroot\\stitch_darkflow_mail_system\\stitch_darkflow_mail_system\\giri_yap_midnight_mail\\code.html",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\wwwroot\\stitch_darkflow_mail_system\\stitch_darkflow_mail_system\\giri_yap_midnight_mail\\code.html",
+              "RelativeToolTip": "wwwroot\\stitch_darkflow_mail_system\\stitch_darkflow_mail_system\\giri_yap_midnight_mail\\code.html",
+              "ViewState": "AgIAAN8AAAAAAAAAAAAYwP8AAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-07-30T20:50:03.746Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "SendMail.cshtml",
-              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Message\\SendMail.cshtml",
-              "RelativeDocumentMoniker": "Views\\Message\\SendMail.cshtml",
-              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Message\\SendMail.cshtml",
-              "RelativeToolTip": "Views\\Message\\SendMail.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-30T17:51:31.212Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "SendMailDto.cs",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\DTOs\\UserMessageDtos\\SendMailDto.cs",
               "RelativeDocumentMoniker": "DTOs\\UserMessageDtos\\SendMailDto.cs",
@@ -128,12 +119,11 @@
               "RelativeToolTip": "DTOs\\UserMessageDtos\\SendMailDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-30T17:39:49.653Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-30T17:39:49.653Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Context\\AppDbContext.cs",
               "RelativeDocumentMoniker": "Context\\AppDbContext.cs",
@@ -141,12 +131,11 @@
               "RelativeToolTip": "Context\\AppDbContext.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-30T17:24:26.347Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-30T17:24:26.347Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "AppUser.cs",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Entities\\AppUser.cs",
               "RelativeDocumentMoniker": "Entities\\AppUser.cs",
@@ -154,25 +143,49 @@
               "RelativeToolTip": "Entities\\AppUser.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-30T17:10:53.329Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-30T17:10:53.329Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Auth\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Auth\\Login.cshtml",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Auth\\Login.cshtml",
+              "RelativeToolTip": "Views\\Auth\\Login.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACwAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-28T18:38:23.805Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SendMail.cshtml",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Message\\SendMail.cshtml",
+              "RelativeDocumentMoniker": "Views\\Message\\SendMail.cshtml",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Message\\SendMail.cshtml",
+              "RelativeToolTip": "Views\\Message\\SendMail.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-30T17:51:31.212Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Message\\Index.cshtml",
               "RelativeDocumentMoniker": "Views\\Message\\Index.cshtml",
               "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Message\\Index.cshtml",
               "RelativeToolTip": "Views\\Message\\Index.cshtml",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAYwBIAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAYwBwAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-07-28T19:08:02.771Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "MessageController.cs",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Controllers\\MessageController.cs",
               "RelativeDocumentMoniker": "Controllers\\MessageController.cs",
@@ -180,12 +193,11 @@
               "RelativeToolTip": "Controllers\\MessageController.cs",
               "ViewState": "AgIAABoAAAAAAAAAAAAQwDwAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-28T19:07:51.083Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-28T19:07:51.083Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 12,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -197,7 +209,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
+              "Title": "MailDetail.cshtml",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Message\\MailDetail.cshtml",
+              "RelativeDocumentMoniker": "Views\\Message\\MailDetail.cshtml",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Message\\MailDetail.cshtml",
+              "RelativeToolTip": "Views\\Message\\MailDetail.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-30T18:33:33.508Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "_ViewImports.cshtml",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\_ViewImports.cshtml",
               "RelativeDocumentMoniker": "Views\\_ViewImports.cshtml",
@@ -205,12 +229,11 @@
               "RelativeToolTip": "Views\\_ViewImports.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-28T17:33:08.718Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-28T17:33:08.718Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "LoginDto.cs",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\DTOs\\UserDtos\\LoginDto.cs",
               "RelativeDocumentMoniker": "DTOs\\UserDtos\\LoginDto.cs",
@@ -222,7 +245,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
@@ -230,24 +253,11 @@
               "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAowBcAAAB3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-28T18:48:23.729Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-28T18:48:23.729Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Auth\\Login.cshtml",
-              "RelativeDocumentMoniker": "Views\\Auth\\Login.cshtml",
-              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Auth\\Login.cshtml",
-              "RelativeToolTip": "Views\\Auth\\Login.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-28T18:38:23.805Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "CustomErrorDescriber.cs",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\CustomValidation\\CustomErrorDescriber.cs",
               "RelativeDocumentMoniker": "CustomValidation\\CustomErrorDescriber.cs",
@@ -259,7 +269,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "AuthController.cs",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
@@ -271,7 +281,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "Register.cshtml",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Auth\\Register.cshtml",
               "RelativeDocumentMoniker": "Views\\Auth\\Register.cshtml",
@@ -283,7 +293,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "RegisterDto.cs",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\DTOs\\UserDtos\\RegisterDto.cs",
               "RelativeDocumentMoniker": "DTOs\\UserDtos\\RegisterDto.cs",

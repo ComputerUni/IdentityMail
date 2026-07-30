@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Midnight Mail | View Message</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(192, 193, 255, 0.15);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#004e5a",
+                        "outline": "#908fa0",
+                        "inverse-on-surface": "#283044",
+                        "on-primary": "#1000a9",
+                        "surface-variant": "#2d3449",
+                        "tertiary": "#2fd9f4",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "secondary": "#ddb7ff",
+                        "inverse-primary": "#494bd6",
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "on-surface-variant": "#c7c4d7",
+                        "tertiary-fixed-dim": "#2fd9f4",
+                        "inverse-surface": "#dae2fd",
+                        "on-background": "#dae2fd",
+                        "surface-container-high": "#222a3d",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "outline-variant": "#464554",
+                        "primary-fixed": "#e1e0ff",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "on-tertiary": "#00363e",
+                        "surface-container": "#171f33",
+                        "tertiary-container": "#008395",
+                        "surface-dim": "#0b1326",
+                        "on-surface": "#dae2fd",
+                        "secondary-container": "#6f00be",
+                        "on-secondary-container": "#d6a9ff",
+                        "on-secondary": "#490080",
+                        "surface-container-highest": "#2d3449",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#c0c1ff",
+                        "on-primary-fixed": "#07006c",
+                        "background": "#0b1326",
+                        "tertiary-fixed": "#a2eeff",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#060e20",
+                        "on-secondary-fixed": "#2c0051",
+                        "on-tertiary-fixed": "#001f25",
+                        "surface-bright": "#31394d",
+                        "surface-tint": "#c0c1ff",
+                        "secondary-fixed": "#f0dbff",
+                        "primary-container": "#8083ff",
+                        "error-container": "#93000a",
+                        "surface": "#0b1326",
+                        "on-primary-container": "#0d0096",
+                        "on-tertiary-container": "#000608",
+                        "surface-container-low": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "xs": "8px",
+                        "xl": "48px",
+                        "lg": "32px",
+                        "list-width": "400px",
+                        "sidebar-width": "280px",
+                        "sm": "16px",
+                        "base": "4px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Geist"],
+                        "display": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Geist"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen flex">
+<!-- SideNavBar (Authority: JSON & Style Guidance) -->
+<nav class="fixed left-0 top-0 h-full w-[280px] z-40 flex flex-col pt-20 pb-8 bg-surface-container/60 backdrop-blur-2xl border-r border-white/10 shadow-xl hidden md:flex">
+<div class="px-6 mb-8">
+<h1 class="font-display text-headline-md font-bold text-primary mb-1">Workspace</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Pro Plan</p>
+</div>
+<div class="px-3 flex-grow space-y-1">
+<button class="w-full bg-gradient-to-r from-primary to-secondary text-on-primary rounded-xl py-3 px-4 flex items-center justify-center gap-2 mb-6 font-bold active:scale-95 transition-transform">
+<span class="material-symbols-outlined">edit</span>
+                Compose
+            </button>
+<!-- Nav Links -->
+<a class="bg-gradient-to-r from-primary/20 to-secondary/10 text-primary border-l-4 border-primary px-4 py-3 flex items-center gap-3 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inbox</span>
+<span class="font-label-md text-label-md">Inbox</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-white/5 px-4 py-3 flex items-center gap-3 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">send</span>
+<span class="font-label-md text-label-md">Sent</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-white/5 px-4 py-3 flex items-center gap-3 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">delete</span>
+<span class="font-label-md text-label-md">Trash</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-white/5 px-4 py-3 flex items-center gap-3 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">draft</span>
+<span class="font-label-md text-label-md">Drafts</span>
+</a>
+</div>
+<div class="px-3 pt-4 border-t border-white/5 space-y-1">
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-white/5 px-4 py-3 flex items-center gap-3 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">archive</span>
+<span class="font-label-md text-label-md">Archive</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-white/5 px-4 py-3 flex items-center gap-3 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">report</span>
+<span class="font-label-md text-label-md">Spam</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar (Authority: JSON & Style Guidance) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+</div>
+<span class="font-display text-headline-md font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Midnight Mail</span>
+</div>
+<div class="hidden md:flex items-center bg-surface-container-low border border-white/5 rounded-full px-4 py-1.5 w-1/3">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-on-surface-variant/40" placeholder="Search correspondence..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-white/5 p-2 rounded-full transition-colors">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-white/5 p-2 rounded-full transition-colors">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/30">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a professional woman with a calm expression, wearing modern glasses and a dark blazer. The lighting is soft and cinematic, with deep blue and indigo shadows that reflect a high-end productivity app's midnight aesthetic. Professional photography style with a shallow depth of field against a dark, minimalist studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi5mA4rwcOLRBuS-JojqJxvAnQT0l9cIRGAxvewn7dzjNOHaJxKUzVrpVtJCdb3X7_J8B28NVNrK64M17gXCP9E2oAlqLd8XYBuTlW0VtZGYYfSZg4Ustb5tmGzCurP0E8KyurCbEegehlv4GpR3AZeqYrX8ix-hdbH3x3hMM5LWP6KXL9CYhWnLRQbs2XZ_pGXs7_n8pYAgWy7RFX6TyhHpaRR5gfstGvmJkyr5d1-WEp1vdHDORLSw"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow pt-16 md:pl-[280px] h-screen flex">
+<!-- Message List (Middle Pane) -->
+<section class="hidden lg:flex flex-col w-[400px] border-r border-white/10 bg-surface-container-lowest overflow-y-auto custom-scrollbar">
+<div class="p-6 sticky top-0 bg-surface-container-lowest/80 backdrop-blur-md z-10">
+<h2 class="font-headline-md text-headline-md text-on-surface">Inbox</h2>
+</div>
+<!-- Mail Cards -->
+<div class="space-y-px">
+<!-- Active Card -->
+<div class="p-4 bg-primary/5 border-l-4 border-primary cursor-pointer active-glow transition-all">
+<div class="flex justify-between items-start mb-1">
+<span class="font-bold text-primary text-body-sm">Alex Rivera</span>
+<span class="text-xs text-on-surface-variant opacity-60">10:24 AM</span>
+</div>
+<div class="text-body-sm font-semibold mb-1 truncate">Project Zenith: Design System Update</div>
+<p class="text-xs text-on-surface-variant line-clamp-2">Hey team, I've just uploaded the latest glassmorphism tokens for the Midnight Mail UI project...</p>
+</div>
+<!-- Unread Card -->
+<div class="p-4 hover:bg-white/5 cursor-pointer transition-all relative">
+<div class="absolute left-1 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(221,183,255,0.6)]"></div>
+<div class="flex justify-between items-start mb-1 pl-4">
+<span class="font-bold text-on-surface text-body-sm">Marcus Chen</span>
+<span class="text-xs text-on-surface-variant opacity-60">09:15 AM</span>
+</div>
+<div class="text-body-sm font-semibold mb-1 truncate pl-4">Quarterly Roadmap Proposal</div>
+<p class="text-xs text-on-surface-variant line-clamp-2 pl-4">Please take a look at the attached PDF regarding our Q3 focus on atmospheric shaders...</p>
+</div>
+<!-- Regular Cards -->
+<div class="p-4 hover:bg-white/5 cursor-pointer transition-all">
+<div class="flex justify-between items-start mb-1">
+<span class="font-medium text-on-surface-variant text-body-sm">Clara Oswald</span>
+<span class="text-xs text-on-surface-variant opacity-60">Yesterday</span>
+</div>
+<div class="text-body-sm mb-1 truncate">Feedback on the new sidebar architecture</div>
+<p class="text-xs text-on-surface-variant line-clamp-2">The 280px width feels just right for the desktop experience. The transition states are...</p>
+</div>
+<div class="p-4 hover:bg-white/5 cursor-pointer transition-all">
+<div class="flex justify-between items-start mb-1">
+<span class="font-medium text-on-surface-variant text-body-sm">Vector Lab</span>
+<span class="text-xs text-on-surface-variant opacity-60">Yesterday</span>
+</div>
+<div class="text-body-sm mb-1 truncate">New Icon Pack Available</div>
+<p class="text-xs text-on-surface-variant line-clamp-2">We've released 50 new thin-stroke icons that would look incredible in your next...</p>
+</div>
+</div>
+</section>
+<!-- Reading Pane (Authority: Layout & Spacing) -->
+<section class="flex-grow flex flex-col bg-surface overflow-hidden">
+<!-- Mail Toolbar -->
+<div class="h-14 px-6 border-b border-white/5 flex items-center justify-between glass-effect">
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-white/5 rounded-full transition-colors flex items-center justify-center lg:hidden">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+</button>
+<button class="p-2 hover:bg-white/5 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">archive</span>
+</button>
+<button class="p-2 hover:bg-white/5 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-error">delete</span>
+</button>
+<div class="w-px h-6 bg-white/10 mx-2"></div>
+<button class="p-2 hover:bg-white/5 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">label</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-1.5 rounded-full border border-primary/20 text-primary text-label-md font-medium hover:bg-primary/5 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">reply</span>
+                        Reply
+                    </button>
+<button class="p-2 hover:bg-white/5 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Email Content -->
+<div class="flex-grow overflow-y-auto custom-scrollbar p-6 md:p-10 lg:p-14">
+<div class="max-w-3xl mx-auto">
+<header class="mb-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="px-3 py-1 rounded-full bg-tertiary/10 text-tertiary text-[10px] font-bold uppercase tracking-wider">Project Zenith</span>
+<span class="px-3 py-1 rounded-full bg-secondary/10 text-secondary text-[10px] font-bold uppercase tracking-wider">Priority</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6 leading-tight">Project Zenith: Design System Update &amp; Glassmorphism Implementation</h2>
+<div class="flex items-center justify-between p-4 rounded-2xl bg-surface-container-low border border-white/5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young creative designer with a focused and intelligent expression. He has short styled hair and is wearing a minimalist tech-inspired charcoal grey turtleneck. The lighting is dramatic and moody, utilizing deep indigo tones and a subtle rim light that highlights his silhouette. The background is a blurred, dark architectural space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoLZFWMaIgQ9hqAQpwnEiFrw89mxTZldllDnV4T5TNryZyHuvPDfm815nGnigN7mrlvGV_c8-jVdfeNFufi7jI-WmDz3qJvZkdhJYXbwfEwWEzgVh2coafQJs1iwJZyPH-WxxzPeW_wIayjc780WbeMwt92Tc3OfHhcL64TJiUK6P2pD4hNhPLdjnWWyxJGXSr5DUUozzJZ5Mwn7si6NGGTzNiA_fT2YIpXh5CAlvAMvzhLSYRug9hAQ"/>
+</div>
+<div>
+<div class="font-bold text-on-surface">Alex Rivera <span class="font-normal text-on-surface-variant text-sm ml-2">&lt;alex.r@midnight.design&gt;</span></div>
+<div class="text-xs text-on-surface-variant">to me, Engineering Team</div>
+</div>
+</div>
+<div class="text-right hidden sm:block">
+<div class="text-xs text-on-surface-variant mb-1">Oct 12, 2023</div>
+<div class="text-xs text-on-surface-variant font-medium">10:24 AM (2 hours ago)</div>
+</div>
+</div>
+</header>
+<!-- Email Body -->
+<article class="font-body-lg text-body-lg text-on-surface/90 space-y-6 leading-relaxed">
+<p>Hi team,</p>
+<p>I've just finalized the latest iteration of the <strong>Midnight Mail</strong> design tokens. After extensive testing, we've decided to lean further into the glassmorphic aesthetic to better reflect our brand's "Midnight" identity.</p>
+<p>Key updates include:</p>
+<ul class="list-disc pl-6 space-y-3 text-on-surface-variant">
+<li>Standardizing the background blur at <code class="bg-white/5 px-2 py-0.5 rounded text-secondary">20px</code> for all primary navigation components.</li>
+<li>Introducing a <code class="bg-white/5 px-2 py-0.5 rounded text-secondary">1px</code> internal border at <code class="bg-white/5 px-2 py-0.5 rounded text-secondary">10% opacity</code> to define edges without adding visual weight.</li>
+<li>New typography hierarchy using <span class="text-primary font-bold">Inter</span> for displays and <span class="text-tertiary font-bold">Geist</span> for functional labels.</li>
+</ul>
+<div class="my-8 rounded-2xl overflow-hidden border border-white/10 bg-surface-container-high p-1">
+<div class="bg-cover bg-center w-full h-64 rounded-xl" data-alt="A sophisticated UI design showcase displaying a dark-themed mobile application with glowing indigo and violet accents. The screen features sleek message cards with soft translucency, vibrant notification dots, and elegant linear icons. The atmosphere is high-tech, calm, and professional, rendered with a shallow depth of field and soft atmospheric glow." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDMwOLjyZly9X3jmiS-bgIshhmEAkPKVbpnHjRcKC_Hcgklltyyzz4uxI3FPMBFfAvgtKUCr4eVNGr0aMWanpPgsin4SKqAzTOEhu0VCpxESBmCLd0QpFFfjLUGSpWgVZaLSi3_iuN8lwkdwbrN2fuWY6mWg-oIkNDZnEM9xEFD-RrlC8xsn-lz0eTtwka09z07NiehjPjAFoeCx2IrYxZ48OuTvnEXgfreEbA-rZxA-rnC_k-j1x3LUA')"></div>
+</div>
+<p>The goal is to reduce eye strain while maintaining a high-end, premium feel. I've attached the Figma file with the updated color palette—please focus on the "Atmospheric Shaders" section for the background transitions.</p>
+<p>Looking forward to your feedback on the interaction states.</p>
+<p>Best regards,<br/><span class="font-bold text-primary">Alex Rivera</span><br/><span class="text-sm text-on-surface-variant">Lead Product Designer, Midnight Mail</span></p>
+</article>
+<!-- Attachments -->
+<div class="mt-12 pt-8 border-t border-white/5">
+<h4 class="text-label-md font-bold text-on-surface-variant uppercase tracking-widest mb-4">Attachments (2)</h4>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container hover:bg-surface-container-highest border border-white/5 transition-all cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-grow min-w-0">
+<div class="text-sm font-medium truncate">Zenith_Design_Spec.pdf</div>
+<div class="text-xs text-on-surface-variant">4.2 MB</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-on-surface">download</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container hover:bg-surface-container-highest border border-white/5 transition-all cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">image</span>
+</div>
+<div class="flex-grow min-w-0">
+<div class="text-sm font-medium truncate">Style_Guide_V2.png</div>
+<div class="text-xs text-on-surface-variant">12.8 MB</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-on-surface">download</span>
+</div>
+</div>
+</div>
+<!-- Quick Reply Section -->
+<div class="mt-12 p-6 rounded-2xl bg-surface-container-low border border-white/5">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/30">
+<img class="w-full h-full object-cover" data-alt="A detailed professional headshot for a user profile avatar. The subject is a person with a professional, friendly demeanor. The lighting is cool-toned with soft indigo highlights, fitting the midnight aesthetic of a high-end application. High resolution, professional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-JuDb5VaaOBjiCouyYnDbooC5nrZbX-j2y_Un4JXrbOjwKT6DFOhwerWnRptUvSIV8HNciWx_9PIatM42ghVAYYv2XOL0OO01Dnrhdy4jpXobduJuYs8bk9PM1ICC8n8AeDldByIYOcYBkNEQTTyPiOeyj8gWQnlAIZCXZXrAeCGJUyJwTdzM6Am2kctW6A3uf54oO2RD_Wzjwy7iTkJG7PhbS78_vSc0W5XDu6dl8pJXV12_Syzykg"/>
+</div>
+<span class="text-on-surface-variant text-sm font-medium">Click here to <span class="text-primary hover:underline cursor-pointer">Reply</span> or <span class="text-primary hover:underline cursor-pointer">Forward</span></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Mobile FAB for Compose (Style Guidance) -->
+<button class="md:hidden fixed right-6 bottom-6 w-14 h-14 rounded-full bg-gradient-to-r from-primary to-secondary text-on-primary shadow-xl flex items-center justify-center active:scale-90 transition-transform z-50">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<script>
+        // Simple micro-interaction for mail cards
+        document.querySelectorAll('section[class*="lg:flex"] > div > div').forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove active states
+                document.querySelectorAll('section[class*="lg:flex"] > div > div').forEach(c => {
+                    c.classList.remove('bg-primary/5', 'border-l-4', 'border-primary', 'active-glow');
+                });
+                // Add to clicked
+                card.classList.add('bg-primary/5', 'border-l-4', 'border-primary', 'active-glow');
+            });
+        });
+    </script>
+</body></html>
