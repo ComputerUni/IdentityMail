@@ -42,241 +42,285 @@
 </div>
  *@
 
-<!DOCTYPE html>
 
-<html class="dark" lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Login | Identity Mail</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
-    <script id="tailwind-config">
-            tailwind.config = {
-                darkMode: "class",
-                theme: {
-                    extend: {
-                        "colors": {
-                            "on-error": "#690005",
-                            "on-tertiary-fixed-variant": "#004e5a",
-                            "outline": "#908fa0",
-                            "inverse-on-surface": "#283044",
-                            "on-primary": "#1000a9",
-                            "surface-variant": "#2d3449",
-                            "tertiary": "#2fd9f4",
-                            "on-primary-fixed-variant": "#2f2ebe",
-                            "secondary": "#ddb7ff",
-                            "inverse-primary": "#494bd6",
-                            "on-secondary-fixed-variant": "#6900b3",
-                            "on-surface-variant": "#c7c4d7",
-                            "tertiary-fixed-dim": "#2fd9f4",
-                            "inverse-surface": "#dae2fd",
-                            "on-background": "#dae2fd",
-                            "surface-container-high": "#222a3d",
-                            "primary-fixed-dim": "#c0c1ff",
-                            "outline-variant": "#464554",
-                            "primary-fixed": "#e1e0ff",
-                            "secondary-fixed-dim": "#ddb7ff",
-                            "on-tertiary": "#00363e",
-                            "surface-container": "#171f33",
-                            "tertiary-container": "#008395",
-                            "surface-dim": "#0b1326",
-                            "on-surface": "#dae2fd",
-                            "secondary-container": "#6f00be",
-                            "on-secondary-container": "#d6a9ff",
-                            "on-secondary": "#490080",
-                            "surface-container-highest": "#2d3449",
-                            "on-error-container": "#ffdad6",
-                            "primary": "#c0c1ff",
-                            "on-primary-fixed": "#07006c",
-                            "background": "#0b1326",
-                            "tertiary-fixed": "#a2eeff",
-                            "error": "#ffb4ab",
-                            "surface-container-lowest": "#060e20",
-                            "on-secondary-fixed": "#2c0051",
-                            "on-tertiary-fixed": "#001f25",
-                            "surface-bright": "#31394d",
-                            "surface-tint": "#c0c1ff",
-                            "secondary-fixed": "#f0dbff",
-                            "primary-container": "#8083ff",
-                            "error-container": "#93000a",
-                            "surface": "#0b1326",
-                            "on-primary-container": "#0d0096",
-                            "on-tertiary-container": "#000608",
-                            "surface-container-low": "#131b2e"
-                        },
-                        "borderRadius": {
-                            "DEFAULT": "0.25rem",
-                            "lg": "0.5rem",
-                            "xl": "0.75rem",
-                            "full": "9999px"
-                        },
-                        "spacing": {
-                            "gutter": "20px",
-                            "xs": "8px",
-                            "xl": "48px",
-                            "lg": "32px",
-                            "list-width": "400px",
-                            "sidebar-width": "280px",
-                            "sm": "16px",
-                            "base": "4px",
-                            "md": "24px"
-                        },
-                        "fontFamily": {
-                            "body-lg": ["Inter"],
-                            "label-sm": ["Geist"],
-                            "display": ["Inter"],
-                            "headline-lg": ["Inter"],
-                            "headline-md": ["Inter"],
-                            "headline-lg-mobile": ["Inter"],
-                            "body-sm": ["Inter"],
-                            "label-md": ["Geist"],
-                            "body-md": ["Inter"]
-                        },
-                        "fontSize": {
-                            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
-                            "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
-                            "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                            "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-                            "headline-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
-                            "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
-                            "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
-                            "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500" }],
-                            "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
-                        }
-                    },
-                },
-            }
-    </script>
-    <style>
-            body {
-                background-color: #0b1326;
-                overflow: hidden;
-                margin: 0;
-            }
 
-            .glass-card {
-                background: rgba(23, 31, 51, 0.6);
-                backdrop-filter: blur(20px);
-                -webkit-backdrop-filter: blur(20px);
-                border: 1px solid rgba(255, 255, 255, 0.1);
-                box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            }
+ <!DOCTYPE html>
 
-            .atmospheric-bg {
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                z-index: -1;
-                background: radial-gradient(circle at 20% 30%, rgba(192, 193, 255, 0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(221, 183, 255, 0.08) 0%, transparent 40%);
-            }
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Giriş Yap - Digital Sanctuary</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#323537",
+                      "background": "#101415",
+                      "on-error-container": "#ffdad6",
+                      "on-secondary-container": "#c9aeff",
+                      "error": "#ffb4ab",
+                      "on-primary": "#283044",
+                      "on-secondary-fixed-variant": "#5a00c6",
+                      "on-background": "#e0e3e5",
+                      "on-surface": "#e0e3e5",
+                      "surface-bright": "#363a3b",
+                      "on-secondary-fixed": "#25005a",
+                      "primary-fixed": "#dae2fd",
+                      "on-tertiary-fixed-variant": "#004c69",
+                      "on-secondary": "#3f008e",
+                      "primary-fixed-dim": "#bec6e0",
+                      "tertiary-container": "#001a27",
+                      "on-tertiary-container": "#008abb",
+                      "primary": "#bec6e0",
+                      "surface-container-high": "#272a2c",
+                      "secondary": "#d2bbff",
+                      "outline": "#909097",
+                      "on-error": "#690005",
+                      "inverse-on-surface": "#2d3133",
+                      "tertiary-fixed": "#c4e7ff",
+                      "on-surface-variant": "#c6c6cd",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "on-primary-container": "#798098",
+                      "tertiary-fixed-dim": "#7bd0ff",
+                      "on-primary-fixed": "#131b2e",
+                      "secondary-container": "#6001d1",
+                      "surface-container-lowest": "#0b0f10",
+                      "on-tertiary-fixed": "#001e2c",
+                      "inverse-primary": "#565e74",
+                      "surface-tint": "#bec6e0",
+                      "surface-container-low": "#191c1e",
+                      "surface-variant": "#323537",
+                      "surface-dim": "#101415",
+                      "surface": "#101415",
+                      "primary-container": "#0f172a",
+                      "on-tertiary": "#00354a",
+                      "outline-variant": "#45464d",
+                      "surface-container": "#1d2022",
+                      "secondary-fixed": "#eaddff",
+                      "inverse-surface": "#e0e3e5",
+                      "error-container": "#93000a",
+                      "secondary-fixed-dim": "#d2bbff",
+                      "tertiary": "#7bd0ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "lg": "24px",
+                      "xs": "4px",
+                      "gutter": "20px",
+                      "sidebar-width": "320px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .input-glass {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .input-glass:focus {
+            border-color: #d2bbff;
+            box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+            outline: none;
+        }
 
-            .glow-effect {
-                box-shadow: 0 0 20px rgba(192, 193, 255, 0.15);
-            }
+        .btn-gradient {
+            background: linear-gradient(135deg, #6001d1 0%, #d2bbff 100%);
+            transition: all 0.3s ease;
+        }
 
-            .material-symbols-outlined {
-                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            }
+        .btn-gradient:hover {
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+            transform: translateY(-1px);
+        }
 
-            /* Input field inner glow on focus */
-            .input-focus-glow:focus {
-                box-shadow: inset 0 0 8px rgba(192, 193, 255, 0.2), 0 0 0 2px rgba(192, 193, 255, 0.1);
-                outline: none;
-            }
-
-            .brand-gradient {
-                background: linear-gradient(to right, #c0c1ff, #ddb7ff);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-            }
+        .bg-organic {
+            background: radial-gradient(circle at top left, rgba(96, 1, 209, 0.15), transparent 40%),
+                        radial-gradient(circle at bottom right, rgba(210, 187, 255, 0.1), transparent 40%),
+                        #101415;
+        }
     </style>
 </head>
-<body class="flex items-center justify-center min-h-screen font-body-md text-on-surface">
-    <!-- Atmospheric Background Layers -->
-    <div class="atmospheric-bg"></div>
-    <div class="absolute inset-0 z-[-2] overflow-hidden">
-        <div class="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] bg-primary/10 blur-[120px] rounded-full animate-pulse"></div>
-        <div class="absolute -bottom-[10%] -right-[10%] w-[50%] h-[50%] bg-secondary/10 blur-[120px] rounded-full animate-pulse" style="animation-delay: 2s;"></div>
-    </div>
-    <main class="relative z-10 w-full max-w-[440px] px-gutter">
-        <!-- Logo / Brand Section -->
-        <div class="text-center mb-lg">
-            <h1 class="font-display text-headline-lg brand-gradient mb-base">Identity Mail</h1>
-            <p class="font-body-sm text-on-surface-variant">Mesajlarınızı yönetin, zamanınıza sahip olun.</p>
-        </div>
-        <!-- Login Card -->
-        <div class="glass-card rounded-xl p-xl flex flex-col gap-md">
-            @* <div class="space-y-base">
-                <h2 class="font-display text-headline-lg text-on-surface text-center">Hoş Geldiniz</h2>
-                <p class="font-body-sm text-on-surface-variant text-center">Devam etmek için giriş yapın.</p>
-            </div> *@
-            <form method="post" class="flex flex-col gap-sm">
-                <!-- Email Field -->
-                <div class="flex flex-col gap-base">
-                    <label class="font-label-md text-on-surface-variant ml-1" for="email">Email Adresi</label>
-                    <div class="relative group">
-                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">mail</span>
-                        <input asp-for="Email" class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded-lg py-3 pl-12 pr-4 font-body-md input-focus-glow transition-all placeholder:text-on-surface-variant/40" id="email" placeholder="name@workspace.com" type="email" required />
-                    </div>
+<body class="bg-organic min-h-screen flex items-center justify-center text-on-surface font-body-md relative overflow-hidden">
+<!-- Abstract shapes for background depth -->
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-secondary-container/10 blur-[100px] pointer-events-none"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-primary-container/20 blur-[120px] pointer-events-none"></div>
+<main class="w-full max-w-md p-md relative z-10">
+<div class="glass-card rounded-xl p-xl shadow-2xl flex flex-col gap-lg items-center">
+<!-- Header -->
+<div class="text-center w-full mb-sm">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center mx-auto mb-lg shadow-sm">
+<span class="material-symbols-outlined text-[32px] text-secondary">shield_lock</span>
+</div>
+<h1 class="font-display text-headline-lg text-primary tracking-tight mb-xs">Digital Sanctuary</h1>
+<p class="font-body-sm text-on-surface-variant">Güvenli iletişime devam etmek için giriş yapın.</p>
+</div>
+
+<!-- Form -->
+<form method="post" class="w-full flex flex-col gap-md">
+<!-- Email Input -->
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant/70 text-[20px]">mail</span>
+</div>
+<input asp-for="Email" class="input-glass w-full rounded-lg py-sm pl-[40px] pr-sm text-on-surface font-body-md placeholder:text-on-surface-variant/50 block" id="email" placeholder="E-posta adresiniz" required="" type="email"/>
+</div>
+<!-- Password Input -->
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant/70 text-[20px]">key</span>
+</div>
+<input asp-for="Password" class="input-glass w-full rounded-lg py-sm pl-[40px] pr-sm text-on-surface font-body-md placeholder:text-on-surface-variant/50 block" id="password" placeholder="Şifreniz" required="" type="password"/>
+</div>
+<!-- Options -->
+<div class="flex items-center justify-between mt-xs w-full">
+<label class="flex items-center gap-xs cursor-pointer group">
+<input class="form-checkbox rounded bg-surface-container border-outline-variant text-secondary-container focus:ring-secondary-container focus:ring-offset-background" type="checkbox"/>
+<span class="font-label-md text-on-surface-variant group-hover:text-on-surface transition-colors">Beni Hatırla</span>
+</label>
+<a class="font-label-md text-secondary hover:text-secondary-fixed transition-colors" href="#">Şifremi Unuttum?</a>
+</div>
+
+<div class="mb-3">
+                    <span class="text-danger small">@Html.ValidationSummary()</span>
                 </div>
-                <!-- Password Field -->
-                <div class="flex flex-col gap-base">
-                    <div class="flex justify-between items-center px-1">
-                        <label class="font-label-md text-on-surface-variant" for="password">Şifre</label>
-                        <a class="font-label-sm text-primary hover:text-secondary transition-colors" href="#">Şifremi Unuttum?</a>
-                    </div>
-                    <div class="relative group">
-                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">lock</span>
-                        <input asp-for="Password" class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded-lg py-3 pl-12 pr-4 font-body-md input-focus-glow transition-all placeholder:text-on-surface-variant/40" id="password" placeholder="••••••••" type="password" />
-                        <button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface" type="button">
-                            <span class="material-symbols-outlined text-[20px]">visibility</span>
-                        </button>
-                    </div>
-                </div>
-                <!-- Remember Me -->
-                <label class="flex items-center gap-2 cursor-pointer w-fit py-1">
-                    <input class="w-4 h-4 rounded border-outline-variant bg-surface-container-lowest text-primary focus:ring-primary/20" type="checkbox" />
-                    <span class="font-label-sm text-on-surface-variant select-none">Beni Hatırla</span>
-                </label>
-                <!-- CTA Button -->
-                <button class="mt-base bg-gradient-to-r from-primary to-secondary text-on-primary font-body-md font-bold py-4 rounded-lg active:scale-[0.98] transition-all hover:brightness-110 glow-effect" type="submit">
-                    Giriş Yap
-                </button>
-            </form>
-        </div>
-        <!-- Footer Link -->
-        <p class="text-center mt-lg font-body-sm text-on-surface-variant">
-            Hesabınız mı Yok?
-            <a class="text-primary font-bold hover:underline hover:text-secondary transition-all" href="/Auth/Register">Hesap Oluştur</a>
-        </p>
-    </main>
-    <!-- Micro-interaction script for atmospheric mouse effect -->
-    <script>
-            const body = document.querySelector('body');
-            const bg = document.querySelector('.atmospheric-bg');
 
-            window.addEventListener('mousemove', (e) => {
-                const x = e.clientX / window.innerWidth;
-                const y = e.clientY / window.innerHeight;
+<!-- Submit -->
+<button class="btn-gradient w-full rounded-lg py-[12px] px-lg mt-sm flex items-center justify-center gap-sm" type="submit">
+<span class="font-headline-sm text-surface-container-lowest text-sm">Giriş Yap</span>
+<span class="material-symbols-outlined text-surface-container-lowest text-[20px]">arrow_forward</span>
+</button>
+</form>
 
-                const moveX = (x - 0.5) * 30;
-                const moveY = (y - 0.5) * 30;
-
-                bg.style.transform = `translate(${moveX}px, ${moveY}px)`;
-            });
-
-            // Simple button active state visual
-            const primaryBtn = document.querySelector('button[type="submit"]');
-            primaryBtn.addEventListener('mousedown', () => {
-                primaryBtn.style.transform = 'scale(0.97)';
-            });
-            primaryBtn.addEventListener('mouseup', () => {
-                primaryBtn.style.transform = 'scale(1)';
-            });
-    </script>
+<!-- Footer -->
+<div class="w-full text-center mt-md border-t border-white/5 pt-md">
+<p class="font-body-sm text-on-surface-variant">
+                    Hesabınız yok mu? <a class="text-secondary hover:underline font-medium" href="/Auth/Register/">Davetiye İsteyin</a>
+</p>
+</div>
+</div>
+</main>
 </body></html>
+
+

@@ -1,0 +1,496 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>User Management - OmniMessage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#cbc4d2",
+                      "on-secondary-container": "#bfb2da",
+                      "on-surface": "#e6e0e9",
+                      "on-background": "#e6e0e9",
+                      "inverse-on-surface": "#322f35",
+                      "tertiary": "#e7c365",
+                      "primary-container": "#6750a4",
+                      "background": "#141218",
+                      "surface-bright": "#3b383e",
+                      "inverse-primary": "#6750a4",
+                      "inverse-surface": "#e6e0e9",
+                      "tertiary-fixed-dim": "#e7c365",
+                      "on-primary": "#381e72",
+                      "on-primary-fixed": "#22005d",
+                      "secondary-container": "#4d4465",
+                      "on-primary-container": "#e0d2ff",
+                      "surface-dim": "#141218",
+                      "surface-container-lowest": "#0f0d13",
+                      "on-tertiary-container": "#503d00",
+                      "on-tertiary-fixed": "#241a00",
+                      "secondary": "#cdc0e9",
+                      "primary-fixed": "#e9ddff",
+                      "on-secondary-fixed": "#1f1635",
+                      "error-container": "#93000a",
+                      "outline-variant": "#494551",
+                      "on-primary-fixed-variant": "#4f378a",
+                      "surface-container": "#211f24",
+                      "on-error-container": "#ffdad6",
+                      "surface-variant": "#36343a",
+                      "secondary-fixed-dim": "#cdc0e9",
+                      "surface-tint": "#cfbcff",
+                      "primary": "#cfbcff",
+                      "on-error": "#690005",
+                      "on-tertiary-fixed-variant": "#594400",
+                      "tertiary-fixed": "#ffdf93",
+                      "secondary-fixed": "#e9ddff",
+                      "tertiary-container": "#c9a74d",
+                      "surface-container-low": "#1d1b20",
+                      "surface-container-highest": "#36343a",
+                      "on-secondary-fixed-variant": "#4b4263",
+                      "error": "#ffb4ab",
+                      "surface-container-high": "#2b292f",
+                      "surface": "#141218",
+                      "on-tertiary": "#3e2e00",
+                      "outline": "#948e9c",
+                      "primary-fixed-dim": "#cfbcff",
+                      "on-secondary": "#342b4b",
+                      "cyan-accent": "#06b6d4" // Custom for admin
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "sidebar-width-expanded": "260px",
+                      "sidebar-width-collapsed": "72px",
+                      "container-margin-mobile": "16px",
+                      "unit": "8px",
+                      "container-margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "label-sm": ["JetBrains Mono"],
+                      "body-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-md": ["JetBrains Mono"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0F172A; /* Level 0 Base */
+            color: #e6e0e9;
+        }
+        .glass-panel {
+            background-color: rgba(30, 41, 59, 0.7); /* Level 1 Card */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .glass-popover {
+            background-color: rgba(30, 41, 59, 0.9); /* Level 2 */
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .admin-gradient-text {
+            background: linear-gradient(135deg, #06b6d4, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .admin-gradient-bg {
+            background: linear-gradient(135deg, #06b6d4, #10b981);
+        }
+        .admin-glow {
+            box-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.2);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex overflow-hidden selection:bg-cyan-500/30 selection:text-white">
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+<div class="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] rounded-full bg-cyan-900/20 blur-[120px]"></div>
+<div class="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-emerald-900/10 blur-[100px]"></div>
+</div>
+<!-- SideNavBar (Web Only) -->
+<nav class="hidden md:flex flex-col h-screen py-gutter px-2 bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-xl fixed left-0 top-0 h-full w-sidebar-width-collapsed hover:w-sidebar-width-expanded border-r border-outline-variant/15 shadow-xl shadow-primary/5 z-50 transition-all duration-300 group overflow-hidden">
+<!-- Header -->
+<div class="flex items-center gap-3 mb-8 px-2 justify-center group-hover:justify-start">
+<div class="w-10 h-10 rounded-lg admin-gradient-bg flex items-center justify-center shadow-lg shadow-cyan-500/20 text-on-primary-fixed font-headline-md text-headline-md"><span class="material-symbols-outlined text-white" style="font-variation-settings: &quot;FILL&quot; 1;">hub</span></div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">OmniMessage</h1>
+<p class="font-label-sm text-label-sm text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">System Interface</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full mb-6 py-3 px-4 rounded-lg admin-gradient-bg text-white font-label-md text-label-md font-bold flex items-center justify-center gap-2 transition-transform hover:scale-[0.98] admin-glow border border-white/10">
+<span class="material-symbols-outlined flex-shrink-0 w-10 flex justify-center" style="font-variation-settings: &quot;FILL&quot; 1;">add</span>
+            Compose
+        </button>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto space-y-1">
+<p class="px-2 mb-2 font-label-sm text-label-sm text-on-surface-variant/50 uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Messages</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-cyan-400 transition-colors flex-shrink-0 w-10 flex justify-center">inbox</span>
+<span class="font-body-md text-body-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Inbox</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-cyan-400 transition-colors flex-shrink-0 w-10 flex justify-center">send</span>
+<span class="font-body-md text-body-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Sent</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-cyan-400 transition-colors flex-shrink-0 w-10 flex justify-center">draft</span>
+<span class="font-body-md text-body-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Drafts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-cyan-400 transition-colors flex-shrink-0 w-10 flex justify-center">grade</span>
+<span class="font-body-md text-body-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Important</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-cyan-400 transition-colors flex-shrink-0 w-10 flex justify-center">delete</span>
+<span class="font-body-md text-body-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Trash</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-cyan-400 transition-colors flex-shrink-0 w-10 flex justify-center">category</span>
+<span class="font-body-md text-body-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Categories</span>
+</a>
+<p class="px-2 mt-6 mb-2 font-label-sm text-label-sm text-cyan-400/70 uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Administration</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-cyan-400 transition-colors flex-shrink-0 w-10 flex justify-center">dashboard</span>
+<span class="font-body-md text-body-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Admin Dashboard</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-cyan-900/30 text-cyan-50 border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.15)] relative overflow-hidden group" href="#">
+<div class="absolute inset-0 admin-gradient-bg opacity-10"></div>
+<div class="absolute left-0 top-0 bottom-0 w-1 admin-gradient-bg"></div>
+<span class="material-symbols-outlined text-cyan-400 flex-shrink-0 w-10 flex justify-center" style="font-variation-settings: &quot;FILL&quot; 1;">group</span>
+<span class="font-body-md text-body-md font-medium relative z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">User Management</span>
+</a>
+</div>
+<!-- Footer -->
+<div class="pt-4 mt-4 border-t border-outline-variant/15 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-cyan-400 transition-colors flex-shrink-0 w-10 flex justify-center">settings</span>
+<span class="font-body-md text-body-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-error/80 hover:bg-error/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined flex-shrink-0 w-10 flex justify-center">logout</span>
+<span class="font-body-md text-body-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Logout</span>
+</a>
+<!-- Admin Profile Snippet -->
+<div class="mt-4 p-3 rounded-lg bg-surface-container-high/50 flex items-center gap-3 border border-outline-variant/10">
+<img alt="System User Avatar" class="w-8 h-8 rounded-full object-cover border border-cyan-500/30" data-alt="A macro shot of a sleek, futuristic avatar profile picture featuring a glowing cyan geometric icon on a deep space background, highly detailed 8k rendering, cinematic lighting, corporate cyberpunk aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK0S44tosW7BxUcvari61qGiSuLw2FztwD_3qoa9JpnQUGu48F8FdJ4cvcHvlvUsvvxaBPw9B2x8JmJ3o2AB2tu1WRgfjBnsNdiX5p-w3L5BP3sdv_qoNUrEM86VDaFRwPaYGLwwyWSV1CpNv7j3d7puL8v_YIDeFTXWoF1agazNaw__hiKeA_TdLLUae4ml7r-s_TtmFc23Y9JNSHkIpxm0x-uZKB0dviqfH0LIlqP0NjjBj-3ifI">
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Admin Root</p>
+<p class="font-label-sm text-label-sm text-cyan-400 truncate opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Superuser</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:pl-sidebar-width-collapsed min-w-0 h-screen overflow-hidden z-10 relative">
+<!-- TopNavBar (Web/Mobile) -->
+<header class="flex justify-between items-center h-16 px-gutter bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-outline-variant/15 flex-shrink-0 z-40 md:w-[calc(100%-var(--spacing-sidebar-width-collapsed))] md:fixed md:top-0 md:right-0 w-full fixed top-0">
+<!-- Mobile Menu Toggle & Brand -->
+<div class="flex items-center gap-3 md:hidden">
+<button class="p-2 text-on-surface-variant hover:text-cyan-400 transition-colors rounded-lg hover:bg-white/5">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-md text-headline-md font-black admin-gradient-text">OmniMessage</span>
+</div>
+<!-- Context Title (Desktop) -->
+<div class="hidden md:flex items-center gap-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">User Management</h2>
+<span class="px-2 py-0.5 rounded-full bg-cyan-900/50 border border-cyan-500/30 font-label-sm text-label-sm text-cyan-300 ml-2">Admin Context</span>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<!-- Search (Embedded in Header for space) -->
+<div class="relative hidden sm:block w-64 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50 group-focus-within:text-cyan-400 transition-colors text-sm">search</span>
+<input class="w-full bg-surface-container-highest/50 border border-outline-variant/30 rounded-full pl-9 pr-4 py-1.5 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/50 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50 focus:bg-surface transition-all" placeholder="Search users, emails..." type="text">
+</div>
+<button class="relative p-2 text-on-surface-variant hover:text-cyan-400 transition-colors duration-200 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-cyan-500 shadow-[0_0_8px_rgba(6,182,212,0.8)]"></span>
+</button>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant/30 hidden md:block cursor-pointer hover:border-cyan-500/50 transition-colors object-cover" data-alt="A highly detailed portrait of an admin user in a futuristic control room setting, wearing sleek smart glasses, soft blue rim lighting reflecting off metallic surfaces, photorealistic 8k, professional corporate tech style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsQRaKd8Bpl8B214MMiPPugRl0QV6em313mCvUfIvYycgYQ38OWWHCHgOMsYplhDdVYAzwFjYDfvowZiIMKZ92p5YKuvsDeQ-DJuUWSvz9q8QeYRM7E7axejBLrbN1w_hh3zBgorK8kXeGjKeHVMB23lbW9j_DbNO1zQEJyWj6TiTvFL4m_oziR-pjYTPzm14Bid6WOMzGlyj-9hA0_N1unK1sCgBTN9ywekw39PUIZTpaqUmEtLV7">
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<main class="flex-1 overflow-y-auto pt-16 md:pt-20 px-4 md:px-8 pb-8">
+<div class="max-w-[1200px] mx-auto w-full space-y-6 pt-4">
+<!-- Page Header & Macro Actions -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 glass-panel p-6 rounded-xl border border-outline-variant/20 shadow-lg shadow-black/20">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-1">Directory</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage access, roles, and status for 1,248 registered identities.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high border border-outline-variant/30 text-on-surface font-label-md text-label-md hover:bg-surface-bright transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                            Filter
+                        </button>
+<button class="px-4 py-2 rounded-lg admin-gradient-bg text-white font-label-md text-label-md hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all flex items-center gap-2 border border-white/10">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                            Invite User
+                        </button>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="glass-panel rounded-xl border border-outline-variant/20 overflow-hidden shadow-lg shadow-black/20 flex flex-col">
+<!-- Table Mobile Toolbar (Visible only on small screens) -->
+<div class="p-4 border-b border-outline-variant/15 sm:hidden flex gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50 text-sm">search</span>
+<input class="w-full bg-surface-container-highest/50 border border-outline-variant/30 rounded-lg pl-9 pr-4 py-2 font-body-sm text-body-sm text-on-surface focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50" placeholder="Search..." type="text">
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container-high/50"><th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-[35%]">User Identity</th><th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-[15%]">Role</th><th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-[15%]">Status</th><th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-[20%]">Last Active</th><th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right w-[15%]">Actions</th></tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- User Row 1 (Admin) -->
+<tr class="group hover:bg-white/[0.02] transition-colors">
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Sarah Connor" class="w-10 h-10 rounded-full object-cover border border-cyan-500/30 shadow-[0_0_10px_rgba(6,182,212,0.2)]" data-alt="A close up, high detail portrait of a professional woman with short dark hair in a sleek futuristic turtleneck, neutral lighting, corporate cyberpunk setting, 8k resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUskMzf1B15OTogPHfmUxmhMYYlAG_aXr8DArMZKyp7dYNiBaSYmhWX84jBqLojyx6YxSyTbvJa8e6MEyYioNW4JpYE3dICPG6LDmAHtgiEWUKegzZKIt4zJYzmDDoBUsHCxKwkG9WsJyOuwk8ROhDGMWl0U98NVKarNzWTFad1oeK7La1kQSzYGQ8eCsqkDvyomNyhvfPM9D5NCxhYe9tWUxKDhhegGZvi8WFVOdWW4NA37evTIFO">
+<div class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#1E293B]"></div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface group-hover:text-cyan-300 transition-colors">Sarah Connor</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant/70">s.connor@omnimessage.sys</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-cyan-900/30 border border-cyan-500/30 text-cyan-300 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">shield_person</span>
+                                            Admin
+                                        </span>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-900/20 border border-emerald-500/20 text-emerald-400 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_5px_#10b981]"></span>
+                                            Active
+                                        </span>
+</td>
+<td class="py-3 px-6 font-body-sm text-body-sm text-on-surface-variant">
+                                        Just now
+                                    </td>
+<td class="py-3 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded text-on-surface-variant hover:text-cyan-400 hover:bg-cyan-900/30 transition-colors" title="Edit User">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 rounded text-on-surface-variant hover:text-tertiary hover:bg-tertiary-container/20 transition-colors" title="Assign Role">
+<span class="material-symbols-outlined text-sm">manage_accounts</span>
+</button>
+<button class="p-1.5 rounded text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" title="Deactivate">
+<span class="material-symbols-outlined text-sm">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 2 (Standard User) -->
+<tr class="group hover:bg-white/[0.02] transition-colors">
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-primary-container/30 border border-primary/20 flex items-center justify-center text-primary font-headline-md text-headline-md">
+                                                    M
+                                                </div>
+<div class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#1E293B]"></div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface group-hover:text-primary-fixed-dim transition-colors">Marcus Wright</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant/70">m.wright@external.net</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">person</span>
+                                            User
+                                        </span>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-900/20 border border-emerald-500/20 text-emerald-400 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_5px_#10b981]"></span>
+                                            Active
+                                        </span>
+</td>
+<td class="py-3 px-6 font-body-sm text-body-sm text-on-surface-variant">
+                                        5m ago
+                                    </td>
+<td class="py-3 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded text-on-surface-variant hover:text-cyan-400 hover:bg-cyan-900/30 transition-colors" title="Edit User">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 rounded text-on-surface-variant hover:text-tertiary hover:bg-tertiary-container/20 transition-colors" title="Assign Role">
+<span class="material-symbols-outlined text-sm">manage_accounts</span>
+</button>
+<button class="p-1.5 rounded text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" title="Deactivate">
+<span class="material-symbols-outlined text-sm">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 3 (Passive/Offline) -->
+<tr class="group hover:bg-white/[0.02] transition-colors opacity-75 hover:opacity-100">
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="John Reese" class="w-10 h-10 rounded-full object-cover border border-outline-variant/30 grayscale-[50%]" data-alt="A portrait of a male professional with a neutral expression in a dark gray suit against a dimly lit server room background, realistic, moody lighting, 8k." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe98zE_4k2Zas9rv3ByJXMNdm3slOxm634qoZx8pMs0t-5nkL007k5ILloWWS6XAZKe0k0e3PiL2NldtiFhWF2SLOxMah-V0VPin8Wmsmct8e3iiCzu-lMWM8LhJraQ2PoLuP1irHuEC3u1B-c-QqZRNYh7TbqgsfEQxOaEpsTotR9gdICMmbuc_wIDJWWRAfdmx2cY3ol916ro9h0_-UgVLzg6vqrgjmZr2-WyZ1ziD3eqnvyS1oa">
+<div class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-outline border-2 border-[#1E293B]"></div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface group-hover:text-primary-fixed-dim transition-colors">John Reese</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant/70">j.reese@omnimessage.sys</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">person</span>
+                                            User
+                                        </span>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                                            Passive
+                                        </span>
+</td>
+<td class="py-3 px-6 font-body-sm text-body-sm text-on-surface-variant">
+                                        2 days ago
+                                    </td>
+<td class="py-3 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded text-on-surface-variant hover:text-cyan-400 hover:bg-cyan-900/30 transition-colors" title="Edit User">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 rounded text-on-surface-variant hover:text-tertiary hover:bg-tertiary-container/20 transition-colors" title="Assign Role">
+<span class="material-symbols-outlined text-sm">manage_accounts</span>
+</button>
+<button class="p-1.5 rounded text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" title="Deactivate">
+<span class="material-symbols-outlined text-sm">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 4 (Deactivated/Error State) -->
+<tr class="group hover:bg-error-container/5 transition-colors">
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-error-container/30 border border-error/20 flex items-center justify-center text-error font-headline-md text-headline-md">
+                                                    T
+                                                </div>
+<div class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-error border-2 border-[#1E293B]"></div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface/50 line-through">Test Account 01</p>
+<p class="font-body-sm text-body-sm text-error/70">test.01@void.local</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface-variant/50 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">person</span>
+                                            User
+                                        </span>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-error-container/20 border border-error/20 text-error font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-error shadow-[0_0_5px_#ffb4ab]"></span>
+                                            Deactivated
+                                        </span>
+</td>
+<td class="py-3 px-6 font-body-sm text-body-sm text-on-surface-variant/50">
+                                        Oct 12, 2023
+                                    </td>
+<td class="py-3 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 rounded text-emerald-400 hover:bg-emerald-900/20 border border-emerald-500/20 font-label-sm text-label-sm transition-colors flex items-center gap-1" title="Reactivate">
+<span class="material-symbols-outlined text-sm">settings_backup_restore</span>
+                                                Restore
+                                            </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-4 border-t border-outline-variant/15 bg-surface-container-lowest/30 flex items-center justify-between">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Showing <span class="text-on-surface font-medium">1</span> to <span class="text-on-surface font-medium">4</span> of <span class="text-on-surface font-medium">1,248</span> results</p>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-bright disabled:opacity-30 disabled:hover:bg-transparent transition-colors" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex items-center gap-1 px-2">
+<button class="w-8 h-8 rounded-lg bg-cyan-900/40 text-cyan-300 font-label-sm text-label-sm border border-cyan-500/30 flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-bright font-label-sm text-label-sm flex items-center justify-center transition-colors">2</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-bright font-label-sm text-label-sm flex items-center justify-center transition-colors">3</button>
+<span class="text-on-surface-variant px-1">...</span>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-bright font-label-sm text-label-sm flex items-center justify-center transition-colors">125</button>
+</div>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+
+
+
+</body></html>

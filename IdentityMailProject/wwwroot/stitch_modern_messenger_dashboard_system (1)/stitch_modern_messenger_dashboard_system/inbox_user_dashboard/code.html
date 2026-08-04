@@ -1,0 +1,319 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>OmniMessage - Inbox Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#cbc4d2",
+                        "on-secondary-container": "#bfb2da",
+                        "on-surface": "#e6e0e9",
+                        "on-background": "#e6e0e9",
+                        "inverse-on-surface": "#322f35",
+                        "tertiary": "#e7c365",
+                        "primary-container": "#6750a4",
+                        "background": "#141218",
+                        "surface-bright": "#3b383e",
+                        "inverse-primary": "#6750a4",
+                        "inverse-surface": "#e6e0e9",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "on-primary": "#381e72",
+                        "on-primary-fixed": "#22005d",
+                        "secondary-container": "#4d4465",
+                        "on-primary-container": "#e0d2ff",
+                        "surface-dim": "#141218",
+                        "surface-container-lowest": "#0f0d13",
+                        "on-tertiary-container": "#503d00",
+                        "on-tertiary-fixed": "#241a00",
+                        "secondary": "#cdc0e9",
+                        "primary-fixed": "#e9ddff",
+                        "on-secondary-fixed": "#1f1635",
+                        "error-container": "#93000a",
+                        "outline-variant": "#494551",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "surface-container": "#211f24",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#36343a",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "surface-tint": "#cfbcff",
+                        "primary": "#cfbcff",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "tertiary-fixed": "#ffdf93",
+                        "secondary-fixed": "#e9ddff",
+                        "tertiary-container": "#c9a74d",
+                        "surface-container-low": "#1d1b20",
+                        "surface-container-highest": "#36343a",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "error": "#ffb4ab",
+                        "surface-container-high": "#2b292f",
+                        "surface": "#141218",
+                        "on-tertiary": "#3e2e00",
+                        "outline": "#948e9c",
+                        "primary-fixed-dim": "#cfbcff",
+                        "on-secondary": "#342b4b"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "sidebar-width-expanded": "260px",
+                        "sidebar-width-collapsed": "72px",
+                        "container-margin-mobile": "16px",
+                        "unit": "8px",
+                        "container-margin-desktop": "32px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "label-sm": ["JetBrains Mono", "monospace"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "label-md": ["JetBrains Mono", "monospace"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: rgba(148, 142, 156, 0.2);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(148, 142, 156, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md overflow-hidden selection:bg-primary-container selection:text-on-primary-container group/sidebar">
+<!-- Ambient Background Glow -->
+<div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+<div class="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-primary-container/10 blur-[120px]"></div>
+<div class="absolute bottom-[-20%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-tertiary-container/10 blur-[100px]"></div>
+</div>
+<!-- Mobile Menu Overlay -->
+<div class="fixed inset-0 bg-background/80 backdrop-blur-sm z-40 hidden md:hidden transition-opacity duration-300 opacity-0 pointer-events-none" id="mobileMenuOverlay"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full bg-surface-container/70 backdrop-blur-xl border-r border-outline-variant/15 shadow-xl flex flex-col py-gutter px-4 z-50 transition-all duration-300 transform -translate-x-full md:translate-x-0 group/sidebar w-sidebar-width-collapsed hover:w-sidebar-width-expanded" id="sidebar">
+<div class="flex items-center justify-between mb-8">
+<div>
+<div class="flex items-center gap-2"><div class="w-8 h-8 bg-primary rounded flex items-center justify-center"><span class="material-symbols-outlined text-on-primary" data-icon="hub">hub</span></div><h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary group-hover/sidebar:block hidden transition-opacity">OmniMessage</h1></div>
+<p class="font-label-sm text-label-sm text-on-surface-variant hidden group-hover/sidebar:block">System Interface</p>
+</div>
+<button class="md:hidden text-on-surface-variant hover:text-on-surface transition-colors p-2" id="closeSidebarBtn">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<button class="w-full mb-8 py-3 px-4 bg-gradient-to-r from-primary-container to-secondary-container hover:from-primary hover:to-secondary text-on-primary-container hover:text-on-primary rounded-lg font-headline-md text-body-md font-medium shadow-[0_0_20px_rgba(207,188,255,0.2)] hover:shadow-[0_0_25px_rgba(207,188,255,0.4)] transition-all duration-300 flex items-center justify-center gap-2 group"><span class="material-symbols-outlined transition-transform group-hover:scale-110" data-icon="edit">edit</span><span class="hidden group-hover/sidebar:inline">Compose</span></button>
+<nav class="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-1">
+<!-- Active Item: Inbox -->
+<a class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container rounded-lg shadow-[0_0_15px_rgba(207,188,255,0.3)] scale-[0.98] transition-transform font-label-md text-label-md group relative" href="#">
+<span class="material-symbols-outlined" data-icon="inbox" data-weight="fill" style="font-variation-settings: 'FILL' 1;">inbox</span>
+<span class="flex-1 hidden group-hover/sidebar:inline">Inbox</span>
+<span class="bg-primary text-on-primary text-xs font-bold px-2 py-0.5 rounded-full hidden group-hover/sidebar:inline">12</span>
+</a>
+<!-- Inactive Items -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+<span class="hidden group-hover/sidebar:inline">Sent</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="draft">draft</span>
+<span class="hidden group-hover/sidebar:inline">Drafts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="grade">grade</span>
+<span class="hidden group-hover/sidebar:inline">Important</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg font-label-md text-label-md mt-4" href="#">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+<span class="hidden group-hover/sidebar:inline">Trash</span>
+</a>
+<div class="pt-6 pb-2">
+<span class="px-3 font-label-sm text-label-sm text-outline uppercase tracking-wider hidden group-hover/sidebar:inline">Management</span>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="hidden group-hover/sidebar:inline">Categories</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="hidden group-hover/sidebar:inline">Admin Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="hidden group-hover/sidebar:inline">User Management</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant/15 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="hidden group-hover/sidebar:inline">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-error hover:bg-error-container/20 transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="hidden group-hover/sidebar:inline">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar & Main Content Wrapper -->
+<div class="flex flex-col h-screen transition-all duration-300 ml-sidebar-width-collapsed group-hover/sidebar:ml-sidebar-width-expanded">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 z-40 bg-surface/70 backdrop-blur-xl border-b border-outline-variant/15 flex justify-between items-center h-16 px-gutter transition-all duration-300 w-[calc(100%-72px)] group-hover/sidebar:w-[calc(100%-260px)]">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant hover:text-primary transition-colors p-2 -ml-2 rounded-lg hover:bg-white/5" id="openSidebarBtn">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="relative hidden sm:block w-64 lg:w-96">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/30 text-on-surface rounded-lg pl-10 pr-4 py-1.5 font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-[0_0_10px_rgba(207,188,255,0.2)] transition-all placeholder:text-outline/70" placeholder="Search messages..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 p-2 rounded-full hover:bg-white/5 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<div class="w-8 h-8 rounded-full border border-outline-variant/30 overflow-hidden cursor-pointer hover:border-primary transition-colors">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A futuristic, hyper-realistic macro shot of a sleek cybernetic iris glowing with faint neon violet light against a completely pitch-black background. High contrast, sharp details, glass-like reflective surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5EIoo3ctUqnKWpxe8v7DF1B255PEOIhTamQ_EH7w8Ig4xQNH8xKuRk8-WsWz-Oe1QjxUjQ1OEKJbConxl6ef2CvhuiYI7pIYhjTrKtiMqPfbbVKColNSmwfdhchHHaqrDq7aTVgC-duEv2Ajc-RQIZ_3Tc5ARCfCjST5Ijy0Hw560HhOuwaq8qqJubolHBZBUQrco0NldlJ55j7kYHfCnc-ZheGYTCcjEyibc5ouK7gn_-e66TGj8">
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto custom-scrollbar pt-16 p-4 md:p-6 lg:p-8">
+<div class="max-w-5xl mx-auto space-y-6">
+<!-- Page Header & Filters -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-outline-variant/15">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Inbox Overview</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">You have 12 unread messages.</p>
+</div>
+<div class="flex items-center gap-2 font-label-md text-label-md">
+<button class="px-4 py-1.5 bg-primary/10 text-primary border border-primary/30 rounded-full hover:bg-primary/20 transition-colors shadow-[0_0_10px_rgba(207,188,255,0.1)]">All</button>
+<button class="px-4 py-1.5 text-on-surface-variant border border-outline-variant/30 rounded-full hover:bg-white/5 hover:text-on-surface transition-colors">Unread</button>
+<button class="px-4 py-1.5 text-on-surface-variant border border-outline-variant/30 rounded-full hover:bg-white/5 hover:text-on-surface transition-colors">Important</button>
+</div>
+</div>
+<!-- Message List Grid -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Message Card: Unread -->
+<div class="group relative bg-surface-container-low/80 backdrop-blur-md rounded-xl p-4 border-l-4 border-l-primary border border-outline-variant/10 hover:border-outline-variant/30 hover:bg-surface-container/90 transition-all duration-200 cursor-pointer shadow-lg shadow-black/20 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative z-10 flex items-start gap-4">
+<div class="hidden sm:block flex-shrink-0 pt-1">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline-md font-bold text-lg">
+                                    S
+                                </div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-md text-body-md font-bold text-on-surface truncate">System Administrator</h3>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-sm font-bold bg-tertiary-container text-on-tertiary-container uppercase tracking-widest">System</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary whitespace-nowrap">10:42 AM</span>
+</div>
+<h4 class="font-body-md text-body-sm font-semibold text-on-surface mb-1 truncate">Urgent: Server Maintenance Scheduled</h4>
+<p class="font-body-md text-body-sm text-on-surface-variant line-clamp-2 pr-8 group-hover:text-on-surface transition-colors">
+                                    Please be advised that scheduled maintenance will occur on cluster Alpha-7 tonight at 0200 hours. Expect minor downtime for internal messaging services during the deployment window.
+                                </p>
+</div>
+<div class="flex flex-col items-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity absolute right-4 top-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded hover:bg-white/10">
+<span class="material-symbols-outlined text-[20px]" data-icon="star">star</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 rounded hover:bg-white/10">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Message Card: Read -->
+<div class="group relative bg-surface-container-lowest/50 backdrop-blur-sm rounded-xl p-4 border border-outline-variant/10 hover:border-outline-variant/30 hover:bg-surface-container-low/70 transition-all duration-200 cursor-pointer overflow-hidden">
+<div class="relative z-10 flex items-start gap-4">
+<div class="hidden sm:block flex-shrink-0 pt-1">
+<div class="w-10 h-10 rounded-full border border-outline-variant/30 overflow-hidden">
+<img alt="Sender Avatar" class="w-full h-full object-cover" data-alt="A moody, high-contrast silhouette portrait of a person against a glowing cyber-blue neon light strip in a pitch dark room. Minimalist, tech-noir aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLmHRUZ_cf6yFGyOiKtwl2Z0WEc42RZ6fQeGuHkZavGZ7r3eLnkXkM-I4k-DHQ0ITqz-7MaXrAcgGIuLqpxZ8xxpGiR08B-Q5DmYz0XIuYpCByrvUNTkHIUlK5731l-ga_Ik8HkOFZOJsPgMclnPTE1ITKLTYci1X9oqTLeYeZ9ivNW32DxiukjmBbSk-A6RJCdJQIUhdD32H7Ji7efh94fh8SH3zvQ9WVNPB5k1yHLk1BAfaVS7IA">
+</div>
+</div>
+<div class="flex-1 min-w-0 opacity-70 group-hover:opacity-100 transition-opacity">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-md text-body-md font-medium text-on-surface truncate">Elena Rostova</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">Yesterday</span>
+</div>
+<h4 class="font-body-md text-body-sm text-on-surface mb-1 truncate">Project Nexus: Q3 Deliverables</h4>
+<p class="font-body-md text-body-sm text-on-surface-variant line-clamp-2 pr-8">
+                                    I've uploaded the final structural diagrams for the Nexus deployment. Let me know if you need any adjustments to the API Gateway routing logic before we present to the stakeholders.
+                                </p>
+</div>
+<div class="flex flex-col items-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity absolute right-4 top-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded hover:bg-white/10">
+<span class="material-symbols-outlined text-[20px]" data-icon="star">star</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 rounded hover:bg-white/10">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Simple mobile sidebar toggle
+        const sidebar = document.getElementById('sidebar');
+        const openBtn = document.getElementById('openSidebarBtn');
+        const closeBtn = document.getElementById('closeSidebarBtn');
+        const overlay = document.getElementById('mobileMenuOverlay');
+
+        function openSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+            // small delay to allow display:block to apply before animating opacity
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+                overlay.classList.remove('pointer-events-none');
+            }, 10);
+        }
+
+        function closeSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('opacity-0');
+            overlay.classList.add('pointer-events-none');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 300);
+        }
+
+        openBtn.addEventListener('click', openSidebar);
+        closeBtn.addEventListener('click', closeSidebar);
+        overlay.addEventListener('click', closeSidebar);
+    </script>
+
+
+</body></html>

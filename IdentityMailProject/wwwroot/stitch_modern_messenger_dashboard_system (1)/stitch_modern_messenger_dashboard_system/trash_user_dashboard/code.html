@@ -1,0 +1,276 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>OmniMessage - Trash</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#cbc4d2",
+                        "on-secondary-container": "#bfb2da",
+                        "on-surface": "#e6e0e9",
+                        "on-background": "#e6e0e9",
+                        "inverse-on-surface": "#322f35",
+                        "tertiary": "#e7c365",
+                        "primary-container": "#6750a4",
+                        "background": "#141218",
+                        "surface-bright": "#3b383e",
+                        "inverse-primary": "#6750a4",
+                        "inverse-surface": "#e6e0e9",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "on-primary": "#381e72",
+                        "on-primary-fixed": "#22005d",
+                        "secondary-container": "#4d4465",
+                        "on-primary-container": "#e0d2ff",
+                        "surface-dim": "#141218",
+                        "surface-container-lowest": "#0f0d13",
+                        "on-tertiary-container": "#503d00",
+                        "on-tertiary-fixed": "#241a00",
+                        "secondary": "#cdc0e9",
+                        "primary-fixed": "#e9ddff",
+                        "on-secondary-fixed": "#1f1635",
+                        "error-container": "#93000a",
+                        "outline-variant": "#494551",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "surface-container": "#211f24",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#36343a",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "surface-tint": "#cfbcff",
+                        "primary": "#cfbcff",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "tertiary-fixed": "#ffdf93",
+                        "secondary-fixed": "#e9ddff",
+                        "tertiary-container": "#c9a74d",
+                        "surface-container-low": "#1d1b20",
+                        "surface-container-highest": "#36343a",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "error": "#ffb4ab",
+                        "surface-container-high": "#2b292f",
+                        "surface": "#141218",
+                        "on-tertiary": "#3e2e00",
+                        "outline": "#948e9c",
+                        "primary-fixed-dim": "#cfbcff",
+                        "on-secondary": "#342b4b"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "sidebar-width-expanded": "260px",
+                        "sidebar-width-collapsed": "72px",
+                        "container-margin-mobile": "16px",
+                        "unit": "8px",
+                        "container-margin-desktop": "32px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap');
+        
+        body {
+            background-color: #0F172A;
+            color: #e6e0e9;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 142, 156, 0.2);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 142, 156, 0.5);
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .message-row:hover .action-buttons {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex font-body-md text-body-md bg-background overflow-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 right-0 z-40 w-[calc(100%-var(--sidebar-width-collapsed))] bg-surface/70 dark:bg-surface/70 backdrop-blur-xl flex justify-between items-center h-16 px-gutter border-b border-outline-variant/15 transition-all duration-200">
+<div class="flex items-center gap-4 w-1/3">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-[#0F172A] border-none rounded-lg py-2 pl-10 pr-4 text-on-surface placeholder:text-on-surface-variant/50 focus:ring-1 focus:ring-primary focus:shadow-[0_0_15px_rgba(207,188,255,0.2)] transition-all font-body-sm text-body-sm" placeholder="Search trash..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full text-on-surface-variant hover:text-primary transition-colors duration-200 hover:bg-white/5">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant/30 object-cover" data-alt="A small circular profile picture of an abstract digital avatar. The image features a stylized, glowing geometric face against a deep navy background. The style is modern, sleek, and high-tech, fitting seamlessly into a dark-themed UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYrFWgL1ES5j3eDe-XQE7Y_fON9kvx_qu7tOW2lC8u-UzGk8wq7_oy2MSMQgeN0YY-xHEiCDvMfYGO0EahuaXQXnOOIHMyICKLAOvzcoliafq2IzsAcqCJopLRt5uzNHjgoQX285_AtVegs-1feFXs4PqIhhb4yo2ZUxOaaV_klx8IRc8QLRy1C88KSRmpB6XHy7diMcfKc2Vk5W4c6H5yqn70z_af63CWyHF_aF5XF35R4qHa9wQa">
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width-collapsed hover:w-sidebar-width-expanded dark:bg-surface-container/70 backdrop-blur-xl border-r border-outline-variant/15 shadow-xl shadow-primary/5 flex flex-col py-gutter px-4 z-50 bg-surface-container transition-all duration-200 group/sidebar overflow-hidden">
+<div class="mb-8 px-2">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary hidden">OmniMessage</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 hidden">System Interface</p>
+</div>
+<button class="w-full mb-6 py-3 px-4 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-label-md text-label-md flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(99,102,241,0.2)] hover:shadow-[0_0_25px_rgba(99,102,241,0.4)] transition-all hover:scale-[0.98]"><span class="material-symbols-outlined" data-icon="edit">edit</span><span class="hidden group-hover/sidebar:block">Compose</span></button>
+<nav class="flex-1 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined shrink-0" data-icon="inbox">inbox</span><span class="hidden group-hover/sidebar:block truncate">Inbox</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined shrink-0" data-icon="inbox">inbox</span><span class="hidden group-hover/sidebar:block truncate">Inbox</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined shrink-0" data-icon="inbox">inbox</span><span class="hidden group-hover/sidebar:block truncate">Inbox</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined shrink-0" data-icon="inbox">inbox</span><span class="hidden group-hover/sidebar:block truncate">Inbox</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container text-on-primary-container shadow-[0_0_15px_rgba(207,188,255,0.3)] font-label-md text-label-md scale-[0.98] transition-transform" href="#"><span class="material-symbols-outlined shrink-0" data-icon="inbox">inbox</span><span class="hidden group-hover/sidebar:block truncate">Inbox</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined shrink-0" data-icon="inbox">inbox</span><span class="hidden group-hover/sidebar:block truncate">Inbox</span></a>
+<div class="pt-4 mt-4 border-t border-outline-variant/15">
+<p class="px-3 text-xs font-semibold text-on-surface-variant/50 uppercase tracking-wider mb-2 hidden">Administration</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined shrink-0" data-icon="inbox">inbox</span><span class="hidden group-hover/sidebar:block truncate">Inbox</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined shrink-0" data-icon="inbox">inbox</span><span class="hidden group-hover/sidebar:block truncate">Inbox</span></a>
+</div>
+</nav>
+<div class="pt-4 border-t border-outline-variant/15 mt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined shrink-0" data-icon="inbox">inbox</span><span class="hidden group-hover/sidebar:block truncate">Inbox</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md" href="#"><span class="material-symbols-outlined shrink-0" data-icon="inbox">inbox</span><span class="hidden group-hover/sidebar:block truncate">Inbox</span></a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width-collapsed pt-16 flex-1 h-screen overflow-hidden flex flex-col bg-background transition-all duration-200 w-[calc(100%-var(--sidebar-width-collapsed))]">
+<!-- Header -->
+<header class="px-8 py-6 flex justify-between items-end border-b border-outline-variant/10 shrink-0">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Trash</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Messages that have been in Trash more than 30 days will be automatically deleted.</p>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 border border-error/30 text-error rounded-lg hover:bg-error/10 transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined" data-icon="delete_forever">delete_forever</span>
+                Empty Trash
+            </button>
+</header>
+<!-- List -->
+<div class="flex-1 overflow-y-auto px-8 py-6 relative">
+<div class="max-w-5xl mx-auto flex flex-col gap-2">
+<!-- Item 1 -->
+<div class="message-row glass-panel rounded-xl p-4 flex items-center gap-4 border border-outline-variant/10 hover:bg-surface-container-high transition-colors group relative cursor-pointer">
+<input class="w-5 h-5 rounded bg-[#0F172A] border-outline-variant/30 text-primary focus:ring-primary focus:ring-offset-background" type="checkbox">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 text-on-surface-variant font-label-md text-label-md">
+                        JD
+                    </div>
+<div class="flex-1 min-w-0 flex items-center gap-4">
+<div class="w-48 truncate font-label-md text-label-md text-on-surface">John Doe</div>
+<div class="flex-1 truncate">
+<span class="font-label-md text-label-md text-on-surface">Project Alpha Updates</span>
+<span class="text-on-surface-variant mx-2">-</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Here are the latest notes from the meeting...</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1 group-hover:hidden">Oct 24</span>
+<div class="action-buttons opacity-0 flex gap-2 transition-opacity">
+<button class="p-1.5 rounded bg-surface-container hover:bg-primary-container text-on-surface-variant hover:text-on-primary-container transition-colors border border-outline-variant/20" title="Restore">
+<span class="material-symbols-outlined text-[20px]" data-icon="restore">restore</span>
+</button>
+<button class="p-1.5 rounded bg-surface-container hover:bg-error-container text-on-surface-variant hover:text-on-error-container transition-colors border border-outline-variant/20" title="Delete Forever">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete_forever">delete_forever</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="message-row glass-panel rounded-xl p-4 flex items-center gap-4 border border-outline-variant/10 hover:bg-surface-container-high transition-colors group relative cursor-pointer">
+<input class="w-5 h-5 rounded bg-[#0F172A] border-outline-variant/30 text-primary focus:ring-primary focus:ring-offset-background" type="checkbox">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 text-on-surface-variant font-label-md text-label-md">
+                        SR
+                    </div>
+<div class="flex-1 min-w-0 flex items-center gap-4">
+<div class="w-48 truncate font-label-md text-label-md text-on-surface">System Report</div>
+<div class="flex-1 truncate">
+<span class="px-2 py-0.5 rounded text-[10px] uppercase font-bold bg-cyan-900/40 text-cyan-400 border border-cyan-800/50 mr-2">System</span>
+<span class="font-label-md text-label-md text-on-surface">Weekly Analytics Summary</span>
+<span class="text-on-surface-variant mx-2">-</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Automated report for week 42 generated...</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1 group-hover:hidden">Oct 23</span>
+<div class="action-buttons opacity-0 flex gap-2 transition-opacity">
+<button class="p-1.5 rounded bg-surface-container hover:bg-primary-container text-on-surface-variant hover:text-on-primary-container transition-colors border border-outline-variant/20" title="Restore">
+<span class="material-symbols-outlined text-[20px]" data-icon="restore">restore</span>
+</button>
+<button class="p-1.5 rounded bg-surface-container hover:bg-error-container text-on-surface-variant hover:text-on-error-container transition-colors border border-outline-variant/20" title="Delete Forever">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete_forever">delete_forever</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="message-row glass-panel rounded-xl p-4 flex items-center gap-4 border border-outline-variant/10 hover:bg-surface-container-high transition-colors group relative cursor-pointer">
+<input class="w-5 h-5 rounded bg-[#0F172A] border-outline-variant/30 text-primary focus:ring-primary focus:ring-offset-background" type="checkbox">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 text-on-surface-variant font-label-md text-label-md">
+                        MK
+                    </div>
+<div class="flex-1 min-w-0 flex items-center gap-4">
+<div class="w-48 truncate font-label-md text-label-md text-on-surface">Marketing Team</div>
+<div class="flex-1 truncate">
+<span class="font-label-md text-label-md text-on-surface">Q4 Campaign Assets</span>
+<span class="text-on-surface-variant mx-2">-</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Please review the attached banners for the...</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1 group-hover:hidden">Oct 20</span>
+<div class="action-buttons opacity-0 flex gap-2 transition-opacity">
+<button class="p-1.5 rounded bg-surface-container hover:bg-primary-container text-on-surface-variant hover:text-on-primary-container transition-colors border border-outline-variant/20" title="Restore">
+<span class="material-symbols-outlined text-[20px]" data-icon="restore">restore</span>
+</button>
+<button class="p-1.5 rounded bg-surface-container hover:bg-error-container text-on-surface-variant hover:text-on-error-container transition-colors border border-outline-variant/20" title="Delete Forever">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete_forever">delete_forever</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+</body></html>

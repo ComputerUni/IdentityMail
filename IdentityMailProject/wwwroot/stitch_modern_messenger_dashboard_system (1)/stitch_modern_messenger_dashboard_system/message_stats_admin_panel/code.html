@@ -1,0 +1,478 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>OmniMessage - System Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#cbc4d2",
+                      "on-secondary-container": "#bfb2da",
+                      "on-surface": "#e6e0e9",
+                      "on-background": "#e6e0e9",
+                      "inverse-on-surface": "#322f35",
+                      "tertiary": "#e7c365",
+                      "primary-container": "#6750a4",
+                      "background": "#141218",
+                      "surface-bright": "#3b383e",
+                      "inverse-primary": "#6750a4",
+                      "inverse-surface": "#e6e0e9",
+                      "tertiary-fixed-dim": "#e7c365",
+                      "on-primary": "#381e72",
+                      "on-primary-fixed": "#22005d",
+                      "secondary-container": "#4d4465",
+                      "on-primary-container": "#e0d2ff",
+                      "surface-dim": "#141218",
+                      "surface-container-lowest": "#0f0d13",
+                      "on-tertiary-container": "#503d00",
+                      "on-tertiary-fixed": "#241a00",
+                      "secondary": "#cdc0e9",
+                      "primary-fixed": "#e9ddff",
+                      "on-secondary-fixed": "#1f1635",
+                      "error-container": "#93000a",
+                      "outline-variant": "#494551",
+                      "on-primary-fixed-variant": "#4f378a",
+                      "surface-container": "#211f24",
+                      "on-error-container": "#ffdad6",
+                      "surface-variant": "#36343a",
+                      "secondary-fixed-dim": "#cdc0e9",
+                      "surface-tint": "#cfbcff",
+                      "primary": "#cfbcff",
+                      "on-error": "#690005",
+                      "on-tertiary-fixed-variant": "#594400",
+                      "tertiary-fixed": "#ffdf93",
+                      "secondary-fixed": "#e9ddff",
+                      "tertiary-container": "#c9a74d",
+                      "surface-container-low": "#1d1b20",
+                      "surface-container-highest": "#36343a",
+                      "on-secondary-fixed-variant": "#4b4263",
+                      "error": "#ffb4ab",
+                      "surface-container-high": "#2b292f",
+                      "surface": "#141218",
+                      "on-tertiary": "#3e2e00",
+                      "outline": "#948e9c",
+                      "primary-fixed-dim": "#cfbcff",
+                      "on-secondary": "#342b4b"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "sidebar-width-expanded": "260px",
+                      "sidebar-width-collapsed": "72px",
+                      "container-margin-mobile": "16px",
+                      "unit": "8px",
+                      "container-margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #0F172A; /* Level 0 Base */
+            color: #e6e0e9;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7); /* Level 1 */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .admin-glow {
+            box-shadow: 0 0 40px rgba(6, 182, 212, 0.15); /* Emerald/Cyan tinted soft shadow */
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(148, 142, 156, 0.2);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 142, 156, 0.5);
+        }
+      </style>
+</head>
+<body class="font-body-md text-body-md bg-background text-on-background overflow-hidden selection:bg-cyan-500/30 selection:text-cyan-50">
+<!-- TopNavBar -->
+<nav class="fixed top-0 right-0 z-40 w-full md:w-[calc(100%-var(--sidebar-width-collapsed))] bg-surface/70 backdrop-blur-xl border-b border-outline-variant/15 flex justify-between items-center h-16 px-gutter transition-all duration-300">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-md text-headline-md font-black text-primary dark:text-primary tracking-tight">OmniMessage</span>
+</div>
+<div class="flex items-center gap-6">
+<!-- Search -->
+<div class="hidden sm:flex items-center bg-surface-container-lowest rounded-full px-4 py-2 border border-outline-variant/30 focus-within:border-cyan-500/50 focus-within:shadow-[0_0_15px_rgba(6,182,212,0.2)] transition-all duration-200">
+<span class="material-symbols-outlined text-on-surface-variant mr-2 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface placeholder-on-surface-variant/50 w-64 font-body-sm" placeholder="Search system logs..." type="text">
+</div>
+<button class="text-on-surface-variant hover:text-cyan-400 transition-colors duration-200 relative group">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-cyan-500 rounded-full shadow-[0_0_8px_rgba(6,182,212,0.8)]"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-outline-variant/30 hover:border-cyan-400 transition-colors cursor-pointer">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A small, circular avatar image of a system administrator in a dark, high-tech control room setting. Neon blue and cyan lighting subtly illuminates the face. Professional, futuristic, and sleek aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABVMibCfxK99xaH2wY49rIJZZ7cnvLwXqz30X-UEi9FuY9NdlrwgpsFZ8uC0TeBdtyv-7UTig4SCO5Vkjak1bkHt71KZENWAZvKH8luC0N8hep1gtJ3ip8xIS35gdtctZlDgGOtoMUET3ChEVuwqPdPSwgGVEzBdT2UN6al4ixsZjAP6yxsTJ-OBeSHHbFTqORzoyaqwYFW0JMzAFiMof1THtGwuHijWm93-AQ1MZ1MdhE83zR9ahU">
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full z-50 flex flex-col py-gutter px-4 bg-surface-container/70 backdrop-blur-xl border-r border-outline-variant/15 shadow-xl transition-all duration-300 group/sidebar w-sidebar-width-collapsed hover:w-sidebar-width-expanded md:translate-x-0 overflow-hidden">
+<div class="flex items-center gap-3 mb-10 px-2"><div class="w-10 h-10 rounded-lg bg-cyan-500 flex items-center justify-center mb-4 group-hover/sidebar:mb-0 transition-all duration-300"><span class="material-symbols-outlined text-white">hub</span></div>
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-600 to-blue-800 flex items-center justify-center shadow-[0_0_15px_rgba(6,182,212,0.4)]">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+</div>
+<div>
+<h1 class="font-headline-md text-[16px] leading-[20px] font-bold text-on-surface tracking-wide opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap">System Admin</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant/70 opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap">Global Access</p>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-cyan-600 to-cyan-500 text-white rounded-lg py-3 px-4 flex items-center justify-center gap-2 mb-8 shadow-[0_4px_20px_rgba(6,182,212,0.3)] hover:shadow-[0_4px_25px_rgba(6,182,212,0.5)] hover:-translate-y-0.5 transition-all duration-200">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-label-md text-label-md font-semibold opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap">Generate Report</span>
+</button>
+<div class="flex-1 overflow-y-auto custom-scrollbar pr-2">
+<div class="space-y-1">
+<!-- Navigation Items -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface transition-all duration-200 group hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">inbox</span>
+<span class="font-label-md text-label-md opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap">Inbox</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface transition-all duration-200 group hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">send</span>
+<span class="font-label-md text-label-md opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap">Sent</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface transition-all duration-200 group hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">draft</span>
+<span class="font-label-md text-label-md opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap">Drafts</span>
+</a>
+<div class="h-px bg-outline-variant/20 my-4 mx-2"></div>
+<div class="px-4 py-2 font-label-sm text-label-sm text-on-surface-variant/50 uppercase tracking-widest">System</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-cyan-900/40 text-cyan-50 shadow-[0_0_15px_rgba(6,182,212,0.15)] border border-cyan-500/20 group relative overflow-hidden" href="#">
+<div class="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-transparent"></div>
+<span class="material-symbols-outlined relative z-10 text-cyan-400 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap" style="font-variation-settings: &quot;FILL&quot; 1;">dashboard</span>
+<span class="font-label-md text-label-md font-bold relative z-10">Admin Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface transition-all duration-200 group hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">group</span>
+<span class="font-label-md text-label-md opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap">User Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface transition-all duration-200 group hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">category</span>
+<span class="font-label-md text-label-md opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap">Categories</span>
+</a>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant/15 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface transition-all duration-200 group hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined group-hover:rotate-45 transition-transform duration-300">settings</span>
+<span class="font-label-md text-label-md opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-error hover:bg-error/10 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">logout</span>
+<span class="font-label-md text-label-md opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="md:ml-sidebar-width-collapsed pt-20 px-container-margin-mobile md:px-container-margin-desktop pb-12 min-h-screen overflow-y-auto custom-scrollbar relative transition-all duration-300">
+<!-- Background Ambient Glow -->
+<div class="fixed top-20 right-40 w-96 h-96 bg-cyan-900/20 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-20 left-1/3 w-80 h-80 bg-blue-900/10 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<!-- Header -->
+<header class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Message Statistics</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">System-wide data visualization and telemetry.</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest p-1 rounded-lg border border-outline-variant/20">
+<button class="px-4 py-1.5 rounded-md font-label-sm text-label-sm bg-cyan-900/50 text-cyan-300 shadow-sm border border-cyan-500/30">24H</button>
+<button class="px-4 py-1.5 rounded-md font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors">7D</button>
+<button class="px-4 py-1.5 rounded-md font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors">30D</button>
+</div>
+</header>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<!-- KPI Card 1 -->
+<div class="glass-card rounded-xl p-6 relative overflow-hidden group hover:border-cyan-500/30 transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-cyan-500">mark_email_unread</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-cyan-400 text-sm">trending_up</span>
+<span class="font-label-sm text-label-sm text-cyan-400 tracking-wider uppercase">Total Volume</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface mb-1">1.24M</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant/70">+12.5% vs last period</div>
+</div>
+<!-- KPI Card 2 -->
+<div class="glass-card rounded-xl p-6 relative overflow-hidden group hover:border-purple-500/30 transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-purple-500">speed</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-purple-400 text-sm">bolt</span>
+<span class="font-label-sm text-label-sm text-purple-400 tracking-wider uppercase">Avg Latency</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface mb-1">42<span class="text-2xl text-on-surface-variant/50 ml-1">ms</span></div>
+<div class="font-body-sm text-body-sm text-on-surface-variant/70">-2.1ms optimization</div>
+</div>
+<!-- KPI Card 3 -->
+<div class="glass-card rounded-xl p-6 relative overflow-hidden group hover:border-emerald-500/30 transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-emerald-500">security</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-emerald-400 text-sm">gpp_good</span>
+<span class="font-label-sm text-label-sm text-emerald-400 tracking-wider uppercase">Spam Filtered</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface mb-1">99.8<span class="text-2xl text-on-surface-variant/50 ml-1">%</span></div>
+<div class="font-body-sm text-body-sm text-on-surface-variant/70">84k threats blocked</div>
+</div>
+<!-- KPI Card 4 -->
+<div class="glass-card rounded-xl p-6 relative overflow-hidden group hover:border-amber-500/30 transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-amber-500">group_work</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-amber-400 text-sm">group</span>
+<span class="font-label-sm text-label-sm text-amber-400 tracking-wider uppercase">Active Users</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface mb-1">8,402</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant/70">Peak concurrency 9.1k</div>
+</div>
+</div>
+<!-- Bento Grid Charts -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8 auto-rows-[minmax(300px,auto)]">
+<!-- Main Chart: Volume Over Time (Spans 2 columns on large screens) -->
+<div class="glass-card rounded-xl p-6 lg:col-span-2 flex flex-col admin-glow">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-headline-md text-[18px] leading-[24px] font-semibold text-on-surface">Throughput Over Time</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Messages processed per hour</p>
+</div>
+<button class="text-on-surface-variant hover:text-cyan-400 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Mock Chart Area (CSS/HTML representation of a line chart) -->
+<div class="flex-1 w-full relative min-h-[200px] flex items-end justify-between px-2 pb-6 pt-10 border-b border-l border-outline-variant/20">
+<!-- Y-Axis Labels -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between -ml-8 text-xs text-on-surface-variant/50 font-label-sm">
+<span class="">50k</span>
+<span class="">40k</span>
+<span class="">30k</span>
+<span class="">20k</span>
+<span class="">10k</span>
+<span class="">0</span>
+</div>
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="w-full h-px bg-outline-variant/10"></div>
+<div class="w-full h-px bg-outline-variant/10"></div>
+<div class="w-full h-px bg-outline-variant/10"></div>
+<div class="w-full h-px bg-outline-variant/10"></div>
+<div class="w-full h-px bg-outline-variant/10"></div>
+<div class="w-full h-px bg-outline-variant/10"></div>
+</div>
+<!-- Bars/Data Points (Simplified visual representation) -->
+<div class="w-[8%] h-[30%] bg-gradient-to-t from-cyan-900/40 to-cyan-500/20 rounded-t-sm border-t border-cyan-400/50 relative group">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-xs text-on-surface whitespace-nowrap transition-opacity pointer-events-none">12k</div>
+</div>
+<div class="w-[8%] h-[45%] bg-gradient-to-t from-cyan-900/40 to-cyan-500/20 rounded-t-sm border-t border-cyan-400/50 relative group">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-xs text-on-surface whitespace-nowrap transition-opacity pointer-events-none">22k</div>
+</div>
+<div class="w-[8%] h-[60%] bg-gradient-to-t from-cyan-900/40 to-cyan-500/40 rounded-t-sm border-t border-cyan-400 relative group shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-xs text-cyan-400 whitespace-nowrap transition-opacity pointer-events-none border border-cyan-500/30">35k</div>
+</div>
+<div class="w-[8%] h-[80%] bg-gradient-to-t from-cyan-900/40 to-cyan-500/60 rounded-t-sm border-t-2 border-cyan-300 relative group shadow-[0_0_20px_rgba(6,182,212,0.5)]">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-xs text-cyan-300 whitespace-nowrap transition-opacity pointer-events-none border border-cyan-500/50">48k</div>
+</div>
+<div class="w-[8%] h-[75%] bg-gradient-to-t from-cyan-900/40 to-cyan-500/40 rounded-t-sm border-t border-cyan-400 relative group"></div>
+<div class="w-[8%] h-[50%] bg-gradient-to-t from-cyan-900/40 to-cyan-500/20 rounded-t-sm border-t border-cyan-400/50 relative group"></div>
+<div class="w-[8%] h-[35%] bg-gradient-to-t from-cyan-900/40 to-cyan-500/20 rounded-t-sm border-t border-cyan-400/50 relative group"></div>
+<div class="w-[8%] h-[40%] bg-gradient-to-t from-cyan-900/40 to-cyan-500/20 rounded-t-sm border-t border-cyan-400/50 relative group"></div>
+<div class="w-[8%] h-[55%] bg-gradient-to-t from-cyan-900/40 to-cyan-500/30 rounded-t-sm border-t border-cyan-400/70 relative group"></div>
+<div class="w-[8%] h-[65%] bg-gradient-to-t from-cyan-900/40 to-cyan-500/40 rounded-t-sm border-t border-cyan-400 relative group"></div>
+<!-- X-Axis Labels -->
+<div class="absolute -bottom-6 left-0 w-full flex justify-between text-xs text-on-surface-variant/50 font-label-sm">
+<span class="">00:00</span>
+<span class="">04:00</span>
+<span class="">08:00</span>
+<span class="">12:00</span>
+<span class="">16:00</span>
+<span class="">20:00</span>
+</div>
+</div>
+</div>
+<!-- Side Chart: Category Distribution -->
+<div class="glass-card rounded-xl p-6 flex flex-col">
+<div class="mb-6">
+<h3 class="font-headline-md text-[18px] leading-[24px] font-semibold text-on-surface">Category Distribution</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Top message typologies</p>
+</div>
+<div class="flex-1 flex flex-col justify-center gap-4">
+<!-- Progress Bar Item -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1.5">
+<span class="text-on-surface flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyan-400"></span> Alerts (System)</span>
+<span class="text-on-surface-variant">42%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden border border-outline-variant/10">
+<div class="bg-cyan-400 h-full rounded-full shadow-[0_0_10px_rgba(6,182,212,0.8)]" style="width: 42%"></div>
+</div>
+</div>
+<!-- Progress Bar Item -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1.5">
+<span class="text-on-surface flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-purple-400"></span> Direct Messages</span>
+<span class="text-on-surface-variant">28%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden border border-outline-variant/10">
+<div class="bg-purple-400 h-full rounded-full" style="width: 28%"></div>
+</div>
+</div>
+<!-- Progress Bar Item -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1.5">
+<span class="text-on-surface flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-400"></span> Group Threads</span>
+<span class="text-on-surface-variant">18%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden border border-outline-variant/10">
+<div class="bg-blue-400 h-full rounded-full" style="width: 18%"></div>
+</div>
+</div>
+<!-- Progress Bar Item -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1.5">
+<span class="text-on-surface flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-slate-400"></span> Automated Replies</span>
+<span class="text-on-surface-variant">12%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden border border-outline-variant/10">
+<div class="bg-slate-400 h-full rounded-full" style="width: 12%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+
+
+
+
+</body></html>

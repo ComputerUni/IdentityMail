@@ -1,0 +1,160 @@
+﻿<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>OmniMessage - User Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "tertiary-fixed": "#ffdf93",
+                            "on-tertiary-fixed": "#241a00",
+                            "inverse-on-surface": "#322f35",
+                            "on-tertiary": "#3e2e00",
+                            "on-surface": "#e6e0e9",
+                            "secondary-fixed": "#e9ddff",
+                            "tertiary": "#e7c365",
+                            "secondary-fixed-dim": "#cdc0e9",
+                            "surface": "#141218",
+                            "on-secondary-fixed-variant": "#4b4263",
+                            "surface-variant": "#36343a",
+                            "on-tertiary-container": "#503d00",
+                            "inverse-surface": "#e6e0e9",
+                            "error": "#ffb4ab",
+                            "on-error": "#690005",
+                            "on-primary-fixed-variant": "#4f378a",
+                            "surface-container-low": "#1d1b20",
+                            "outline-variant": "#494551",
+                            "on-primary-container": "#e0d2ff",
+                            "surface-container-high": "#2b292f",
+                            "primary-container": "#6750a4",
+                            "on-primary": "#381e72",
+                            "surface-bright": "#3b383e",
+                            "on-primary-fixed": "#22005d",
+                            "on-secondary-fixed": "#1f1635",
+                            "tertiary-fixed-dim": "#e7c365",
+                            "on-secondary-container": "#bfb2da",
+                            "primary-fixed": "#e9ddff",
+                            "surface-dim": "#141218",
+                            "error-container": "#93000a",
+                            "on-error-container": "#ffdad6",
+                            "on-background": "#e6e0e9",
+                            "surface-tint": "#cfbcff",
+                            "primary": "#cfbcff",
+                            "on-secondary": "#342b4b",
+                            "inverse-primary": "#6750a4",
+                            "surface-container-lowest": "#0f0d13",
+                            "surface-container-highest": "#36343a",
+                            "surface-container": "#211f24",
+                            "on-surface-variant": "#cbc4d2",
+                            "background": "#141218",
+                            "outline": "#948e9c",
+                            "secondary-container": "#4d4465",
+                            "tertiary-container": "#c9a74d",
+                            "on-tertiary-fixed-variant": "#594400",
+                            "secondary": "#cdc0e9",
+                            "primary-fixed-dim": "#cfbcff"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "sidebar-width-collapsed": "72px",
+                            "unit": "8px",
+                            "container-margin-mobile": "16px",
+                            "gutter": "24px",
+                            "sidebar-width-expanded": "260px",
+                            "container-margin-desktop": "32px"
+                        },
+                        "fontFamily": {
+                            "body-md": ["Inter"],
+                            "headline-lg-mobile": ["Inter"],
+                            "display-lg": ["Inter"],
+                            "headline-md": ["Inter"],
+                            "label-md": ["JetBrains Mono"],
+                            "headline-lg": ["Inter"],
+                            "label-sm": ["JetBrains Mono"],
+                            "body-sm": ["Inter"],
+                            "body-lg": ["Inter"]
+                        },
+                        "fontSize": {
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                            "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                            "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                        }
+                    },
+                },
+            }
+    </script>
+    <style>
+            /* Custom scrollbar for deep dark theme */
+            ::-webkit-scrollbar {
+                width: 4px;
+                height: 4px;
+            }
+
+            ::-webkit-scrollbar-track {
+                background: rgba(30, 41, 59, 0.1);
+            }
+
+            ::-webkit-scrollbar-thumb {
+                background: rgba(148, 142, 156, 0.2);
+                border-radius: 4px;
+            }
+
+                ::-webkit-scrollbar-thumb:hover {
+                    background: rgba(148, 142, 156, 0.5);
+                }
+
+            /* Interactive glow utilities */
+            .glass-panel {
+                background: rgba(30, 41, 59, 0.7);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .role-gradient-user {
+                background: linear-gradient(135deg, rgba(207, 188, 255, 0.1) 0%, rgba(103, 80, 164, 0.2) 100%);
+            }
+
+            .role-border-user {
+                border-color: rgba(207, 188, 255, 0.3);
+            }
+
+            .glow-shadow-user {
+                box-shadow: 0 0 40px rgba(207, 188, 255, 0.15);
+            }
+
+            .nav-item-transition {
+                transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            /* Specific material icon fills */
+            .material-symbols-outlined[data-weight="fill"] {
+                font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+
+            /* Abstract chart grid background */
+            .chart-grid {
+                background-image: linear-gradient(to right, rgba(203, 196, 210, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(203, 196, 210, 0.05) 1px, transparent 1px);
+                background-size: 20px 20px;
+            }
+    </style>
+</head>

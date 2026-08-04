@@ -1,9 +1,27 @@
 ﻿@model List<UserMessage>
 @{
+    Layout = null;
     ViewData["Title"] = "Index";
 }
 
-<h1>Merhaba, @ViewBag.fullName</h1>
+<!DOCTYPE html>
+<html class="dark" lang="en" style="">
+
+@await Component.InvokeAsync("_UserLayoutHead")
+
+<body class="bg-background text-on-surface font-body-md overflow-hidden selection:bg-primary-container selection:text-on-primary-container group">
+
+    @await Component.InvokeAsync("_UserLayoutTopBar")
+
+    @await Component.InvokeAsync("_UserLayoutSideBar")
+
+    @await Component.InvokeAsync("_UserLayoutMainContent")
+
+
+</body>
+</html>
+
+@* <h1>Merhaba, @ViewBag.fullName</h1>
 
 
 <table class="table table-bordered table-hover shadow-sm border-2">
@@ -32,4 +50,4 @@
 
 <a href="/Message/SendMail" class="btn btn-outline-dark">Yeni Mail Gönder</a>
 
-<a href="/Auth/Logout" class="btn btn-info">Çıkış Yap</a>
+<a href="/Auth/Logout" class="btn btn-info">Çıkış Yap</a> *@

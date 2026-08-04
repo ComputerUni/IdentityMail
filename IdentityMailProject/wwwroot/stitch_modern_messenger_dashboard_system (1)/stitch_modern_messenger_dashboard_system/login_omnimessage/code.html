@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - OmniMessage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-surface-variant": "#cbc4d2",
+                            "on-secondary-container": "#bfb2da",
+                            "on-surface": "#e6e0e9",
+                            "on-background": "#e6e0e9",
+                            "inverse-on-surface": "#322f35",
+                            "tertiary": "#e7c365",
+                            "primary-container": "#6750a4",
+                            "background": "#141218",
+                            "surface-bright": "#3b383e",
+                            "inverse-primary": "#6750a4",
+                            "inverse-surface": "#e6e0e9",
+                            "tertiary-fixed-dim": "#e7c365",
+                            "on-primary": "#381e72",
+                            "on-primary-fixed": "#22005d",
+                            "secondary-container": "#4d4465",
+                            "on-primary-container": "#e0d2ff",
+                            "surface-dim": "#141218",
+                            "surface-container-lowest": "#0f0d13",
+                            "on-tertiary-container": "#503d00",
+                            "on-tertiary-fixed": "#241a00",
+                            "secondary": "#cdc0e9",
+                            "primary-fixed": "#e9ddff",
+                            "on-secondary-fixed": "#1f1635",
+                            "error-container": "#93000a",
+                            "outline-variant": "#494551",
+                            "on-primary-fixed-variant": "#4f378a",
+                            "surface-container": "#211f24",
+                            "on-error-container": "#ffdad6",
+                            "surface-variant": "#36343a",
+                            "secondary-fixed-dim": "#cdc0e9",
+                            "surface-tint": "#cfbcff",
+                            "primary": "#cfbcff",
+                            "on-error": "#690005",
+                            "on-tertiary-fixed-variant": "#594400",
+                            "tertiary-fixed": "#ffdf93",
+                            "secondary-fixed": "#e9ddff",
+                            "tertiary-container": "#c9a74d",
+                            "surface-container-low": "#1d1b20",
+                            "surface-container-highest": "#36343a",
+                            "on-secondary-fixed-variant": "#4b4263",
+                            "error": "#ffb4ab",
+                            "surface-container-high": "#2b292f",
+                            "surface": "#141218",
+                            "on-tertiary": "#3e2e00",
+                            "outline": "#948e9c",
+                            "primary-fixed-dim": "#cfbcff",
+                            "on-secondary": "#342b4b"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "gutter": "24px",
+                            "sidebar-width-expanded": "260px",
+                            "sidebar-width-collapsed": "72px",
+                            "container-margin-mobile": "16px",
+                            "unit": "8px",
+                            "container-margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                            "headline-md": [
+                                    "Inter"
+                            ],
+                            "headline-lg-mobile": [
+                                    "Inter"
+                            ],
+                            "label-sm": [
+                                    "JetBrains Mono"
+                            ],
+                            "body-sm": [
+                                    "Inter"
+                            ],
+                            "display-lg": [
+                                    "Inter"
+                            ],
+                            "label-md": [
+                                    "JetBrains Mono"
+                            ],
+                            "body-md": [
+                                    "Inter"
+                            ],
+                            "body-lg": [
+                                    "Inter"
+                            ],
+                            "headline-lg": [
+                                    "Inter"
+                            ]
+                    },
+                    "fontSize": {
+                            "headline-md": [
+                                    "24px",
+                                    {
+                                            "lineHeight": "32px",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "headline-lg-mobile": [
+                                    "24px",
+                                    {
+                                            "lineHeight": "32px",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "label-sm": [
+                                    "12px",
+                                    {
+                                            "lineHeight": "14px",
+                                            "fontWeight": "500"
+                                    }
+                            ],
+                            "body-sm": [
+                                    "14px",
+                                    {
+                                            "lineHeight": "20px",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "display-lg": [
+                                    "48px",
+                                    {
+                                            "lineHeight": "56px",
+                                            "letterSpacing": "-0.02em",
+                                            "fontWeight": "700"
+                                    }
+                            ],
+                            "label-md": [
+                                    "14px",
+                                    {
+                                            "lineHeight": "16px",
+                                            "letterSpacing": "0.05em",
+                                            "fontWeight": "500"
+                                    }
+                            ],
+                            "body-md": [
+                                    "16px",
+                                    {
+                                            "lineHeight": "24px",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "body-lg": [
+                                    "18px",
+                                    {
+                                            "lineHeight": "28px",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "headline-lg": [
+                                    "32px",
+                                    {
+                                            "lineHeight": "40px",
+                                            "letterSpacing": "-0.01em",
+                                            "fontWeight": "600"
+                                    }
+                            ]
+                    }
+            },
+                },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 40px rgba(79, 70, 229, 0.3);
+        }
+        .bg-gradient-radial {
+            background-image: radial-gradient(circle at center, rgba(79, 70, 229, 0.15) 0%, rgba(15, 23, 42, 1) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-gradient-radial">
+<!-- Atmospheric Background Elements -->
+<div class="absolute inset-0 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-container/20 rounded-full blur-[100px] opacity-50 mix-blend-screen transform -translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary-container/20 rounded-full blur-[100px] opacity-50 mix-blend-screen transform translate-x-1/2 translate-y-1/2"></div>
+</div>
+<!-- Login Card -->
+<main class="w-full max-w-md relative z-10">
+<div class="glass-panel rounded-xl p-8 flex flex-col gap-8">
+<!-- Header -->
+<div class="text-center">
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight mb-2">OmniMessage</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Sign in to your account</p>
+</div>
+<!-- Form -->
+<form class="flex flex-col gap-6" onsubmit="event.preventDefault();">
+<div class="flex flex-col gap-4">
+<!-- Email Field -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="email">Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline w-5 h-5 flex items-center justify-center">mail</span>
+<input class="w-full bg-[#0F172A] border border-outline-variant rounded-lg py-3 pl-10 pr-4 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-[0_0_15px_rgba(207,188,255,0)] focus:shadow-[0_0_15px_rgba(207,188,255,0.3)] transition-all font-body-md text-body-md placeholder:text-outline-variant" id="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="password">Password</label>
+<a class="font-label-sm text-label-sm text-primary hover:text-primary-fixed transition-colors" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline w-5 h-5 flex items-center justify-center">lock</span>
+<input class="w-full bg-[#0F172A] border border-outline-variant rounded-lg py-3 pl-10 pr-4 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-[0_0_15px_rgba(207,188,255,0)] focus:shadow-[0_0_15px_rgba(207,188,255,0.3)] transition-all font-body-md text-body-md placeholder:text-outline-variant" id="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-gradient-to-r from-primary-container to-secondary-container text-white font-label-md text-label-md py-3 rounded-lg hover:from-primary hover:to-secondary transition-all hover:shadow-[0_0_20px_rgba(207,188,255,0.4)] active:scale-[0.98]" type="submit">
+                    Sign In
+                </button>
+</form>
+<!-- Divider -->
+<div class="flex items-center gap-4">
+<div class="h-px bg-outline-variant/50 flex-1"></div>
+<span class="font-label-sm text-label-sm text-outline">or continue with</span>
+<div class="h-px bg-outline-variant/50 flex-1"></div>
+</div>
+<!-- Social Logins -->
+<div class="flex gap-4">
+<button class="flex-1 bg-surface-container border border-outline-variant/50 hover:bg-surface-variant rounded-lg py-2.5 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-on-surface w-5 h-5">account_circle</span>
+</button>
+<button class="flex-1 bg-surface-container border border-outline-variant/50 hover:bg-surface-variant rounded-lg py-2.5 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-on-surface w-5 h-5">computer</span>
+</button>
+<button class="flex-1 bg-surface-container border border-outline-variant/50 hover:bg-surface-variant rounded-lg py-2.5 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-on-surface w-5 h-5">business</span>
+</button>
+</div>
+<!-- Footer -->
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-2">
+                Don't have an account? <a class="text-primary hover:text-primary-fixed transition-colors font-label-md" href="#">Register</a>
+</p>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register - OmniMessage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#cbc4d2",
+                        "on-secondary-container": "#bfb2da",
+                        "on-surface": "#e6e0e9",
+                        "on-background": "#e6e0e9",
+                        "inverse-on-surface": "#322f35",
+                        "tertiary": "#e7c365",
+                        "primary-container": "#6750a4",
+                        "background": "#141218",
+                        "surface-bright": "#3b383e",
+                        "inverse-primary": "#6750a4",
+                        "inverse-surface": "#e6e0e9",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "on-primary": "#381e72",
+                        "on-primary-fixed": "#22005d",
+                        "secondary-container": "#4d4465",
+                        "on-primary-container": "#e0d2ff",
+                        "surface-dim": "#141218",
+                        "surface-container-lowest": "#0f0d13",
+                        "on-tertiary-container": "#503d00",
+                        "on-tertiary-fixed": "#241a00",
+                        "secondary": "#cdc0e9",
+                        "primary-fixed": "#e9ddff",
+                        "on-secondary-fixed": "#1f1635",
+                        "error-container": "#93000a",
+                        "outline-variant": "#494551",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "surface-container": "#211f24",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#36343a",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "surface-tint": "#cfbcff",
+                        "primary": "#cfbcff",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "tertiary-fixed": "#ffdf93",
+                        "secondary-fixed": "#e9ddff",
+                        "tertiary-container": "#c9a74d",
+                        "surface-container-low": "#1d1b20",
+                        "surface-container-highest": "#36343a",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "error": "#ffb4ab",
+                        "surface-container-high": "#2b292f",
+                        "surface": "#141218",
+                        "on-tertiary": "#3e2e00",
+                        "outline": "#948e9c",
+                        "primary-fixed-dim": "#cfbcff",
+                        "on-secondary": "#342b4b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "sidebar-width-expanded": "260px",
+                        "sidebar-width-collapsed": "72px",
+                        "container-margin-mobile": "16px",
+                        "unit": "8px",
+                        "container-margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0F172A;
+            color: #e6e0e9;
+        }
+        .glass-panel {
+            background-color: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #cfbcff 0%, #e0d2ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .primary-button-gradient {
+            background: linear-gradient(135deg, #6750a4 0%, #4f378a 100%);
+            box-shadow: 0 4px 15px -3px rgba(103, 80, 164, 0.3);
+        }
+        .primary-button-gradient:hover {
+            background: linear-gradient(135deg, #7863b4 0%, #5d43a1 100%);
+            box-shadow: 0 8px 20px -3px rgba(103, 80, 164, 0.4);
+        }
+        .input-dark {
+            background-color: #0F172A;
+            border: 1px solid #494551;
+            color: #e6e0e9;
+        }
+        .input-dark:focus {
+            border-color: #cfbcff;
+            box-shadow: 0 0 0 4px rgba(207, 188, 255, 0.1);
+            outline: none;
+        }
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(103, 80, 164, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative overflow-hidden p-container-margin-mobile md:p-container-margin-desktop">
+<!-- Ambient Glow Background -->
+<div class="ambient-glow"></div>
+<!-- Registration Container -->
+<div class="glass-panel w-full max-w-md rounded-xl p-8 relative z-10">
+<!-- Header -->
+<div class="text-center mb-8">
+<h1 class="font-headline-lg text-headline-lg md:font-headline-lg md:text-headline-lg mb-2">
+<span class="gradient-text font-black tracking-tight">OmniMessage</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Create an account to join the network.</p>
+</div>
+<!-- Form -->
+<form action="#" class="space-y-6" method="POST">
+<div class="space-y-4">
+<!-- Full Name -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="fullName">Full Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant" data-icon="person">person</span>
+<input class="input-dark w-full pl-10 pr-4 py-3 rounded-lg font-body-md text-body-md transition-all duration-200" id="fullName" name="fullName" placeholder="John Doe" required="" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="email">Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant" data-icon="mail">mail</span>
+<input class="input-dark w-full pl-10 pr-4 py-3 rounded-lg font-body-md text-body-md transition-all duration-200" id="email" name="email" placeholder="john@example.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant" data-icon="lock">lock</span>
+<input class="input-dark w-full pl-10 pr-4 py-3 rounded-lg font-body-md text-body-md transition-all duration-200" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<!-- Confirm Password -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="confirmPassword">Confirm Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant" data-icon="lock_reset">lock_reset</span>
+<input class="input-dark w-full pl-10 pr-4 py-3 rounded-lg font-body-md text-body-md transition-all duration-200" id="confirmPassword" name="confirmPassword" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+</div>
+<!-- Terms -->
+<div class="flex items-start">
+<div class="flex h-6 items-center">
+<input class="h-4 w-4 rounded border-outline-variant bg-surface-container text-primary-container focus:ring-primary focus:ring-offset-background cursor-pointer" id="terms" name="terms" required="" type="checkbox"/>
+</div>
+<div class="ml-3 text-sm leading-6">
+<label class="font-body-sm text-body-sm text-on-surface-variant cursor-pointer" for="terms">
+                        I agree to the <a class="text-primary hover:text-primary-fixed-dim transition-colors underline" href="#">Terms and Conditions</a> and <a class="text-primary hover:text-primary-fixed-dim transition-colors underline" href="#">Privacy Policy</a>.
+                    </label>
+</div>
+</div>
+<!-- Submit -->
+<div>
+<button class="primary-button-gradient w-full flex justify-center py-3 px-4 border border-transparent rounded-lg font-label-md text-label-md text-white transition-all duration-200 active:scale-[0.98]" type="submit">
+                    Sign Up
+                </button>
+</div>
+</form>
+<!-- Footer -->
+<div class="mt-8 text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Already have an account? 
+                <a class="font-medium text-primary hover:text-primary-fixed-dim transition-colors" href="#">Log in</a>
+</p>
+</div>
+</div>
+</body></html>

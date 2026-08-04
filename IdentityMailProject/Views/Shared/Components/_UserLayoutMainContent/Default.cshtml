@@ -1,0 +1,21 @@
+﻿<main class="md:ml-[var(--spacing-sidebar-width-collapsed)] group-hover:md:ml-[var(--spacing-sidebar-width-expanded)] pt-16 h-screen overflow-y-auto overflow-x-hidden relative transition-all duration-300">
+
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-secondary/5 rounded-full blur-[150px]"></div>
+    </div>
+
+    <div class="relative z-10 p-container-margin-mobile md:p-container-margin-desktop max-w-[1400px] mx-auto space-y-6">
+
+        @await Component.InvokeAsync("_UserLayoutWelcomeHeader")
+
+        @await Component.InvokeAsync("_UserLayoutMetrics")
+
+        @await Component.InvokeAsync("_UserLayoutChartsAndRecent")
+
+        @await Component.InvokeAsync("_UserLayoutAlerts")
+
+    </div>
+    <!-- Bottom spacing -->
+    <div class="h-8"></div>
+</main>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OmniMessage - Compose</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#cbc4d2",
+                      "on-secondary-container": "#bfb2da",
+                      "on-surface": "#e6e0e9",
+                      "on-background": "#e6e0e9",
+                      "inverse-on-surface": "#322f35",
+                      "tertiary": "#e7c365",
+                      "primary-container": "#6750a4",
+                      "background": "#141218",
+                      "surface-bright": "#3b383e",
+                      "inverse-primary": "#6750a4",
+                      "inverse-surface": "#e6e0e9",
+                      "tertiary-fixed-dim": "#e7c365",
+                      "on-primary": "#381e72",
+                      "on-primary-fixed": "#22005d",
+                      "secondary-container": "#4d4465",
+                      "on-primary-container": "#e0d2ff",
+                      "surface-dim": "#141218",
+                      "surface-container-lowest": "#0f0d13",
+                      "on-tertiary-container": "#503d00",
+                      "on-tertiary-fixed": "#241a00",
+                      "secondary": "#cdc0e9",
+                      "primary-fixed": "#e9ddff",
+                      "on-secondary-fixed": "#1f1635",
+                      "error-container": "#93000a",
+                      "outline-variant": "#494551",
+                      "on-primary-fixed-variant": "#4f378a",
+                      "surface-container": "#211f24",
+                      "on-error-container": "#ffdad6",
+                      "surface-variant": "#36343a",
+                      "secondary-fixed-dim": "#cdc0e9",
+                      "surface-tint": "#cfbcff",
+                      "primary": "#cfbcff",
+                      "on-error": "#690005",
+                      "on-tertiary-fixed-variant": "#594400",
+                      "tertiary-fixed": "#ffdf93",
+                      "secondary-fixed": "#e9ddff",
+                      "tertiary-container": "#c9a74d",
+                      "surface-container-low": "#1d1b20",
+                      "surface-container-highest": "#36343a",
+                      "on-secondary-fixed-variant": "#4b4263",
+                      "error": "#ffb4ab",
+                      "surface-container-high": "#2b292f",
+                      "surface": "#141218",
+                      "on-tertiary": "#3e2e00",
+                      "outline": "#948e9c",
+                      "primary-fixed-dim": "#cfbcff",
+                      "on-secondary": "#342b4b"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "sidebar-width-expanded": "260px",
+                      "sidebar-width-collapsed": "72px",
+                      "container-margin-mobile": "16px",
+                      "unit": "8px",
+                      "container-margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0F172A; /* Base Dark */
+            color: theme('colors.on-surface');
+            min-height: 100vh;
+        }
+        
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background-color: rgba(30, 41, 59, 0.9); /* Level 2 */
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .glass-input {
+            background-color: #0F172A;
+            border: 1px solid theme('colors.outline-variant');
+            transition: all 0.2s ease;
+        }
+        .glass-input:focus {
+            border-color: theme('colors.primary');
+            box-shadow: 0 0 0 4px rgba(207, 188, 255, 0.1);
+            outline: none;
+        }
+
+        .primary-gradient-btn {
+            background: linear-gradient(135deg, theme('colors.primary-container') 0%, theme('colors.on-primary-fixed-variant') 100%);
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+        .primary-gradient-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .primary-gradient-btn:hover::before {
+            opacity: 1;
+        }
+        .primary-gradient-btn:hover {
+            box-shadow: 0 0 20px rgba(207, 188, 255, 0.2);
+        }
+
+        /* Slim Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 142, 156, 0.2);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 142, 156, 0.5);
+        }
+
+        /* Ambient Glow */
+        .ambient-glow {
+            box-shadow: 0 20px 80px -20px rgba(207, 188, 255, 0.15);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 md:p-8">
+<!-- Compose Modal Overlay -->
+<div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 sm:p-6 md:p-gutter">
+<!-- Modal Content Container -->
+<div class="glass-panel w-full max-w-4xl max-h-full flex flex-col rounded-xl overflow-hidden shadow-2xl ambient-glow relative">
+<!-- Header -->
+<header class="flex items-center justify-between px-6 py-4 border-b border-outline-variant/30 bg-surface-container/50">
+<h2 class="font-headline-md text-headline-md text-on-surface">New Message</h2>
+<div class="flex items-center gap-2">
+<button aria-label="Minimize" class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg hover:bg-white/5">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">remove</span>
+</button>
+<button aria-label="Close" class="p-2 text-on-surface-variant hover:text-error transition-colors rounded-lg hover:bg-white/5">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Body -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- To Field -->
+<div class="relative group">
+<div class="flex items-center bg-[#0F172A] border border-outline-variant rounded-lg px-3 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<span class="font-label-md text-label-md text-on-surface-variant mr-3 w-12 text-right">To:</span>
+<div class="flex flex-wrap gap-2 items-center flex-1">
+<!-- Selected User Chip -->
+<div class="flex items-center bg-primary-container/20 text-primary border border-primary/30 rounded-full pl-1 pr-2 py-1 gap-1">
+<img class="w-5 h-5 rounded-full object-cover" data-alt="A macro shot of a sleek, dark-themed avatar placeholder, showing subtle geometric lines and a soft glowing blue accent on a charcoal background, high tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWeR3jpX56urUfG-G_nXlLNhUMosAjzBNRWsOwekYcZhw87xAP3AOckHA0po7URgeGPBlM8CaEFZ4q6PiEcqs1xoIuhsgm2sLJCqQlekIS4BOisCgzdS01jk2-OL-P8gzVO4U_NilYRsMLrkH6_oH7riZW-Na_de9RiDLqEg7Irx5NkTHtthbjXMhUjAer7JYDPanR9vjdT1mN0UEKCzTAzJN_l0OYFSsiaWAdxd-LUBqztCrc9qXS"/>
+<span class="font-body-sm text-body-sm">admin@omni.system</span>
+<button class="ml-1 opacity-70 hover:opacity-100 flex items-center"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+<input class="flex-1 bg-transparent border-none text-on-surface font-body-md focus:ring-0 min-w-[150px] p-0 h-8 placeholder:text-on-surface-variant/50" placeholder="Search users..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Subject Field -->
+<div class="relative">
+<div class="flex items-center bg-[#0F172A] border border-outline-variant rounded-lg px-3 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<span class="font-label-md text-label-md text-on-surface-variant mr-3 w-12 text-right">Subj:</span>
+<input class="flex-1 bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-0 h-8 placeholder:text-on-surface-variant/50" placeholder="Enter subject line" type="text"/>
+</div>
+</div>
+<!-- Rich Text Editor Area -->
+<div class="flex flex-col flex-1 border border-outline-variant rounded-lg overflow-hidden bg-[#0F172A] focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all min-h-[300px]">
+<!-- Formatting Toolbar -->
+<div class="flex items-center gap-1 p-2 border-b border-outline-variant/30 bg-surface-container/30 flex-wrap">
+<button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">format_bold</span></button>
+<button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">format_italic</span></button>
+<button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">format_underlined</span></button>
+<div class="w-px h-5 bg-outline-variant/50 mx-1"></div>
+<button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">format_list_bulleted</span></button>
+<button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">format_list_numbered</span></button>
+<div class="w-px h-5 bg-outline-variant/50 mx-1"></div>
+<button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">link</span></button>
+<button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">code</span></button>
+</div>
+<!-- Text Area -->
+<textarea class="flex-1 w-full bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-4 resize-none placeholder:text-on-surface-variant/40" placeholder="Type your message here..."></textarea>
+</div>
+</div>
+<!-- Footer Actions -->
+<footer class="flex items-center justify-between px-6 py-4 border-t border-outline-variant/30 bg-surface-container/50">
+<div class="flex items-center gap-3">
+<button aria-label="Attach File" class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg hover:bg-white/5 flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">attach_file</span>
+<span class="font-label-md text-label-md hidden sm:inline">Attach</span>
+</button>
+<button aria-label="Insert Image" class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg hover:bg-white/5 flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">image</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface border border-outline-variant rounded-lg hover:bg-white/5 transition-all">
+                        Save Draft
+                    </button>
+<button class="primary-gradient-btn px-6 py-2 rounded-lg flex items-center gap-2 text-white font-label-md text-label-md shadow-lg shadow-primary/20">
+<span>Send</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

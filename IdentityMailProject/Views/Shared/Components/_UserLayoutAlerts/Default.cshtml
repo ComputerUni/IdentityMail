@@ -1,0 +1,48 @@
+﻿@model UserDashboardMessagesViewModel
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <div class="glass-panel rounded-xl p-6 flex flex-col">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Gelen Mesajlar</h3>
+            <button class="text-primary hover:text-primary-fixed-dim text-label-sm font-label-sm transition-colors">View All</button>
+        </div>
+        <div class="space-y-4">
+            @foreach (var receive in Model.ReceiveMessages)
+            {
+                <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-high/50 transition-colors cursor-pointer border border-outline-variant/10">
+                    <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined">mail</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-label-md text-on-surface truncate">@receive.Subject</p>
+                        <p class="font-body-sm text-on-surface-variant truncate">@receive.Sender.FirstName @receive.Sender.LastName</p>
+                    </div>
+                    <span class="text-[10px] text-on-surface-variant">@receive.SendDate.ToString("g")</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="glass-panel rounded-xl p-6 flex flex-col">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Gönderilen Mesajlar</h3>
+            <button class="text-primary hover:text-primary-fixed-dim text-label-sm font-label-sm transition-colors">History</button>
+        </div>
+        <div class="space-y-4">
+            @foreach (var sent in Model.SentMessages)
+            {
+                <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-high/50 transition-colors cursor-pointer border border-outline-variant/10">
+                    <div class="w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+                        <span class="material-symbols-outlined">send</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-label-md text-on-surface truncate">@sent.Subject</p>
+                        <p class="font-body-sm text-on-surface-variant truncate">@sent.Receiver.FirstName @sent.Receiver.LastName</p>
+                    </div>
+                    <span class="text-[10px] text-on-surface-variant">@sent.SendDate.ToString("g")</span>
+                </div>
+            }
+        </div>
+    </div>
+</div>

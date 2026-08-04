@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OmniMessage - Forgot Password</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#cbc4d2",
+                      "on-secondary-container": "#bfb2da",
+                      "on-surface": "#e6e0e9",
+                      "on-background": "#e6e0e9",
+                      "inverse-on-surface": "#322f35",
+                      "tertiary": "#e7c365",
+                      "primary-container": "#6750a4",
+                      "background": "#141218",
+                      "surface-bright": "#3b383e",
+                      "inverse-primary": "#6750a4",
+                      "inverse-surface": "#e6e0e9",
+                      "tertiary-fixed-dim": "#e7c365",
+                      "on-primary": "#381e72",
+                      "on-primary-fixed": "#22005d",
+                      "secondary-container": "#4d4465",
+                      "on-primary-container": "#e0d2ff",
+                      "surface-dim": "#141218",
+                      "surface-container-lowest": "#0f0d13",
+                      "on-tertiary-container": "#503d00",
+                      "on-tertiary-fixed": "#241a00",
+                      "secondary": "#cdc0e9",
+                      "primary-fixed": "#e9ddff",
+                      "on-secondary-fixed": "#1f1635",
+                      "error-container": "#93000a",
+                      "outline-variant": "#494551",
+                      "on-primary-fixed-variant": "#4f378a",
+                      "surface-container": "#211f24",
+                      "on-error-container": "#ffdad6",
+                      "surface-variant": "#36343a",
+                      "secondary-fixed-dim": "#cdc0e9",
+                      "surface-tint": "#cfbcff",
+                      "primary": "#cfbcff",
+                      "on-error": "#690005",
+                      "on-tertiary-fixed-variant": "#594400",
+                      "tertiary-fixed": "#ffdf93",
+                      "secondary-fixed": "#e9ddff",
+                      "tertiary-container": "#c9a74d",
+                      "surface-container-low": "#1d1b20",
+                      "surface-container-highest": "#36343a",
+                      "on-secondary-fixed-variant": "#4b4263",
+                      "error": "#ffb4ab",
+                      "surface-container-high": "#2b292f",
+                      "surface": "#141218",
+                      "on-tertiary": "#3e2e00",
+                      "outline": "#948e9c",
+                      "primary-fixed-dim": "#cfbcff",
+                      "on-secondary": "#342b4b"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "sidebar-width-expanded": "260px",
+                      "sidebar-width-collapsed": "72px",
+                      "container-margin-mobile": "16px",
+                      "unit": "8px",
+                      "container-margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+            },
+          }
+        }
+      </script>
+<style>
+          .glass-panel {
+              background: rgba(30, 41, 59, 0.7);
+              backdrop-filter: blur(20px);
+              -webkit-backdrop-filter: blur(20px);
+          }
+          
+          .glass-panel-level-2 {
+              background: rgba(30, 41, 59, 0.9);
+              backdrop-filter: blur(40px);
+              -webkit-backdrop-filter: blur(40px);
+              border: 1px solid rgba(255, 255, 255, 0.15);
+          }
+
+          .gradient-text-user {
+              background: linear-gradient(135deg, #cfbcff 0%, #cdc0e9 100%);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+          }
+
+          .btn-primary-gradient {
+              background: linear-gradient(135deg, #6750a4 0%, #4f378a 100%);
+              box-shadow: 0 4px 20px -2px rgba(103, 80, 164, 0.4);
+          }
+          
+          .glow-shadow {
+              box-shadow: 0 0 40px rgba(103, 80, 164, 0.3);
+          }
+
+          .input-field {
+              background-color: #0F172A;
+              border: 1px solid rgba(73, 69, 81, 0.5);
+              transition: all 0.3s ease;
+          }
+          .input-field:focus {
+              border-color: #cfbcff;
+              box-shadow: 0 0 0 4px rgba(207, 188, 255, 0.1);
+              outline: none;
+          }
+          
+          /* Ambient Background Animation */
+          @keyframes float {
+              0% { transform: translateY(0px) scale(1); opacity: 0.3; }
+              50% { transform: translateY(-20px) scale(1.05); opacity: 0.5; }
+              100% { transform: translateY(0px) scale(1); opacity: 0.3; }
+          }
+          .ambient-orb {
+              position: absolute;
+              border-radius: 50%;
+              filter: blur(80px);
+              z-index: -1;
+              animation: float 10s ease-in-out infinite;
+          }
+          .orb-1 {
+              width: 400px;
+              height: 400px;
+              background: rgba(103, 80, 164, 0.2);
+              top: -100px;
+              left: -100px;
+          }
+          .orb-2 {
+              width: 500px;
+              height: 500px;
+              background: rgba(77, 68, 101, 0.2);
+              bottom: -150px;
+              right: -100px;
+              animation-delay: -5s;
+          }
+      </style>
+</head>
+<body class="bg-[#0F172A] text-on-surface min-h-screen flex items-center justify-center relative overflow-hidden font-body-md text-body-md">
+<!-- Ambient Background -->
+<div class="ambient-orb orb-1"></div>
+<div class="ambient-orb orb-2"></div>
+<div class="w-full max-w-md px-container-margin-mobile md:px-0 z-10">
+<!-- Logo Header -->
+<div class="text-center mb-8">
+<h1 class="font-display-lg text-display-lg text-primary gradient-text-user mb-2">OmniMessage</h1>
+<p class="text-on-surface-variant font-body-md text-body-md">Secure Communication Protocol</p>
+</div>
+<!-- Forgot Password Card -->
+<div class="glass-panel-level-2 rounded-xl p-8 glow-shadow relative overflow-hidden">
+<!-- Decorative accent line -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary"></div>
+<div class="mb-8">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Reset Password</h2>
+<p class="text-on-surface-variant font-body-sm text-body-sm">
+                    Enter your email address and we'll send you a link to securely reset your password.
+                </p>
+</div>
+<form action="#" class="space-y-6" method="POST">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="email">Email address</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant text-opacity-50">mail</span>
+</div>
+<input class="input-field block w-full pl-10 pr-3 py-3 rounded-lg text-on-surface placeholder-on-surface-variant/50 focus:ring-0 sm:text-sm" id="email" name="email" placeholder="user@omnimessage.com" required="" type="email"/>
+</div>
+</div>
+<div class="pt-2">
+<button class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm font-label-md text-label-md text-white btn-primary-gradient hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-container focus:ring-offset-[#0F172A]" type="submit">
+<span>Send Reset Link</span>
+<span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="text-center pt-4">
+<a class="inline-flex items-center text-primary hover:text-secondary font-label-md text-label-md transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-1 text-sm">arrow_back</span>
+                        Back to login
+                    </a>
+</div>
+</form>
+</div>
+<!-- Footer Links -->
+<div class="mt-8 flex justify-center space-x-6 text-on-surface-variant font-label-sm text-label-sm">
+<a class="hover:text-primary transition-colors" href="#">Help Center</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</body></html>
