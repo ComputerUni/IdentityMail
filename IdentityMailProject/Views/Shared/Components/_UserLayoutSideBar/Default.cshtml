@@ -1,4 +1,4 @@
-﻿<aside class="fixed left-0 top-0 h-full w-[var(--spacing-sidebar-width-collapsed)] hover:w-[var(--spacing-sidebar-width-expanded)] flex flex-col py-gutter px-3 bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-xl border-r border-outline-variant/15 shadow-xl shadow-primary/5 z-50 transition-all duration-300 group overflow-hidden">
+﻿<aside class="fixed left-0 top-0 h-full w-20 hover:w-64 flex flex-col py-6 px-3 bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-xl border-r border-outline-variant/15 shadow-xl shadow-primary/5 z-50 transition-all duration-300 group overflow-hidden">
     <!-- Header -->
     <div class="flex items-center gap-3 px-2 mb-8 overflow-hidden">
         <div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center shadow-[0_0_15px_rgba(207,188,255,0.2)] shrink-0">
@@ -18,15 +18,23 @@
 
     <!-- Navigation Tabs -->
     <nav class="flex-1 overflow-y-auto pr-2 space-y-1">
+
+        <!-- Tab 1: Giden Kutusu -->
+        <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg group text-decoration-none" href="/Message/Index/">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-primary transition-colors">grid_view</span>
+            <span class="font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Dashboard</span>
+        </a>
+
+
         <!-- Tab 0: Gelen Kutusu -->
-        <a class="flex items-center gap-3 px-3 py-2.5 bg-primary-container text-on-primary-container rounded-lg shadow-[0_0_15px_rgba(207,188,255,0.3)] active:scale-[0.98] transition-transform group text-decoration-none" href="/Message/Index/">
+        <a class="flex items-center gap-3 px-3 py-2.5 bg-primary-container text-on-primary-container rounded-lg shadow-[0_0_15px_rgba(207,188,255,0.3)] active:scale-[0.98] transition-transform group text-decoration-none" href="/Message/MailList/">
             <span class="material-symbols-outlined text-[20px] shrink-0" data-weight="fill">inbox</span>
             <span class="font-label-md text-label-md flex-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Gelen Kutusu</span>
             <span class="bg-primary/20 text-primary px-2 py-0.5 rounded-full font-label-sm text-[10px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">12</span>
         </a>
 
         <!-- Tab 1: Giden Kutusu -->
-        <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg group text-decoration-none" href="#">
+        <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg group text-decoration-none" href="/Message/ReceiveMailList/">
             <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-primary transition-colors">send</span>
             <span class="font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Giden Kutusu</span>
         </a>
@@ -59,9 +67,9 @@
 
     <!-- Footer -->
     <div class="pt-4 mt-auto border-t border-outline-variant/20 space-y-1">
-        <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg group text-decoration-none" href="#">
-            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-on-surface transition-colors">settings</span>
-            <span class="font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Ayarlar</span>
+        <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg group text-decoration-none" href="/Profile/Index">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-on-surface transition-colors">manage_accounts</span>
+            <span class="font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Profilim</span>
         </a>
         <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-error transition-all duration-200 rounded-lg group text-decoration-none" href="/Auth/Logout">
             <span class="material-symbols-outlined text-[20px] shrink-0">logout</span>

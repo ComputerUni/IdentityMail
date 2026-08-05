@@ -158,3 +158,5 @@ C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMa
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.genruntimeconfig.cache
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\ref\IdentityMailProject.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.sourcelink.json
+C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\AutoMapper.dll
+C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll

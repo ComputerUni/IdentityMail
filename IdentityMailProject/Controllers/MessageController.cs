@@ -19,6 +19,21 @@ namespace IdentityMailProject.Controllers
             return View(messages);
         }
 
+        public async Task<IActionResult> MailList()
+        {
+            var user = await _userManager.FindByNameAsync(User.Identity.Name);
+            ViewBag.fullName = user.FirstName + " " + user.LastName;
+            var messages = await _context.UserMessages.Include(x => x.Sender).Where(x => x.ReceiverId == user.Id).ToListAsync();
+            return View(messages);
+        }
+
+        public async Task<IActionResult> ReceiveMailList()
+        {
+            var user = await _userManager.FindByNameAsync(User.Identity.Name);
+            var messages = await _context.UserMessages.Include(x => x.Receiver).Where(x => x.SenderId == user.Id).OrderByDescending(x => x.SendDate).ToListAsync();
+            return View(messages);
+        }
+
         public IActionResult SendMail()
         {
             return View();

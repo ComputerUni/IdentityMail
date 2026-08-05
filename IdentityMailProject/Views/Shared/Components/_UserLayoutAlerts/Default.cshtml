@@ -5,7 +5,7 @@
     <div class="glass-panel rounded-xl p-6 flex flex-col">
         <div class="flex justify-between items-center mb-6">
             <h3 class="font-headline-md text-headline-md text-on-surface">Gelen Mesajlar</h3>
-            <button class="text-primary hover:text-primary-fixed-dim text-label-sm font-label-sm transition-colors">View All</button>
+            <a href="/Message/MailList/" class="text-primary hover:text-primary-fixed-dim text-label-sm font-label-sm transition-colors">Hepsini Gör</a>
         </div>
         <div class="space-y-4">
             @foreach (var receive in Model.ReceiveMessages)
@@ -27,7 +27,7 @@
     <div class="glass-panel rounded-xl p-6 flex flex-col">
         <div class="flex justify-between items-center mb-6">
             <h3 class="font-headline-md text-headline-md text-on-surface">Gönderilen Mesajlar</h3>
-            <button class="text-primary hover:text-primary-fixed-dim text-label-sm font-label-sm transition-colors">History</button>
+            <a href="/Message/ReceiveMailList/" class="text-primary hover:text-primary-fixed-dim text-label-sm font-label-sm transition-colors">Hepsini Gör</a>
         </div>
         <div class="space-y-4">
             @foreach (var sent in Model.SentMessages)

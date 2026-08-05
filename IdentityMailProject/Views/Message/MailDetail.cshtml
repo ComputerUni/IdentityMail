@@ -1,21 +1,22 @@
 ﻿@model UserMessage
 
 @{
+    Layout = null;
     ViewData["Title"] = "Mail Detay";
 }
 
-<div class="card shadow-sm mt-3">
-    <div class="card-header">
-        <h5>@Model.Subject</h5>
-    </div>
-    <div class="card-body">
-        <p><strong>Gönderen:</strong> @Model.Sender.FirstName @Model.Sender.LastName</p>
-        <p><strong>Email:</strong> @Model.Sender.Email</p>
-        <p><strong>Tarih:</strong> @Model.SendDate.ToLongDateString()</p>
-        <hr />
-        <p>@Model.Body</p>
-    </div>
-    <div class="card-footer">
-        <a asp-action="Index" class="btn btn-outline-secondary">Geri Dön</a>
-    </div>
-</div>
+<!DOCTYPE html>
+<html class="dark" lang="en" style="">
+
+@await Component.InvokeAsync("_UserLayoutHead")
+
+<body class="bg-background text-on-surface font-body-md overflow-hidden selection:bg-primary-container selection:text-on-primary-container group">
+
+    @await Component.InvokeAsync("_UserLayoutTopBar")
+
+    @await Component.InvokeAsync("_UserLayoutSideBar")
+
+    @await Component.InvokeAsync("_UserLayoutMailDetail")
+
+</body>
+</html>

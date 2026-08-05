@@ -1,0 +1,41 @@
+﻿@model UserMessage
+
+<main class="flex-1 overflow-y-auto p-6 md:p-8">
+    <div class="flex justify-center w-full">
+        <div class="glass-panel w-full max-w-4xl bg-[#0F172A]/60 border border-outline-variant/30 rounded-xl overflow-hidden shadow-2xl">
+
+            <div class="px-6 py-5 border-b border-outline-variant/30 flex items-center justify-between bg-surface-container/20">
+                <h3 class="font-headline-sm text-on-surface font-semibold text-lg">@Model.Subject</h3>
+                <span class="text-xs text-on-surface-variant whitespace-nowrap">@Model.SendDate.ToString("dd.MM.yyyy - HH:mm")</span>
+            </div>
+
+            <div class="p-6 md:p-8 space-y-6">
+                <div class="flex items-center gap-3 pb-6 border-b border-outline-variant/10">
+                    <div class="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-sm border border-primary/30 shrink-0">
+                        <span>@Model.Sender.FirstName.Substring(0, 1)@Model.Sender.LastName.Substring(0, 1)</span>
+                    </div>
+                    <div>
+                        <span class="font-semibold block text-on-surface text-sm">
+                            @Model.Sender.FirstName @Model.Sender.LastName
+                        </span>
+                        <span class="text-xs text-on-surface-variant">
+                            @Model.Sender.Email
+                        </span>
+                    </div>
+                </div>
+
+                <div class="text-on-surface-variant font-body-sm leading-relaxed min-h-[150px]">
+                    @Model.Body
+                </div>
+            </div>
+
+            <div class="px-6 py-4 border-t border-outline-variant/30 bg-surface-container/20 flex items-center justify-between">
+                <a href="/Message/MailList/" class="inline-flex items-center gap-1.5 px-4 py-2 bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-on-surface rounded-lg transition-all text-xs font-medium border border-outline-variant/20">
+                    <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                    <span>Geri Dön</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</main>

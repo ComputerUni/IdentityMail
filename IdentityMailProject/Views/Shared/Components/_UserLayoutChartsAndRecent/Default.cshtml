@@ -73,17 +73,19 @@
     <!-- Recent Conversations -->
     <div class="lg:col-span-4 glass-panel rounded-xl p-6 flex flex-col">
         <div class="flex justify-between items-center mb-6">
-            <h3 class="font-headline-md text-headline-md text-on-surface">Recent</h3>
-            <button class="text-primary hover:text-primary-fixed-dim text-label-sm font-label-sm transition-colors">View All</button>
+            <h3 class="font-headline-md text-headline-md text-on-surface">Gönderilenler</h3>
+            <a href="/Message/ReceiveMailList/" class="text-primary hover:text-primary-fixed-dim text-label-sm font-label-sm transition-colors">Hepsini Gör</a>
         </div>
         <div class="flex-1 space-y-4 overflow-y-auto pr-2">
-            @foreach(var message in Model)
+            @foreach (var message in Model)
             {
                 <div class="flex items-start gap-3 p-3 rounded-lg hover:bg-surface-container-high/50 cursor-pointer transition-colors">
-                    <img class="w-10 h-10 rounded-full object-cover" src="@message.Sender.ProfileImageUrl">
+                    <div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs border border-primary/30 shrink-0">
+                        <span>@message.Receiver.FirstName.Substring(0, 1)@message.Receiver.LastName.Substring(0, 1)</span>
+                    </div>
                     <div class="flex-1 min-w-0">
                         <div class="flex justify-between items-baseline mb-0.5">
-                            <h4 class="font-label-md text-label-md text-on-surface truncate">@message.Sender.FirstName @message.Sender.LastName</h4>
+                            <h4 class="font-label-md text-label-md text-on-surface truncate">@message.Receiver.FirstName @message.Receiver.LastName</h4>
                             <span class="font-label-sm text-[10px] text-on-surface-variant">@message.SendDate.ToString("t")</span>
                         </div>
                         <p class="font-body-sm text-body-sm text-on-surface-variant truncate">@message.Subject</p>

@@ -2,22 +2,37 @@
 using IdentityMailProject.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
 namespace IdentityMailProject.ViewComponents.UserLayoutViewComponents
 {
-    public class _UserLayoutWelcomeHeaderViewComponent(UserManager<AppUser> _userManager) : ViewComponent
+    public class _UserLayoutWelcomeHeaderViewComponent(AppDbContext _context, UserManager<AppUser> _userManager) : ViewComponent
     {
         public async Task<IViewComponentResult> InvokeAsync()
         {
-            var userId = HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var user = await _userManager.FindByNameAsync(User.Identity.Name);
 
-            if(userId == null)
+            var session = HttpContext.Session;
+
+            if(session.GetString("HasWelcomed") == null)
+            {
+                session.SetString("HasWelcomed", "True");
+                ViewBag.WelcomeText = "Hoş Geldiniz";
+            }
+            else
+            {
+                ViewBag.WelcomeText = "Tekrardan Hoş Geldiniz";
+            }
+
+            if(user.Id == null)
             {
                 return Content("Kullanıcı bulunamadı");
             }
 
-            var user = await _userManager.FindByIdAsync(userId);
+            var unreadCounts = await _context.UserMessages.Where(x => x.ReceiverId == user.Id && !x.IsRead).CountAsync();
+
+            ViewBag.unreadCounts = unreadCounts;
 
             return View(user);
         }

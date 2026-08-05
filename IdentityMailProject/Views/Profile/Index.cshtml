@@ -1,0 +1,54 @@
+﻿@model UserProfileDto
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Index";
+}
+
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+@await Component.InvokeAsync("_UserLayoutHead")
+
+<body class="text-on-surface font-body-md min-h-screen flex flex-col md:flex-row">
+
+    @await Component.InvokeAsync("_UserLayoutSideBar")
+
+    <main class="flex-1 w-full md:pl-sidebar-width-collapsed pt-16 md:pt-0 min-h-screen bg-[#0F172A] relative overflow-hidden transition-all duration-300">
+
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/2 w-[600px] h-[600px] bg-secondary-container/10 rounded-full blur-[150px] pointer-events-none transform -translate-x-1/2"></div>
+        <div class="max-w-4xl mx-auto p-container-margin-mobile md:p-container-margin-desktop py-8 md:py-12 relative z-10">
+            <header class="mb-8 md:mb-12">
+                <h2 class="font-display-lg text-display-lg text-on-surface mb-2">Profil Bilgileri</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant">Kişisel bilgilerinizi ve güvenlik tercihlerinizi yönetin.</p>
+            </header>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                @await Component.InvokeAsync("_UserLayoutProfileCard")
+
+                <div class="lg:col-span-2 flex flex-col gap-6">
+
+                    <form asp-action="Index" asp-controller="Profile" method="post">
+
+                        @await Component.InvokeAsync("_UserLayoutProfileForm")
+
+                        <br />
+
+                        @await Component.InvokeAsync("_UserLayoutSecurityForm")
+
+                        <div class="flex justify-end gap-4 mt-4">
+                            <a href="/Message/Index/" class="px-6 py-3 rounded-lg font-label-md text-label-md text-primary border border-primary/30 hover:bg-primary/10 transition-colors">
+                                Geri Dön
+                            </a>
+                            <button class="px-8 py-3 rounded-lg font-label-md text-label-md text-white btn-primary-gradient flex items-center gap-2 transition-all">
+                                Kaydet <span class="material-symbols-outlined text-[18px]">check</span>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</body></html>

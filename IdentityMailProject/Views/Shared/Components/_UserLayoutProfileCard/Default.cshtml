@@ -1,0 +1,26 @@
+﻿@model UserProfileDto
+
+<div class="lg:col-span-1 flex flex-col gap-6">
+    <div class="glass-panel rounded-xl p-6 flex flex-col items-center text-center">
+        <div class="relative mb-4 group cursor-pointer">
+            <div class="w-128 h-128 rounded-full overflow-hidden border-2 border-outline-variant/30 relative">
+                <img class="w-full h-full object-cover" data-alt="A high-quality, professional headshot photo of a modern software user, dimly lit with subtle neon purple and blue rim lighting to match a dark-mode tech environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJXZ3nTu5G7_5YN94wrSqHHZZQ4hBYk9WYIBotR5zq4a3neMDo6aYoxj3J-TCf5Dmw_l1UH7Iim_eyilZ0HlvQ5Tc60_uZweoSa7Ly9KzatrVQS2J7_q9NHx10mFW2wcvF6GqW3rkSXKVETyi2hEBGcWEqaL8UrGgPbZs44IiBwSvu14l3WSplu4_nzKYF2GkTTTSRRar6xDV6WfmfWtYLLG4_3Iq5FGrXglGNlK_cIEU-07aflq3K">
+                <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span class="material-symbols-outlined text-white text-[32px]">photo_camera</span>
+                </div>
+            </div>
+            <div class="absolute bottom-0 right-0 bg-primary-container p-2 rounded-full shadow-lg border border-primary/20">
+                <span class="material-symbols-outlined text-on-primary-container text-[16px]">edit</span>
+            </div>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface">@Model.FirstName @Model.LastName</h3>
+        <div class="w-full flex gap-2 justify-center mt-4">
+            <span class="px-3 py-1 bg-[#164e63] text-[#67e8f9] rounded-full font-label-sm text-label-sm border border-[#0891b2]/30 flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]">shield_person</span> Admin
+            </span>
+            <span class="px-3 py-1 bg-surface-container-high text-on-surface rounded-full font-label-sm text-label-sm border border-outline-variant/30">
+                Active
+            </span>
+        </div>
+    </div>
+</div>
