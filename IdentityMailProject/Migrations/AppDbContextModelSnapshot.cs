@@ -143,6 +143,9 @@ namespace IdentityMailProject.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsDraft")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsImportant")
                         .HasColumnType("bit");
 

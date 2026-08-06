@@ -1,0 +1,78 @@
+﻿@model DraftMailDto
+
+<form asp-action="DraftMailUpdate" asp-controller="Message" method="post" class="flex flex-col flex-1 overflow-hidden">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+
+        <div class="relative group">
+            <div class="flex items-center bg-[#0F172A] border border-outline-variant rounded-lg px-3 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+                <span class="font-label-md text-label-md text-on-surface-variant mr-3 w-25 text-right">Gönderilen:</span>
+                <div class="flex flex-wrap gap-2 items-center flex-1">
+
+                    <div id="emailChipContainer" class="hidden items-center bg-primary-container/20 text-primary border border-primary/30 rounded-full px-3 py-1 gap-1">
+                        <span id="chipText" class="font-body-sm text-body-sm"></span>
+                        <button type="button" onclick="removeEmail()" class="ml-1 opacity-70 hover:opacity-100 flex items-center">
+                            <span class="material-symbols-outlined text-[14px]">close</span>
+                        </button>
+                    </div>
+
+                    <input asp-for="ReceiverMail" id="receiverInput" class="flex-1 bg-transparent border-none text-on-surface font-body-md focus:ring-0 min-w-[150px] p-0 h-8 placeholder:text-on-surface-variant/50 outline-none" placeholder="Mail giriniz..." type="text" onkeydown="handleEmailInput(event)" />
+
+                </div>
+            </div>
+        </div>
+
+        <div class="relative">
+            <div class="flex items-center bg-[#0F172A] border border-outline-variant rounded-lg px-3 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+                <span class="font-label-md text-label-md text-on-surface-variant mr-3 w-12 text-right">Konu:</span>
+                <input asp-for="Subject" class="flex-1 bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-0 h-8 placeholder:text-on-surface-variant/50" placeholder="Mail konusunu giriniz..." type="text" />
+            </div>
+        </div>
+
+        <div class="flex flex-col flex-1 border border-outline-variant rounded-lg overflow-hidden bg-[#0F172A] focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all min-h-[300px]">
+            <div class="flex items-center gap-1 p-2 border-b border-outline-variant/30 bg-surface-container/30 flex-wrap">
+                <button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">format_bold</span></button>
+                <button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">format_italic</span></button>
+                <button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">format_underlined</span></button>
+                <div class="w-px h-5 bg-outline-variant/50 mx-1"></div>
+                <button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">format_list_bulleted</span></button>
+                <button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">format_list_numbered</span></button>
+                <div class="w-px h-5 bg-outline-variant/50 mx-1"></div>
+                <button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">link</span></button>
+                <button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]">code</span></button>
+            </div>
+            <textarea asp-for="Body" class="flex-1 w-full bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-4 resize-none placeholder:text-on-surface-variant/40" placeholder="Mail içeriğinizi yazınız..."></textarea>
+        </div>
+    </div>
+    <span class="text-danger">@Html.ValidationSummary()</span>
+    @await Component.InvokeAsync("_UserLayoutDraftMailUpdateFooter")
+</form>
+
+
+<script>
+    function handleEmailInput(event) {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            const input = document.getElementById('receiverInput');
+            const chipContainer = document.getElementById('emailChipContainer');
+            const chipText = document.getElementById('chipText');
+
+            if (input.value.trim() !== "") {
+                chipText.innerText = input.value.trim();
+                input.value = input.value.trim();
+                chipContainer.style.display = "flex";
+                input.style.display = "none";
+            }
+        }
+    }
+
+    function removeEmail() {
+        const input = document.getElementById('receiverInput');
+        const chipContainer = document.getElementById('emailChipContainer');
+
+        chipContainer.style.display = "none";
+        input.style.display = "block";
+        input.value = "";
+        input.focus();
+    }
+</script>

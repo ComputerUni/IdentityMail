@@ -7,6 +7,8 @@ C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\IdentityMa
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\IdentityMailProject.runtimeconfig.json
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\IdentityMailProject.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\IdentityMailProject.pdb
+C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\AutoMapper.dll
+C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Azure.Core.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Azure.Identity.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Humanizer.dll
@@ -139,6 +141,7 @@ C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMa
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.MvcApplicationPartsAssemblyInfo.cache
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.RazorAssemblyInfo.cache
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.RazorAssemblyInfo.cs
+C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.sourcelink.json
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\rjimswa.dswa.cache.json
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
@@ -157,6 +160,3 @@ C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\refint\Ide
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.pdb
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.genruntimeconfig.cache
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\ref\IdentityMailProject.dll
-C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.sourcelink.json
-C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\AutoMapper.dll
-C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll

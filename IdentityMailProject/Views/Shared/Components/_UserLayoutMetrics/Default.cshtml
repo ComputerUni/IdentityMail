@@ -30,7 +30,7 @@
         <div class="absolute top-0 right-0 p-4 opacity-10">
             <span class="material-symbols-outlined text-6xl text-on-surface">person</span>
         </div>
-        <p class="font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider relative z-10">Son İletişim Kurulan Kişi</p>
+        <p class="font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider relative z-10">En Son Mail Atılan Kişi</p>
         <div class="flex items-end gap-3 relative z-10">
             <span class="text-xl font-bold text-on-surface truncate">@(ViewBag.lastMessage?.Receiver != null ? $"{ViewBag.lastMessage.Receiver.FirstName} {ViewBag.lastMessage.Receiver.LastName}" : "Henüz yok")</span>
         </div>

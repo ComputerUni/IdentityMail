@@ -30,25 +30,30 @@
         <a class="flex items-center gap-3 px-3 py-2.5 bg-primary-container text-on-primary-container rounded-lg shadow-[0_0_15px_rgba(207,188,255,0.3)] active:scale-[0.98] transition-transform group text-decoration-none" href="/Message/MailList/">
             <span class="material-symbols-outlined text-[20px] shrink-0" data-weight="fill">inbox</span>
             <span class="font-label-md text-label-md flex-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Gelen Kutusu</span>
-            <span class="bg-primary/20 text-primary px-2 py-0.5 rounded-full font-label-sm text-[10px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">12</span>
+            <span class="bg-primary/20 text-primary px-2 py-0.5 rounded-full font-label-sm text-[10px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">@ViewBag.messageCounts</span>
         </a>
 
         <!-- Tab 1: Giden Kutusu -->
         <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg group text-decoration-none" href="/Message/ReceiveMailList/">
-            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-primary transition-colors">send</span>
-            <span class="font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Giden Kutusu</span>
+            <span class="material-symbols-outlined text-[20px] shrink-0" data-weight="fill">send</span>
+            <span class="font-label-md text-label-md flex-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Giden Kutusu</span>
+            <span class="bg-primary/20 text-primary px-2 py-0.5 rounded-full font-label-sm text-[10px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">@ViewBag.sendMessageCounts</span>
         </a>
 
         <!-- Tab 2: Taslaklar -->
-        <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg group text-decoration-none" href="#">
+        <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg group text-decoration-none" href="/Message/DraftMail/">
             <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-primary transition-colors">draft</span>
             <span class="font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Taslaklar</span>
+            <span class="bg-primary/20 text-primary px-2 py-0.5 rounded-full font-label-sm text-[10px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">@ViewBag.draftMessageCounts</span>
+
         </a>
 
         <!-- Tab 3: Önemliler -->
-        <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg group text-decoration-none" href="#">
+        <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg group text-decoration-none" href="/Message/ImportantMail/">
             <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-tertiary transition-colors">grade</span>
             <span class="font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Önemliler</span>
+            <span class="bg-primary/20 text-primary px-2 py-0.5 rounded-full font-label-sm text-[10px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">@ViewBag.importantMessageCounts</span>
+
         </a>
 
         <!-- Tab 4: Çöp Kutusu -->

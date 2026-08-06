@@ -1,0 +1,28 @@
+﻿@model DraftMailDto
+@{
+    Layout = null;
+    ViewData["Title"] = "DraftMailUpdate";
+}
+
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+@await Component.InvokeAsync("_UserLayoutHead")
+
+<body class="flex items-center justify-center p-4 md:p-8">
+
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 sm:p-6 md:p-gutter">
+
+        <div class="glass-panel w-full max-w-4xl max-h-full flex flex-col rounded-xl overflow-hidden shadow-2xl ambient-glow relative">
+
+            @await Component.InvokeAsync("_UserLayoutNewMessageHeader")
+
+            @await Component.InvokeAsync("_UserLayoutDraftMailUpdate")
+
+        </div>
+    </div>
+</body>
+</html>
+
+

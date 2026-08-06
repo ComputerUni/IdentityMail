@@ -12,10 +12,10 @@ namespace IdentityMailProject.ViewComponents.UserLayoutViewComponents
         {
             var today = DateTime.Today;
             var user = await _userManager.FindByNameAsync(User.Identity.Name);
-            var unreadMessages = await _context.UserMessages.Where(x => x.ReceiverId == user.Id && !x.IsRead).CountAsync();
-            var todaySendMessages = await _context.UserMessages.Where(x => x.SenderId == user.Id && x.SendDate.Date == today).CountAsync();
-            var contactPeople = await _context.UserMessages.Where(x => x.SenderId == user.Id || x.ReceiverId == user.Id).Select(x => x.SenderId == user.Id ? x.ReceiverId : x.SenderId).Distinct().CountAsync();
-            var lastMessage = await _context.UserMessages.Include(x => x.Receiver).Where(x => x.SenderId == user.Id).OrderByDescending(x => x.SendDate).FirstOrDefaultAsync(); 
+            var unreadMessages = await _context.UserMessages.Where(x => x.ReceiverId == user.Id && !x.IsRead && x.IsDraft == false).CountAsync();
+            var todaySendMessages = await _context.UserMessages.Where(x => x.SenderId == user.Id && x.SendDate.Date == today && x.IsDraft == false).CountAsync();
+            var contactPeople = await _context.UserMessages.Where(x => x.SenderId == user.Id || x.ReceiverId == user.Id && x.IsDraft == false).Select(x => x.SenderId == user.Id ? x.ReceiverId : x.SenderId).Distinct().CountAsync();
+            var lastMessage = await _context.UserMessages.Include(x => x.Receiver).Where(x => x.SenderId == user.Id && x.IsDraft == false).OrderByDescending(x => x.SendDate).FirstOrDefaultAsync(); 
 
             ViewBag.unreadMessages = unreadMessages;
             ViewBag.todaySendMessages = todaySendMessages;
