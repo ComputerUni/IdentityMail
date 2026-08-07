@@ -9,9 +9,13 @@
         public bool IsRead { get; set; }
         public bool IsImportant { get; set; }
         public bool IsDraft { get; set; }
+        public bool SenderDeleted { get; set; }
+        public bool ReceiverDeleted { get; set; }
         public AppUser Sender { get; set; }
         public int SenderId { get; set; }
         public AppUser Receiver { get; set; }
         public int ReceiverId { get; set; }
+        public int? CategoryId { get; set; }
+        public Category? Category { get; set; }   
     }
 }

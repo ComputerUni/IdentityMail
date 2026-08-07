@@ -47,7 +47,7 @@
                                     @message.SendDate.ToString("dd.MM.yyyy - HH:mm")
                                 </td>
                                 <td class="py-4 px-6 text-on-surface-variant text-xs whitespace-nowrap">
-                                    <form asp-action="ImportantMail" asp-controller="Message" method="post">
+                                    <form asp-action="ImportantMail" asp-controller="ImportantMail" method="post">
                                         <input type="hidden" name="id" value="@message.Id" />
                                         <button type="submit" class="cursor-pointer focus:outline-none transition-transform hover:scale-110">
                                             <span class="material-symbols-outlined text-[20px] @(message.IsImportant ? "text-yellow-500" : "text-gray-500 hover:text-yellow-400")">

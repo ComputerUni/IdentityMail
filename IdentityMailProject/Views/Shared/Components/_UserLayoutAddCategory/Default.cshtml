@@ -1,0 +1,31 @@
+﻿@model Category
+
+<div class="flex justify-center items-center min-h-screen">
+    <div class="glass-panel w-full max-w-md bg-[#0F172A]/60 border border-outline-variant/30 rounded-xl overflow-hidden shadow-2xl p-8">
+        <div class="mb-6">
+            <h3 class="font-headline-sm text-on-surface font-semibold">Yeni Kategori</h3>
+            <p class="font-body-sm text-on-surface-variant text-xs mt-1">Mesajlarınızı düzenlemek için kategori oluşturun.</p>
+        </div>
+
+        <form asp-action="AddCategory" asp-controller="Category" method="post" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+                <label class="font-label-sm text-on-surface-variant text-xs">Kategori Adı</label>
+                <div class="flex items-center bg-surface-container border border-outline-variant rounded-lg px-3 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+                    <span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-2">label</span>
+                    <input asp-for="Name" class="flex-1 bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-0 h-8 placeholder:text-on-surface-variant/50"
+                           placeholder="Kategori adını giriniz..." type="text" />
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 mt-2">
+                <a href="/Category/Index" class="px-5 py-2 rounded-lg font-label-md text-label-md text-primary border border-primary/30 hover:bg-primary/10 transition-colors text-sm">
+                    İptal
+                </a>
+                <button type="submit" class="px-6 py-2 rounded-lg font-label-md text-label-md text-white btn-primary-gradient flex items-center gap-2 transition-all text-sm">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    Kaydet
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

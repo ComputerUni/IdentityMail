@@ -1,5 +1,6 @@
 wwwroot\css\site.css
 wwwroot\favicon.ico
+wwwroot\img\avatar.png
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
@@ -97,3 +98,7 @@ wwwroot\stitch_modern_messenger_dashboard_system (1)\stitch_modern_messenger_das
 wwwroot\stitch_modern_messenger_dashboard_system (1)\stitch_modern_messenger_dashboard_system\user_management_admin_panel\screen.png
 wwwroot\stitch_modern_messenger_dashboard_system (1)\stitch_modern_messenger_dashboard_system\verify_email_omnimessage\code.html
 wwwroot\stitch_modern_messenger_dashboard_system (1)\stitch_modern_messenger_dashboard_system\verify_email_omnimessage\screen.png
+wwwroot\uploads\avatar\86aafb0f-800b-4a97-9c57-c2abe8105dad.png
+wwwroot\uploads\avatar\8b071a0b-e9da-40cb-819b-374767a17bb1.jpg
+wwwroot\uploads\avatar\9015878c-8bb5-4668-9e8c-d72cb282114f.jpg
+wwwroot\uploads\avatar\95d3b9a9-e193-4136-808a-4816d56b3d03.jpg

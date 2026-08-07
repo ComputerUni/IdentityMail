@@ -4,11 +4,12 @@ using IdentityMailProject.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace IdentityMailProject.Controllers
 {
     [Authorize]
-    public class ProfileController(UserManager<AppUser> _userManager, IMapper _mapper, SignInManager<AppUser> _signInManager) : Controller
+    public class ProfileController(UserManager<AppUser> _userManager, IMapper _mapper, SignInManager<AppUser> _signInManager, IWebHostEnvironment _env) : Controller
     {
         [HttpGet]
         public async Task<IActionResult> Index()
@@ -41,18 +42,6 @@ namespace IdentityMailProject.Controllers
                 return View(userProfileDto);
             }
 
-            var emailResult = await _userManager.SetEmailAsync(user, userProfileDto.Email);
-            if (!emailResult.Succeeded)
-            {
-                foreach (var error in emailResult.Errors)
-                {
-                    ModelState.AddModelError("", error.Description);
-                }
-                return View(userProfileDto);
-            }
-
-
-
             if (!string.IsNullOrEmpty(userProfileDto.NewPassword))
             {
                 if (userProfileDto.NewPassword != userProfileDto.ConfirmPassword)
@@ -84,7 +73,6 @@ namespace IdentityMailProject.Controllers
                 }
             }
 
-
             var updateResult = await _userManager.UpdateAsync(user);
             if (!updateResult.Succeeded)
             {
@@ -97,6 +85,47 @@ namespace IdentityMailProject.Controllers
 
             await _signInManager.RefreshSignInAsync(user);
 
+            return RedirectToAction("Index");
+        }
+
+
+        private async Task<string?> SaveImageAsync(IFormFile? file)
+        {
+            if (file == null || file.Length == 0) return null;
+            var path = Path.Combine(_env.WebRootPath, "uploads", "avatar");
+            Directory.CreateDirectory(path);
+
+            var fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+            using var stream = System.IO.File.Create(Path.Combine(path, fileName));
+            await file.CopyToAsync(stream);
+
+            return "/uploads/avatar/" + fileName;
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateProfileImage(IFormFile? ImageFile)
+        {
+            var user = await _userManager.FindByNameAsync(User.Identity.Name);
+            if (user == null) return NotFound();
+
+            var imagePath = await SaveImageAsync(ImageFile);
+
+            if (imagePath != null)
+            {
+                if (!string.IsNullOrEmpty(user.ProfileImageUrl))
+                {
+                    var oldPath = Path.Combine(_env.WebRootPath, user.ProfileImageUrl.TrimStart('/'));
+                    if (System.IO.File.Exists(oldPath))
+                    {
+                        System.IO.File.Delete(oldPath);
+                    }
+
+
+                }
+                user.ProfileImageUrl = imagePath;
+            }
+
+            await _userManager.UpdateAsync(user);
             return RedirectToAction("Index");
         }
     }

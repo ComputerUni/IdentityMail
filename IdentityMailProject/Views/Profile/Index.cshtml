@@ -31,6 +31,8 @@
 
                     <form asp-action="Index" asp-controller="Profile" method="post">
 
+                        <input type="hidden" asp-for="ProfileImageUrl" />
+
                         @await Component.InvokeAsync("_UserLayoutProfileForm")
 
                         <br />

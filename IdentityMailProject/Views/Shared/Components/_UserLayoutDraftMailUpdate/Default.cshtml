@@ -1,6 +1,6 @@
 ﻿@model DraftMailDto
 
-<form asp-action="DraftMailUpdate" asp-controller="Message" method="post" class="flex flex-col flex-1 overflow-hidden">
+<form asp-action="DraftMailUpdate" asp-controller="DraftMail" method="post" class="flex flex-col flex-1 overflow-hidden">
     <input type="hidden" name="id" value="@Model.Id" />
     <div class="flex-1 overflow-y-auto p-6 space-y-6">
 
@@ -26,6 +26,18 @@
             <div class="flex items-center bg-[#0F172A] border border-outline-variant rounded-lg px-3 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
                 <span class="font-label-md text-label-md text-on-surface-variant mr-3 w-12 text-right">Konu:</span>
                 <input asp-for="Subject" class="flex-1 bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-0 h-8 placeholder:text-on-surface-variant/50" placeholder="Mail konusunu giriniz..." type="text" />
+            </div>
+        </div>
+
+        <div class="relative">
+            <div class="flex items-center bg-[#0f172a] border border-outline-variant rounded-lg px-3 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+                <select name="CategoryId" class="flex-1 bg-transparent border-none text-on-surface font-body-md focus:ring-0 p-0 h-8 outline-none">
+                    <option value="">Kategori Seçiniz</option>
+                    @foreach (var category in ViewBag.categories)
+                    {
+                        <option value="@category.Id" selected = "@(category.Id == Model.CategoryId)">@category.Name</option>
+                    }
+                </select>
             </div>
         </div>
 

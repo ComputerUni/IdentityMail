@@ -6,6 +6,7 @@ namespace IdentityMailProject.ViewComponents.UserLayoutViewComponents
     {
         public IViewComponentResult Invoke()
         {
+
             return View();
         }
     }

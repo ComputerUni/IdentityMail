@@ -1,0 +1,23 @@
+﻿@model Category
+@{
+    Layout = null;
+    ViewData["Title"] = "Index";
+}
+
+<!DOCTYPE html>
+<html class="dark" lang="en" style="">
+
+@await Component.InvokeAsync("_UserLayoutHead")
+
+<body class="bg-background text-on-surface font-body-md overflow-hidden selection:bg-primary-container selection:text-on-primary-container group">
+
+    @await Component.InvokeAsync("_UserLayoutTopBar")
+
+    @await Component.InvokeAsync("_UserLayoutSideBar")
+
+    @await Component.InvokeAsync("_UserLayoutAddCategory")
+
+
+</body>
+</html>
+

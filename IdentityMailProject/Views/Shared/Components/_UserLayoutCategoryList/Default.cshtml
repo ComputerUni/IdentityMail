@@ -1,0 +1,58 @@
+﻿@model List<Category>
+
+<main class="flex-1 overflow-y-auto p-6 md:p-8 ">
+    <div class="flex justify-center w-full">
+        <div class="glass-panel w-full max-w-6xl bg-[#0F172A]/60 border border-outline-variant/30 rounded-xl overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 border-b border-outline-variant/30 flex items-center justify-between">
+                <div>
+                    <h3 class="font-headline-sm text-on-surface font-semibold">Kategoriler</h3>
+                    <p class="font-body-sm text-on-surface-variant text-xs">Sistemde kaydedilen kategorilerin listesi.</p>
+                </div>
+                <a href="/Category/AddCategory/" class="inline-flex items-center gap-1 px-3 py-1.5 bg-primary/10 text-primary hover:bg-primary hover:text-on-primary rounded-md transition-all text-xs font-medium">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    <span>Kategori Ekle</span>
+                </a>
+            </div>
+
+            <div class="overflow-x-auto w-full">
+                
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-outline-variant/20 bg-surface-container/20 text-on-surface-variant font-label-md text-xs uppercase tracking-wider">
+                            <th class="py-3 px-6 text-right">Kategori Adı</th>
+                            <th class="py-3 px-6 text-right">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant/10 text-on-surface font-body-sm text-sm">
+                        @foreach (var category in Model)
+                        {
+
+                            <tr class="hover:bg-white/5 transition-colors group">
+                                <td class="py-4 px-6 font-medium text-on-surface">
+                                    @category.Name
+                                </td>
+
+
+                                <td class="py-4 px-6 text-right">
+                                    <div class="flex items-center justify-end gap-2">
+                                        <a href="/Category/UpdateCategory/@category.Id" class="inline-flex items-center gap-1 px-3 py-1.5 bg-primary/10 text-primary hover:bg-primary hover:text-on-primary rounded-md transition-all text-xs font-medium">
+                                            <span class="material-symbols-outlined text-[16px]">edit</span>
+                                            <span>Düzenle</span>
+                                        </a>
+                                        <form asp-action="DeleteCategory" asp-controller="Category" method="post">
+                                            <input type="hidden" name="id" value="@category.Id">
+                                            <button type="submit" class="inline-flex items-center gap-1 px-3 py-1.5 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white rounded-md transition-all text-xs font-medium">
+                                                <span class="material-symbols-outlined text-[16px]">delete</span>
+                                                <span>Sil</span>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>

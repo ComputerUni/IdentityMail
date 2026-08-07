@@ -17,6 +17,7 @@
                             <th class="py-3 px-6">Alıcı</th>
                             <th class="py-3 px-6">Konu</th>
                             <th class="py-3 px-6">Tarih</th>
+                            <th class="py-3 px-6">Kategori</th>
                             <th class="py-3 px-6 text-right">İşlemler</th>
                         </tr>
                     </thead>
@@ -28,8 +29,17 @@
                                 {
                                     <td class="py-4 px-6">
                                         <div class="flex items-center gap-3">
-                                            <div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs border border-primary/30 shrink-0">
-                                                <span>@message.Receiver.FirstName.Substring(0, 1)@message.Receiver.LastName.Substring(0, 1)</span>
+                                            <div class="w-12 h-12 rounded-full overflow-hidden border border-primary/30 shrink-0">
+                                                @if (!string.IsNullOrEmpty(message.Receiver.ProfileImageUrl))
+                                                {
+                                                    <img class="w-full h-full object-cover" src="@message.Receiver.ProfileImageUrl" />
+                                                }
+                                                else
+                                                {
+                                                    <div class="w-full h-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs">
+                                                        @message.Receiver.FirstName.Substring(0, 1)@message.Receiver.LastName.Substring(0, 1)
+                                                    </div>
+                                                }
                                             </div>
                                             <div>
                                                 <span class="font-semibold block text-on-surface">
@@ -47,12 +57,24 @@
                                     <td class="py-4 px-6 text-on-surface-variant text-xs whitespace-nowrap">
                                         @message.SendDate.ToString("dd.MM.yyyy - HH:mm")
                                     </td>
+                                    <td class="py-4 px-6 text-on-surface-variant text-xs whitespace-nowrap">
+                                        <span class="px-2 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium">
+                                            @(message.Category?.Name ?? "—")
+                                        </span>
+                                    </td>
                                     <td class="py-4 px-6 text-right">
                                         <div class="flex items-center justify-end gap-2">
                                             <a href="/Message/MailDetail/@message.Id" class="inline-flex items-center gap-1 px-3 py-1.5 bg-primary/10 text-primary hover:bg-primary hover:text-on-primary rounded-md transition-all text-xs font-medium">
                                                 <span class="material-symbols-outlined text-[16px]">visibility</span>
                                                 <span>Oku</span>
                                             </a>
+                                            <form asp-action="DeleteMail" asp-controller="TrashMail" method="post">
+                                                <input type="hidden" name="id" value="@message.Id">
+                                                <button type="submit" class="inline-flex items-center gap-1 px-3 py-1.5 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white rounded-md transition-all text-xs font-medium">
+                                                    <span class="material-symbols-outlined text-[16px]">delete</span>
+                                                    <span>Çöp Kutusuna At</span>
+                                                </button>
+                                            </form>
                                         </div>
                                     </td>
                                 }

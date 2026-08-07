@@ -30,8 +30,17 @@
                                 <tr class="hover:bg-white/5 transition-colors group">
                                     <td class="py-4 px-6">
                                         <div class="flex items-center gap-3">
-                                            <div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs border border-primary/30 shrink-0">
-                                                <span>@message.Sender.FirstName.Substring(0, 1)@message.Sender.LastName.Substring(0, 1)</span>
+                                            <div class="w-12 h-12 rounded-full overflow-hidden border border-primary/30 shrink-0">
+                                                @if (!string.IsNullOrEmpty(message.Sender.ProfileImageUrl))
+                                                {
+                                                    <img class="w-full h-full object-cover" src="@message.Sender.ProfileImageUrl" />
+                                                }
+                                                else
+                                                {
+                                                    <div class="w-full h-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs">
+                                                        @message.Sender.FirstName.Substring(0, 1)@message.Sender.LastName.Substring(0, 1)
+                                                    </div>
+                                                }
                                             </div>
                                             <div>
                                                 <span class="font-semibold block text-on-surface">
@@ -49,7 +58,6 @@
                                     <td class="py-4 px-6 text-on-surface-variant text-xs whitespace-nowrap">
                                         @message.SendDate.ToString("dd.MM.yyyy - HH:mm")
                                     </td>
-
                                     <td class="py-4 px-6 text-center">
                                         @if (!message.IsRead)
                                         {
@@ -68,7 +76,7 @@
                                     </td>
 
                                     <td class="py-4 px-6 text-on-surface-variant text-xs whitespace-nowrap">
-                                        <form asp-action="ImportantMail" asp-controller="Message" method="post">
+                                        <form asp-action="ImportantMail" asp-controller="ImportantMail" method="post">
                                             <input type="hidden" name="id" value="@message.Id" />
                                             <button type="submit" class="cursor-pointer focus:outline-none transition-transform hover:scale-110">
                                                 <span class="material-symbols-outlined text-[20px] @(message.IsImportant ? "text-yellow-500" : "text-gray-500 hover:text-yellow-400")">
@@ -84,6 +92,13 @@
                                                 <span class="material-symbols-outlined text-[16px]">visibility</span>
                                                 <span>Oku</span>
                                             </a>
+                                            <form asp-action="DeleteMail" asp-controller="TrashMail" method="post">
+                                                <input type="hidden" name="id" value="@message.Id">
+                                                <button type="submit" class="inline-flex items-center gap-1 px-3 py-1.5 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white rounded-md transition-all text-xs font-medium">
+                                                    <span class="material-symbols-outlined text-[16px]">delete</span>
+                                                    <span>Çöp Kutusuna At</span>
+                                                </button>
+                                            </form>
                                         </div>
                                     </td>
                                 </tr>
