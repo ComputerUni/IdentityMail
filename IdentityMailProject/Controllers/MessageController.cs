@@ -2,6 +2,7 @@
 using IdentityMailProject.Context;
 using IdentityMailProject.DTOs.UserMessageDtos;
 using IdentityMailProject.Entities;
+using IdentityMailProject.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -35,10 +36,13 @@ namespace IdentityMailProject.Controllers
             return View(messages);
         }
 
-        public async Task<IActionResult> SendMail()
+        public async Task<IActionResult> SendMail(string? receiverMail, string? subject, int? parentMessageId)
         {
             var user = await _userManager.FindByNameAsync(User.Identity.Name);
             ViewBag.categories = await _context.Categories.Where(x => x.UserId == user.Id.ToString()).ToListAsync();
+            ViewBag.receiverMail = receiverMail;
+            ViewBag.subject = subject;
+            ViewBag.parentMessageId = parentMessageId;
             return View();
         }
 
@@ -62,6 +66,7 @@ namespace IdentityMailProject.Controllers
                 Subject = sendMailDto.Subject,
                 Body = sendMailDto.Body,
                 CategoryId = sendMailDto.CategoryId,
+                ParentMessageId = sendMailDto.ParentMessageId,
             };
 
             _context.UserMessages.Add(newMessage);
@@ -80,7 +85,15 @@ namespace IdentityMailProject.Controllers
             message.IsRead = true;
             await _context.SaveChangesAsync();
 
-            return View(message);
+            var replies = await _context.UserMessages.Include(x => x.Sender).Where(x => x.ParentMessageId == id).ToListAsync();
+
+            var model = new MailDetailViewModel
+            {
+                Message = message,
+                Replies = replies
+            };
+
+            return View(model);
         }
     }
 }

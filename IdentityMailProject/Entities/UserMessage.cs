@@ -17,5 +17,7 @@
         public int ReceiverId { get; set; }
         public int? CategoryId { get; set; }
         public Category? Category { get; set; }   
+        public int? ParentMessageId { get; set; }
+        public UserMessage? ParentMessage { get; set; }
     }
 }

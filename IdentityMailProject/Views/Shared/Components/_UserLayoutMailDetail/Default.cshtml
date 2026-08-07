@@ -1,58 +1,111 @@
-﻿@model UserMessage
+﻿@model MailDetailViewModel
 
 <main class="flex-1 overflow-y-auto p-6 md:p-8">
     <div class="flex justify-center w-full">
         <div class="glass-panel w-full max-w-4xl bg-[#0F172A]/60 border border-outline-variant/30 rounded-xl overflow-hidden shadow-2xl">
 
             <div class="px-6 py-5 border-b border-outline-variant/30 flex items-center justify-between bg-surface-container/20">
-                <h3 class="font-headline-sm text-on-surface font-semibold text-lg">@Model.Subject</h3>
-                <span class="text-xs text-on-surface-variant whitespace-nowrap">@Model.SendDate.ToString("dd.MM.yyyy - HH:mm")</span>
+                <h3 class="font-headline-sm text-on-surface font-semibold text-lg">@Model.Message.Subject</h3>
+                <span class="text-xs text-on-surface-variant whitespace-nowrap">@Model.Message.SendDate.ToString("dd.MM.yyyy - HH:mm")</span>
             </div>
 
             <div class="p-6 md:p-8 space-y-6">
                 <div class="flex items-center gap-3 pb-6 border-b border-outline-variant/10">
-                    <div class="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-sm border border-primary/30 shrink-0">
-                        <span>@Model.Sender.FirstName.Substring(0, 1)@Model.Sender.LastName.Substring(0, 1)</span>
+                    <div class="w-12 h-12 rounded-full overflow-hidden border border-primary/30 shrink-0">
+                        @if (!string.IsNullOrEmpty(@Model.Message.Sender.ProfileImageUrl))
+                        {
+                            <img class="w-full h-full object-cover" src="@Model.Message.Sender.ProfileImageUrl" />
+                        }
+                        else
+                        {
+                            <div class="w-full h-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs">
+                                @Model.Message.Sender.FirstName.Substring(0, 1)@Model.Message.Sender.LastName.Substring(0, 1)
+                            </div>
+                        }
                     </div>
                     <div>
                         <span class="font-semibold block text-on-surface text-sm">
-                            @Model.Sender.FirstName @Model.Sender.LastName
+                            @Model.Message.Sender.FirstName @Model.Message.Sender.LastName
                         </span>
                         <span class="text-xs text-on-surface-variant">
-                            @Model.Sender.Email
+                            @Model.Message.Sender.Email
                         </span>
                     </div>
                 </div>
 
                 <div class="text-on-surface-variant font-body-sm leading-relaxed min-h-[150px]">
-                    @Model.Body
+                    @Model.Message.Body
                 </div>
             </div>
+            @if (Model.Replies.Any())
+            {
+                <div class="mt-6 space-y-4 mb-3 px-6">
+                    @foreach (var reply in Model.Replies)
+                    {
+                        <div class="glass-panel border border-outline-variant/30 rounded-xl p-4">
+                            <div class="flex items-center gap-3 mb-4">
+                                @if (!string.IsNullOrEmpty(reply.Sender.ProfileImageUrl))
+                                {
+                                    <img class="w-8 h-8 object-cover" src="@reply.Sender.ProfileImageUrl" />
+                                }
+                                else
+                                {
+                                    <div class="w-full h-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs">
+                                        @reply.Sender.FirstName.Substring(0, 1)@reply.Sender.LastName.Substring(0, 1)
+                                    </div>
+                                }
+                                <div>
+                                    <span class="font-semibold block text-on-surface text-sm">@reply.Sender.FirstName @reply.Sender.LastName</span>
+                                    <span class="text-xs text-on-surface-variant">@reply.SendDate.ToString("dd.MM.yyyy - HH:mm")</span>
+                                </div>
+                            </div>
+                            <div class="text-on-surface-variant font-body-sm leading-relaxed">
+                                @reply.Body
+                            </div>
+                            <div class="flex justify-end mt-3">
+                               
+                                <a href="/Message/SendMail/?receiverMail=@reply.Sender.Email&subject=Re: @Model.Message.Subject&parentMessageId=@Model.Message.Id"
+                                   class="inline-flex items-center gap-1.5 px-4 py-2 bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-on-surface rounded-lg transition-all text-xs font-medium border border-outline-variant/20">
+                                    <span class="material-symbols-outlined text-[16px]">reply</span>
+                                    <span>Yanıtla</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    }
+                </div>
+            }
 
             <div class="px-6 py-4 border-t border-outline-variant/30 bg-surface-container/20 flex items-center justify-between">
                 <a href="/Message/MailList/" class="inline-flex items-center gap-1.5 px-4 py-2 bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-on-surface rounded-lg transition-all text-xs font-medium border border-outline-variant/20">
                     <span class="material-symbols-outlined text-[16px]">arrow_back</span>
                     <span>Geri Dön</span>
                 </a>
-                @if (Model.IsDraft)
+                <a href="/Message/SendMail/?receiverMail=@Model.Message.Sender.Email&subject=Re: @Model.Message.Subject&parentMessageId=@Model.Message.Id" class="inline-flex items-center gap-1.5 px-5 py-2 bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-on-surface rounded-lg transition-all text-xs font-medium border border-outline-variant/20">
+                    <span class="material-symbols-outlined text-[16px]">reply</span>
+                    <span>Yanıtla</span>
+                </a>
+                @if (Model.Message.IsDraft)
                 {
                     <div class="flex items-center gap-2">
-                        <a href="/DraftMail/DraftMailUpdate/@Model.Id" class="inline-flex items-center gap-1.5 px-5 py-2 bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-on-surface rounded-lg transition-all text-xs font-medium border border-outline-variant/20">
+                        <a href="/DraftMail/DraftMailUpdate/@Model.Message.Id" class="inline-flex items-center gap-1.5 px-5 py-2 bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-on-surface rounded-lg transition-all text-xs font-medium border border-outline-variant/20">
                             <span class="material-symbols-outlined text-[16px]">edit</span>
                             <span>Düzenle</span>
                         </a>
                         <form asp-action="SendDraft" asp-controller="DraftMail" method="post">
-                            <input type="hidden" name="id" value="@Model.Id" />
+                            <input type="hidden" name="id" value="@Model.Message.Id" />
                             <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 bg-primary text-on-primary hover:opacity-90 rounded-lg transition-all text-xs font-medium shadow-lg shadow-primary/20">
                                 <span class="material-symbols-outlined text-[16px]">send</span>
                                 <span>Taslağı Gönder</span>
                             </button>
                         </form>
+                        
                     </div>
 
                 }
             </div>
-
+           
         </div>
+        
     </div>
 </main>

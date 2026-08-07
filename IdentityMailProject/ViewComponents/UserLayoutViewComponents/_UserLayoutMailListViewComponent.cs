@@ -11,7 +11,7 @@ namespace IdentityMailProject.ViewComponents.UserLayoutViewComponents
         public async Task<IViewComponentResult> InvokeAsync()
         {
             var user = await _userManager.FindByNameAsync(User.Identity.Name);
-            var values = await _context.UserMessages.Include(x => x.Sender).Include(x => x.Category).Where(x => x.ReceiverId == user.Id && x.ReceiverDeleted == false).ToListAsync();
+            var values = await _context.UserMessages.Include(x => x.Sender).Include(x => x.Category).Where(x => x.ReceiverId == user.Id && x.ReceiverDeleted == false && x.ParentMessageId == null).ToListAsync();
             return View(values);
         }
     }

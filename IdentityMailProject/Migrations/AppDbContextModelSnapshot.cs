@@ -180,6 +180,9 @@ namespace IdentityMailProject.Migrations
                     b.Property<bool>("IsRead")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("ParentMessageId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("ReceiverDeleted")
                         .HasColumnType("bit");
 
@@ -202,6 +205,8 @@ namespace IdentityMailProject.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
+
+                    b.HasIndex("ParentMessageId");
 
                     b.HasIndex("ReceiverId");
 
@@ -328,6 +333,10 @@ namespace IdentityMailProject.Migrations
                         .WithMany()
                         .HasForeignKey("CategoryId");
 
+                    b.HasOne("IdentityMailProject.Entities.UserMessage", "ParentMessage")
+                        .WithMany()
+                        .HasForeignKey("ParentMessageId");
+
                     b.HasOne("IdentityMailProject.Entities.AppUser", "Receiver")
                         .WithMany("ReceivedMessages")
                         .HasForeignKey("ReceiverId")
@@ -341,6 +350,8 @@ namespace IdentityMailProject.Migrations
                         .IsRequired();
 
                     b.Navigation("Category");
+
+                    b.Navigation("ParentMessage");
 
                     b.Navigation("Receiver");
 
