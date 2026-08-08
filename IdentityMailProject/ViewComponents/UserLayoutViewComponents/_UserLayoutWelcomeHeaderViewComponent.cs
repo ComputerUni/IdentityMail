@@ -30,7 +30,7 @@ namespace IdentityMailProject.ViewComponents.UserLayoutViewComponents
                 return Content("Kullanıcı bulunamadı");
             }
 
-            var unreadCounts = await _context.UserMessages.Where(x => x.ReceiverId == user.Id && !x.IsRead && x.IsDraft == false).CountAsync();
+            var unreadCounts = await _context.UserMessages.Where(x => x.ReceiverId == user.Id && !x.IsRead && x.IsDraft == false && x.ParentMessageId == null).CountAsync();
 
             ViewBag.unreadCounts = unreadCounts;
 

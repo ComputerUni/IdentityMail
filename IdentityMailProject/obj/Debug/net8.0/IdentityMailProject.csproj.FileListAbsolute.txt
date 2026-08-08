@@ -67,6 +67,8 @@ C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\System.Sec
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\System.Security.Cryptography.Xml.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\System.Security.Permissions.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\System.Windows.Extensions.dll
+C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\X.PagedList.dll
+C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\X.PagedList.Mvc.Core.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.resources.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.resources.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.resources.dll
@@ -138,6 +140,7 @@ C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMa
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.AssemblyInfoInputs.cache
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.AssemblyInfo.cs
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.csproj.CoreCompileInputs.cache
+C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.MvcApplicationPartsAssemblyInfo.cache
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.RazorAssemblyInfo.cache
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\obj\Debug\net8.0\IdentityMailProject.RazorAssemblyInfo.cs

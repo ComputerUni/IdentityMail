@@ -63,7 +63,6 @@
                                 @reply.Body
                             </div>
                             <div class="flex justify-end mt-3">
-                               
                                 <a href="/Message/SendMail/?receiverMail=@reply.Sender.Email&subject=Re: @Model.Message.Subject&parentMessageId=@Model.Message.Id"
                                    class="inline-flex items-center gap-1.5 px-4 py-2 bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-on-surface rounded-lg transition-all text-xs font-medium border border-outline-variant/20">
                                     <span class="material-symbols-outlined text-[16px]">reply</span>
@@ -81,10 +80,14 @@
                     <span class="material-symbols-outlined text-[16px]">arrow_back</span>
                     <span>Geri Dön</span>
                 </a>
-                <a href="/Message/SendMail/?receiverMail=@Model.Message.Sender.Email&subject=Re: @Model.Message.Subject&parentMessageId=@Model.Message.Id" class="inline-flex items-center gap-1.5 px-5 py-2 bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-on-surface rounded-lg transition-all text-xs font-medium border border-outline-variant/20">
-                    <span class="material-symbols-outlined text-[16px]">reply</span>
-                    <span>Yanıtla</span>
-                </a>
+                @if(!Model.Message.IsDraft)
+                {
+                    <a href="/Message/SendMail/?receiverMail=@Model.Message.Sender.Email&subject=Re: @Model.Message.Subject&parentMessageId=@Model.Message.Id" class="inline-flex items-center gap-1.5 px-5 py-2 bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-on-surface rounded-lg transition-all text-xs font-medium border border-outline-variant/20">
+                        <span class="material-symbols-outlined text-[16px]">reply</span>
+                        <span>Yanıtla</span>
+                    </a>
+                }
+              
                 @if (Model.Message.IsDraft)
                 {
                     <div class="flex items-center gap-2">

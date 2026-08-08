@@ -17,9 +17,9 @@ namespace IdentityMailProject.ViewComponents.UserLayoutViewComponents
                 return Content("Kullanıcı Bulunamadı");
             }
 
-            var messageCounts = await _context.UserMessages.Include(x => x.Sender).Where(x => x.ReceiverId == user.Id && x.ReceiverDeleted == false).CountAsync();
-            var sendMessageCounts = await _context.UserMessages.Include(x => x.Receiver).Where(x => x.SenderId == user.Id && x.SenderDeleted == false && x.IsDraft == false).CountAsync();
-            var importantMessageCounts = await _context.UserMessages.Include(x => x.Sender).Where(x => x.ReceiverId == user.Id && x.IsImportant == true).CountAsync();
+            var messageCounts = await _context.UserMessages.Include(x => x.Sender).Where(x => x.ReceiverId == user.Id && x.ReceiverDeleted == false && x.ParentMessageId == null).CountAsync();
+            var sendMessageCounts = await _context.UserMessages.Include(x => x.Receiver).Where(x => x.SenderId == user.Id && x.SenderDeleted == false && x.IsDraft == false && x.ParentMessageId == null).CountAsync();
+            var importantMessageCounts = await _context.UserMessages.Include(x => x.Sender).Where(x => x.ReceiverId == user.Id && x.IsImportant == true && x.ReceiverDeleted == false && x.ParentMessageId == null).CountAsync();
             var draftMessageCounts = await _context.UserMessages.Include(x => x.Receiver).Where(x => x.SenderId == user.Id && x.IsDraft == true).CountAsync();
             var trashMessageCounts = await _context.UserMessages.Include(x => x.Receiver).Where(x => (x.SenderId == user.Id && x.SenderDeleted == true || x.ReceiverId == user.Id && x.ReceiverDeleted == true)).CountAsync();
             var categoriesCount = await _context.Categories.Where(x => x.UserId == user.Id.ToString()).CountAsync();

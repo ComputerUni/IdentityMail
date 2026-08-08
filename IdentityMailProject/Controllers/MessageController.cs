@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using X.PagedList.Extensions;
 
 namespace IdentityMailProject.Controllers
 {
@@ -23,26 +24,22 @@ namespace IdentityMailProject.Controllers
 
         public async Task<IActionResult> MailList()
         {
-            var user = await _userManager.FindByNameAsync(User.Identity.Name);
-            ViewBag.fullName = user.FirstName + " " + user.LastName;
-            var messages = await _context.UserMessages.Include(x => x.Sender).Where(x => x.ReceiverId == user.Id && x.IsDraft == false).ToListAsync();
-            return View(messages);
+            return View();
         }
 
         public async Task<IActionResult> ReceiveMailList()
         {
-            var user = await _userManager.FindByNameAsync(User.Identity.Name);
-            var messages = await _context.UserMessages.Include(x => x.Receiver).Where(x => x.SenderId == user.Id && x.IsDraft == false).OrderByDescending(x => x.SendDate).ToListAsync();
-            return View(messages);
+            return View();
         }
 
-        public async Task<IActionResult> SendMail(string? receiverMail, string? subject, int? parentMessageId)
+        public async Task<IActionResult> SendMail(string? receiverMail, string? subject, int? parentMessageId, int page = 1)
         {
             var user = await _userManager.FindByNameAsync(User.Identity.Name);
             ViewBag.categories = await _context.Categories.Where(x => x.UserId == user.Id.ToString()).ToListAsync();
             ViewBag.receiverMail = receiverMail;
             ViewBag.subject = subject;
             ViewBag.parentMessageId = parentMessageId;
+            ViewBag.page = page;
             return View();
         }
 
@@ -86,6 +83,11 @@ namespace IdentityMailProject.Controllers
             await _context.SaveChangesAsync();
 
             var replies = await _context.UserMessages.Include(x => x.Sender).Where(x => x.ParentMessageId == id).ToListAsync();
+            foreach(var reply in replies)
+            {
+                reply.IsRead = true;
+            }
+            await _context.SaveChangesAsync();
 
             var model = new MailDetailViewModel
             {

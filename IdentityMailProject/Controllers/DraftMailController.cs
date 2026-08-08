@@ -33,13 +33,13 @@ namespace IdentityMailProject.Controllers
 
             var draft = _mapper.Map<UserMessage>(draftMailDto);
             draft.SenderId = sender.Id;
-            draft.ReceiverId = receiver.Id;
+            draft.ReceiverId = receiver?.Id ?? 0;
             draft.SendDate = DateTime.Now;
             draft.IsDraft = true;
             _context.UserMessages.Add(draft);
             await _context.SaveChangesAsync();
 
-            return RedirectToAction("Index");
+            return RedirectToAction("DraftMail", "DraftMail");
         }
 
         [HttpGet]
