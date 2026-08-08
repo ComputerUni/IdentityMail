@@ -1,12 +1,14 @@
-<!DOCTYPE html><html class="dark" lang="en" style=""><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>OmniMessage - Admin Dashboard</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
+<!DOCTYPE html>
+<html class="dark" lang="en" style="">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>OmniMessage - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -100,392 +102,408 @@
             }
         }
     </script>
-<style>
-        body { background-color: #0F172A; }
-        .admin-gradient { background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%); }
-        .admin-accent { color: #10B981; }
-        .admin-accent-border { border-color: rgba(16, 185, 129, 0.5); }
-        .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.05); }
+    <style>
+        body {
+            background-color: #0F172A;
+        }
+
+        .admin-gradient {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%);
+        }
+
+        .admin-accent {
+            color: #10B981;
+        }
+
+        .admin-accent-border {
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
     </style>
 </head>
 <body class="text-on-background font-body-md overflow-x-hidden min-h-screen">
-<!-- TopNavBar -->
-<header class="fixed top-0 right-0 z-40 w-[calc(100%-var(--sidebar-width-collapsed))] bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-outline-variant/15 flex justify-between items-center h-16 px-gutter transition-all duration-300 bg-[#0F172A]/80 group-hover:w-[calc(100%-var(--sidebar-width-expanded))]">
-<div class="flex items-center">
-<!-- Search placeholder -->
-<div class="relative hidden md:flex items-center">
-<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-opacity-50">search</span>
-<input class="bg-[#0F172A] border border-outline-variant/30 text-on-surface rounded-full py-2 pl-10 pr-4 text-body-sm focus:outline-none focus:border-[#10B981] focus:ring-1 focus:ring-[#10B981]/50 w-64 transition-all glass-panel dark:bg-surface-container-low" placeholder="Search system..." type="text">
-</div>
-</div>
-<div class="flex items-center space-x-6">
-<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 relative group">
-<span class="material-symbols-outlined">notifications</span>
-<span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-error ring-2 ring-surface"></span>
-<div class="absolute top-full right-0 mt-2 w-64 glass-panel rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden border border-outline-variant/20">
-<div class="p-3 border-b border-outline-variant/20"><span class="font-label-md text-label-md">System Alerts</span></div>
-<div class="p-3 text-body-sm text-on-surface-variant hover:bg-white/5 cursor-pointer">High server load detected in eu-west-1.</div>
-</div>
-</button>
-<div class="flex items-center space-x-3 cursor-pointer">
-<img alt="User Profile" class="w-8 h-8 rounded-full border border-[#10B981] shadow-[0_0_10px_rgba(16,185,129,0.3)] object-cover" data-alt="A professional headshot of a system administrator in a high-tech environment. Cool blue and teal lighting highlights their face. Modern server racks are faintly visible in the deeply blurred background, emphasizing technical expertise and a glassmorphic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWjDw4lu8Tk2JPhQysAct6vR6D7cDgQbs1VuDh4tYjJnXLheuSe75mnJ4Irqs6AQvnE25l_5-s153PBgjZdJKQwGU-e42_PWBM7QqnPnlTkvzXTwHwdP8B6UwetwUPuIPMqYV4KyFKRKQjrkGSDFQvJ5lIqN1WKYc1OIOQCQdcfRidyWXlUaFB5TN59kHKV7sdUXj8RJ4ymdjPIfBwvd76O-b7SA82uNLS4twgf6e2bLH2Ka7odWA9">
-</div>
-</div>
-</header>
-<!-- SideNavBar -->
-<nav class="fixed left-0 top-0 h-full w-[var(--sidebar-width-collapsed)] hover:w-[var(--sidebar-width-expanded)] bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-xl border-r border-outline-variant/15 shadow-xl shadow-primary/5 flex flex-col py-gutter px-4 z-50 transition-all duration-300 group overflow-hidden min-w-[var(--sidebar-width-collapsed)]">
-<div class="flex items-center space-x-3 mb-8 px-2 w-full">
-<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#10B981] to-[#06B6D4] flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.4)] shrink-0"><span class="material-symbols-outlined text-background text-sm" style="font-variation-settings: &quot;FILL&quot; 1;">rocket_launch</span></div>
-<div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 invisible group-hover:visible">
-<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary whitespace-nowrap">OmniMessage</h1>
-<p class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">System Interface</p>
-</div>
-</div>
-<button class="w-full bg-gradient-to-r from-[#10B981] to-[#06B6D4] text-background font-label-md text-label-md py-3 rounded-lg flex items-center justify-center space-x-2 mb-8 hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all overflow-hidden">
-<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 1;">add</span>
-<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Compose Broadcast</span>
-</button>
-<div class="flex-1 overflow-y-auto custom-scrollbar space-y-1">
-<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
-<span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">inbox</span>
-<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Inbox</span>
-</a>
-<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
-<span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">send</span>
-<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Sent</span>
-</a>
-<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
-<span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">draft</span>
-<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Drafts</span>
-</a>
-<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
-<span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">grade</span>
-<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Important</span>
-</a>
-<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
-<span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">delete</span>
-<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Trash</span>
-</a>
-<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
-<span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">category</span>
-<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Categories</span>
-</a>
-<a class="flex items-center space-x-3 px-3 py-2 rounded-lg bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/30 shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all font-label-md text-label-md scale-[0.98] opacity-100" href="#">
-<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 1;">dashboard</span>
-<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Admin Dashboard</span>
-</a>
-<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
-<span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">group</span>
-<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">User Management</span>
-</a>
-</div>
-<div class="mt-auto pt-6 border-t border-outline-variant/15 space-y-1">
-<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item" href="#">
-<span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">settings</span>
-<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Settings</span>
-</a>
-<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-error hover:bg-error/10 transition-colors font-label-md text-label-md group/item" href="#">
-<span class="material-symbols-outlined transition-colors duration-200 shrink-0">logout</span>
-<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Logout</span>
-</a>
-</div>
-</nav>
-<!-- Main Content Canvas -->
-<main class="ml-[var(--sidebar-width-collapsed)] pt-16 min-h-screen p-container-margin-desktop transition-all duration-300 bg-[#0F172A] group-hover:ml-[var(--sidebar-width-expanded)] bg-background">
-<div class="max-w-7xl mx-auto space-y-8">
-<!-- Header -->
-<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-<div>
-<h2 class="font-display-lg text-display-lg text-on-surface mb-1">System Overview</h2>
-<p class="font-body-lg text-body-lg text-on-surface-variant">Real-time metrics and administration for OmniMessage.</p>
-</div>
-<div class="flex items-center space-x-3">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#06B6D4]/10 text-[#06B6D4] border border-[#06B6D4]/30 shadow-[0_0_10px_rgba(6,182,212,0.2)]">
-<span class="w-1.5 h-1.5 bg-[#06B6D4] rounded-full mr-1.5 animate-pulse"></span>
+    <!-- TopNavBar -->
+    <header class="fixed top-0 right-0 z-40 w-[calc(100%-var(--sidebar-width-collapsed))] bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-outline-variant/15 flex justify-between items-center h-16 px-gutter transition-all duration-300 bg-[#0F172A]/80 group-hover:w-[calc(100%-var(--sidebar-width-expanded))]">
+        <div class="flex items-center">
+            <!-- Search placeholder -->
+            <div class="relative hidden md:flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-opacity-50">search</span>
+                <input class="bg-[#0F172A] border border-outline-variant/30 text-on-surface rounded-full py-2 pl-10 pr-4 text-body-sm focus:outline-none focus:border-[#10B981] focus:ring-1 focus:ring-[#10B981]/50 w-64 transition-all glass-panel dark:bg-surface-container-low" placeholder="Search system..." type="text">
+            </div>
+        </div>
+        <div class="flex items-center space-x-6">
+            <button class="text-on-surface-variant hover:text-primary transition-colors duration-200 relative group">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-error ring-2 ring-surface"></span>
+                <div class="absolute top-full right-0 mt-2 w-64 glass-panel rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden border border-outline-variant/20">
+                    <div class="p-3 border-b border-outline-variant/20"><span class="font-label-md text-label-md">System Alerts</span></div>
+                    <div class="p-3 text-body-sm text-on-surface-variant hover:bg-white/5 cursor-pointer">High server load detected in eu-west-1.</div>
+                </div>
+            </button>
+            <div class="flex items-center space-x-3 cursor-pointer">
+                <img alt="User Profile" class="w-8 h-8 rounded-full border border-[#10B981] shadow-[0_0_10px_rgba(16,185,129,0.3)] object-cover" data-alt="A professional headshot of a system administrator in a high-tech environment. Cool blue and teal lighting highlights their face. Modern server racks are faintly visible in the deeply blurred background, emphasizing technical expertise and a glassmorphic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWjDw4lu8Tk2JPhQysAct6vR6D7cDgQbs1VuDh4tYjJnXLheuSe75mnJ4Irqs6AQvnE25l_5-s153PBgjZdJKQwGU-e42_PWBM7QqnPnlTkvzXTwHwdP8B6UwetwUPuIPMqYV4KyFKRKQjrkGSDFQvJ5lIqN1WKYc1OIOQCQdcfRidyWXlUaFB5TN59kHKV7sdUXj8RJ4ymdjPIfBwvd76O-b7SA82uNLS4twgf6e2bLH2Ka7odWA9">
+            </div>
+        </div>
+    </header>
+    <!-- SideNavBar -->
+    <nav class="fixed left-0 top-0 h-full w-[var(--sidebar-width-collapsed)] hover:w-[var(--sidebar-width-expanded)] bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-xl border-r border-outline-variant/15 shadow-xl shadow-primary/5 flex flex-col py-gutter px-4 z-50 transition-all duration-300 group overflow-hidden min-w-[var(--sidebar-width-collapsed)]">
+        <div class="flex items-center space-x-3 mb-8 px-2 w-full">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#10B981] to-[#06B6D4] flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.4)] shrink-0"><span class="material-symbols-outlined text-background text-sm" style="font-variation-settings: &quot;FILL&quot; 1;">rocket_launch</span></div>
+            <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 invisible group-hover:visible">
+                <h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary whitespace-nowrap">OmniMessage</h1>
+                <p class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">System Interface</p>
+            </div>
+        </div>
+        <button class="w-full bg-gradient-to-r from-[#10B981] to-[#06B6D4] text-background font-label-md text-label-md py-3 rounded-lg flex items-center justify-center space-x-2 mb-8 hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all overflow-hidden">
+            <span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 1;">add</span>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Compose Broadcast</span>
+        </button>
+        <div class="flex-1 overflow-y-auto custom-scrollbar space-y-1">
+            <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
+                <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">inbox</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Inbox</span>
+            </a>
+            <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
+                <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">send</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Sent</span>
+            </a>
+            <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
+                <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">draft</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Drafts</span>
+            </a>
+            <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
+                <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">grade</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Important</span>
+            </a>
+            <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
+                <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">delete</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Trash</span>
+            </a>
+            <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
+                <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">category</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Categories</span>
+            </a>
+            <a class="flex items-center space-x-3 px-3 py-2 rounded-lg bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/30 shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all font-label-md text-label-md scale-[0.98] opacity-100" href="#">
+                <span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Admin Dashboard</span>
+            </a>
+            <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
+                <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">group</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">User Management</span>
+            </a>
+        </div>
+        <div class="mt-auto pt-6 border-t border-outline-variant/15 space-y-1">
+            <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item" href="#">
+                <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">settings</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Settings</span>
+            </a>
+            <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-error hover:bg-error/10 transition-colors font-label-md text-label-md group/item" href="#">
+                <span class="material-symbols-outlined transition-colors duration-200 shrink-0">logout</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Logout</span>
+            </a>
+        </div>
+    </nav>
+    <!-- Main Content Canvas -->
+    <main class="ml-[var(--sidebar-width-collapsed)] pt-16 min-h-screen p-container-margin-desktop transition-all duration-300 bg-[#0F172A] group-hover:ml-[var(--sidebar-width-expanded)] bg-background">
+        <div class="max-w-7xl mx-auto space-y-8">
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="font-display-lg text-display-lg text-on-surface mb-1">System Overview</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant">Real-time metrics and administration for OmniMessage.</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#06B6D4]/10 text-[#06B6D4] border border-[#06B6D4]/30 shadow-[0_0_10px_rgba(6,182,212,0.2)]">
+                        <span class="w-1.5 h-1.5 bg-[#06B6D4] rounded-full mr-1.5 animate-pulse"></span>
                         System Operational
                     </span>
-<button class="glass-panel text-on-surface px-4 py-2 rounded-lg hover:bg-white/10 transition-colors font-label-md text-label-md flex items-center space-x-2">
-<span class="material-symbols-outlined text-sm">download</span>
-<span class="">Export Report</span>
-</button>
-</div>
-</div>
-<!-- Bento Grid Stats -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-<!-- Total Users -->
-<div class="glass-panel rounded-xl p-6 relative overflow-hidden group hover:border-[#10B981]/50 transition-colors">
-<div class="absolute -right-6 -top-6 w-24 h-24 bg-[#10B981]/10 rounded-full blur-2xl group-hover:bg-[#10B981]/20 transition-all"></div>
-<div class="flex justify-between items-start mb-4">
-<div>
-<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Users</p>
-<h3 class="font-headline-lg text-headline-lg text-on-surface mt-1">142,893</h3>
-</div>
-<div class="w-10 h-10 rounded-lg admin-gradient flex items-center justify-center border border-[#10B981]/30">
-<span class="material-symbols-outlined admin-accent">group</span>
-</div>
-</div>
-<div class="flex items-center text-sm">
-<span class="text-[#10B981] flex items-center font-medium">
-<span class="material-symbols-outlined text-xs mr-1">trending_up</span> 12.5%
+                    <button class="glass-panel text-on-surface px-4 py-2 rounded-lg hover:bg-white/10 transition-colors font-label-md text-label-md flex items-center space-x-2">
+                        <span class="material-symbols-outlined text-sm">download</span>
+                        <span class="">Export Report</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Bento Grid Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Total Users -->
+                <div class="glass-panel rounded-xl p-6 relative overflow-hidden group hover:border-[#10B981]/50 transition-colors">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-[#10B981]/10 rounded-full blur-2xl group-hover:bg-[#10B981]/20 transition-all"></div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Users</p>
+                            <h3 class="font-headline-lg text-headline-lg text-on-surface mt-1">142,893</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg admin-gradient flex items-center justify-center border border-[#10B981]/30">
+                            <span class="material-symbols-outlined admin-accent">group</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <span class="text-[#10B981] flex items-center font-medium">
+                            <span class="material-symbols-outlined text-xs mr-1">trending_up</span> 12.5%
                         </span>
-<span class="text-on-surface-variant ml-2">vs last month</span>
-</div>
-</div>
-<!-- Total Messages -->
-<div class="glass-panel rounded-xl p-6 relative overflow-hidden group hover:border-[#06B6D4]/50 transition-colors">
-<div class="absolute -right-6 -top-6 w-24 h-24 bg-[#06B6D4]/10 rounded-full blur-2xl group-hover:bg-[#06B6D4]/20 transition-all"></div>
-<div class="flex justify-between items-start mb-4">
-<div>
-<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Daily Messages</p>
-<h3 class="font-headline-lg text-headline-lg text-on-surface mt-1">1.2M</h3>
-</div>
-<div class="w-10 h-10 rounded-lg admin-gradient flex items-center justify-center border border-[#06B6D4]/30">
-<span class="material-symbols-outlined text-[#06B6D4]">forum</span>
-</div>
-</div>
-<div class="flex items-center text-sm">
-<span class="text-[#10B981] flex items-center font-medium">
-<span class="material-symbols-outlined text-xs mr-1">trending_up</span> 4.2%
+                        <span class="text-on-surface-variant ml-2">vs last month</span>
+                    </div>
+                </div>
+                <!-- Total Messages -->
+                <div class="glass-panel rounded-xl p-6 relative overflow-hidden group hover:border-[#06B6D4]/50 transition-colors">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-[#06B6D4]/10 rounded-full blur-2xl group-hover:bg-[#06B6D4]/20 transition-all"></div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Daily Messages</p>
+                            <h3 class="font-headline-lg text-headline-lg text-on-surface mt-1">1.2M</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg admin-gradient flex items-center justify-center border border-[#06B6D4]/30">
+                            <span class="material-symbols-outlined text-[#06B6D4]">forum</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <span class="text-[#10B981] flex items-center font-medium">
+                            <span class="material-symbols-outlined text-xs mr-1">trending_up</span> 4.2%
                         </span>
-<span class="text-on-surface-variant ml-2">vs yesterday</span>
-</div>
-</div>
-<!-- Unread Count -->
-<div class="glass-panel rounded-xl p-6 relative overflow-hidden group hover:border-tertiary/50 transition-colors">
-<div class="absolute -right-6 -top-6 w-24 h-24 bg-tertiary/10 rounded-full blur-2xl group-hover:bg-tertiary/20 transition-all"></div>
-<div class="flex justify-between items-start mb-4">
-<div>
-<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">System Alerts</p>
-<h3 class="font-headline-lg text-headline-lg text-on-surface mt-1">42</h3>
-</div>
-<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center border border-tertiary/30">
-<span class="material-symbols-outlined text-tertiary">notification_important</span>
-</div>
-</div>
-<div class="flex items-center text-sm">
-<span class="text-error flex items-center font-medium">
-<span class="material-symbols-outlined text-xs mr-1">trending_down</span> 2 unhandled
+                        <span class="text-on-surface-variant ml-2">vs yesterday</span>
+                    </div>
+                </div>
+                <!-- Unread Count -->
+                <div class="glass-panel rounded-xl p-6 relative overflow-hidden group hover:border-tertiary/50 transition-colors">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-tertiary/10 rounded-full blur-2xl group-hover:bg-tertiary/20 transition-all"></div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">System Alerts</p>
+                            <h3 class="font-headline-lg text-headline-lg text-on-surface mt-1">42</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center border border-tertiary/30">
+                            <span class="material-symbols-outlined text-tertiary">notification_important</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <span class="text-error flex items-center font-medium">
+                            <span class="material-symbols-outlined text-xs mr-1">trending_down</span> 2 unhandled
                         </span>
-<span class="text-on-surface-variant ml-2">requires attention</span>
-</div>
-</div>
-<!-- Trash/Storage -->
-<div class="glass-panel rounded-xl p-6 relative overflow-hidden group hover:border-outline-variant transition-colors">
-<div class="absolute -right-6 -top-6 w-24 h-24 bg-surface-variant/30 rounded-full blur-2xl group-hover:bg-surface-variant/50 transition-all"></div>
-<div class="flex justify-between items-start mb-4">
-<div>
-<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Storage Used</p>
-<h3 class="font-headline-lg text-headline-lg text-on-surface mt-1">84%</h3>
-</div>
-<div class="w-10 h-10 rounded-lg bg-surface-variant/50 flex items-center justify-center border border-outline-variant/30">
-<span class="material-symbols-outlined text-on-surface-variant">dns</span>
-</div>
-</div>
-<div class="w-full bg-surface-variant rounded-full h-1.5 mt-4">
-<div class="bg-gradient-to-r from-[#10B981] to-error h-1.5 rounded-full" style="width: 84%"></div>
-</div>
-</div>
-</div>
-<!-- Main Dashboard Area -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-<!-- Chart Area (Spans 2 columns) -->
-<div class="lg:col-span-2 glass-panel rounded-xl p-6 min-h-[400px] flex flex-col relative overflow-hidden">
-<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 50% 50%, #10B981 0%, transparent 50%); blur: 100px;"></div>
-<div class="flex justify-between items-center mb-6 relative z-10">
-<h3 class="font-headline-md text-headline-md text-on-surface">Traffic Volume (Hourly)</h3>
-<div class="flex space-x-2">
-<button class="px-3 py-1 rounded-md text-xs font-medium bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/30">Today</button>
-<button class="px-3 py-1 rounded-md text-xs font-medium text-on-surface-variant hover:bg-white/5 border border-transparent">7D</button>
-<button class="px-3 py-1 rounded-md text-xs font-medium text-on-surface-variant hover:bg-white/5 border border-transparent">30D</button>
-</div>
-</div>
-<!-- Faux Chart Representation using flex heights and gradients -->
-<div class="flex-1 flex items-end space-x-2 mt-4 relative z-10 w-full px-2">
-<!-- Y-axis labels -->
-<div class="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-on-surface-variant font-label-sm w-8">
-<span class="">100k</span>
-<span class="">75k</span>
-<span class="">50k</span>
-<span class="">25k</span>
-<span class="">0</span>
-</div>
-<!-- Grid lines -->
-<div class="absolute left-8 right-0 top-0 bottom-6 flex flex-col justify-between pointer-events-none">
-<div class="border-b border-outline-variant/10 w-full h-0"></div>
-<div class="border-b border-outline-variant/10 w-full h-0"></div>
-<div class="border-b border-outline-variant/10 w-full h-0"></div>
-<div class="border-b border-outline-variant/10 w-full h-0"></div>
-<div class="border-b border-outline-variant/20 w-full h-0"></div>
-</div>
-<!-- Bars -->
-<div class="flex-1 ml-10 flex items-end justify-between h-[calc(100%-1.5rem)] pb-1 space-x-1 sm:space-x-2">
-<div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 30%">
-<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-variant text-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">30k</div>
-</div>
-<div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 45%">
-<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-variant text-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">45k</div>
-</div>
-<div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 25%"></div>
-<div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 60%"></div>
-<div class="w-full bg-gradient-to-t from-[#10B981]/20 to-[#06B6D4]/60 rounded-t-sm border-t border-[#06B6D4] hover:from-[#10B981]/40 hover:to-[#06B6D4]/80 transition-all group relative cursor-pointer" style="height: 85%"></div>
-<div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 55%"></div>
-<div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 40%"></div>
-<div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 70%"></div>
-<div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 90%"></div>
-<div class="w-full bg-gradient-to-t from-[#10B981]/20 to-[#06B6D4]/60 rounded-t-sm border-t border-[#06B6D4] hover:from-[#10B981]/40 hover:to-[#06B6D4]/80 transition-all group relative cursor-pointer" style="height: 100%">
-<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-variant text-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">100k Peak</div>
-</div>
-<div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 65%"></div>
-<div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 50%"></div>
-</div>
-</div>
-<!-- X-axis labels -->
-<div class="flex justify-between ml-10 mt-2 text-xs text-on-surface-variant font-label-sm relative z-10">
-<span class="">00:00</span>
-<span class="">04:00</span>
-<span class="">08:00</span>
-<span class="">12:00</span>
-<span class="">16:00</span>
-<span class="">20:00</span>
-</div>
-</div>
-<!-- Top Sending Users List -->
-<div class="glass-panel rounded-xl p-6 flex flex-col">
-<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Top Senders (24h)</h3>
-<div class="space-y-4 flex-1">
-<!-- User 1 -->
-<div class="flex items-center justify-between p-2 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
-<div class="flex items-center space-x-3">
-<div class="relative">
-<img alt="User 1" class="w-10 h-10 rounded-full object-cover border border-outline-variant/30 group-hover:border-[#06B6D4] transition-colors" data-alt="A small, stylized avatar of a highly active user in a digital network. Neon cyan accents on a dark background. The image should feel energetic and modern, fitting a high-tech messaging platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX8oAINlYrrWGaiwntdXsEGsoadLxeHdm6AHLJpzhfVLp7UlvzOduiqZyrmiqyGkONdnhYTQe23O3CPr4-AoEul7OfO4AofQxNDe60d59bIw5ToHKn81kfkWIvqKMRT7Bsya4o8Wbxwr5ehs5qfG-c6UPemsSYJWXudhUNPTrqLWjVf_ElzUVkQVVuEpPF7puPvaHOuXCBml_mKn3AV2N23pitTP9u5KHHZg6-NnELze7D6UgLXmSV">
-<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-surface rounded-full flex items-center justify-center">
-<div class="w-2.5 h-2.5 bg-[#10B981] rounded-full"></div>
-</div>
-</div>
-<div>
-<p class="font-body-md text-body-md text-on-surface font-medium leading-none">System_Bot_Alpha</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Automated Alerts</p>
-</div>
-</div>
-<div class="text-right">
-<p class="font-label-md text-label-md text-[#06B6D4]">12,450</p>
-<p class="text-xs text-on-surface-variant">msgs</p>
-</div>
-</div>
-<!-- User 2 -->
-<div class="flex items-center justify-between p-2 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
-<div class="flex items-center space-x-3">
-<div class="relative">
-<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold border border-outline-variant/30 group-hover:border-primary transition-colors">
+                        <span class="text-on-surface-variant ml-2">requires attention</span>
+                    </div>
+                </div>
+                <!-- Trash/Storage -->
+                <div class="glass-panel rounded-xl p-6 relative overflow-hidden group hover:border-outline-variant transition-colors">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-surface-variant/30 rounded-full blur-2xl group-hover:bg-surface-variant/50 transition-all"></div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Storage Used</p>
+                            <h3 class="font-headline-lg text-headline-lg text-on-surface mt-1">84%</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-surface-variant/50 flex items-center justify-center border border-outline-variant/30">
+                            <span class="material-symbols-outlined text-on-surface-variant">dns</span>
+                        </div>
+                    </div>
+                    <div class="w-full bg-surface-variant rounded-full h-1.5 mt-4">
+                        <div class="bg-gradient-to-r from-[#10B981] to-error h-1.5 rounded-full" style="width: 84%"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Main Dashboard Area -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Chart Area (Spans 2 columns) -->
+                <div class="lg:col-span-2 glass-panel rounded-xl p-6 min-h-[400px] flex flex-col relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 50% 50%, #10B981 0%, transparent 50%); blur: 100px;"></div>
+                    <div class="flex justify-between items-center mb-6 relative z-10">
+                        <h3 class="font-headline-md text-headline-md text-on-surface">Traffic Volume (Hourly)</h3>
+                        <div class="flex space-x-2">
+                            <button class="px-3 py-1 rounded-md text-xs font-medium bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/30">Today</button>
+                            <button class="px-3 py-1 rounded-md text-xs font-medium text-on-surface-variant hover:bg-white/5 border border-transparent">7D</button>
+                            <button class="px-3 py-1 rounded-md text-xs font-medium text-on-surface-variant hover:bg-white/5 border border-transparent">30D</button>
+                        </div>
+                    </div>
+                    <!-- Faux Chart Representation using flex heights and gradients -->
+                    <div class="flex-1 flex items-end space-x-2 mt-4 relative z-10 w-full px-2">
+                        <!-- Y-axis labels -->
+                        <div class="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-on-surface-variant font-label-sm w-8">
+                            <span class="">100k</span>
+                            <span class="">75k</span>
+                            <span class="">50k</span>
+                            <span class="">25k</span>
+                            <span class="">0</span>
+                        </div>
+                        <!-- Grid lines -->
+                        <div class="absolute left-8 right-0 top-0 bottom-6 flex flex-col justify-between pointer-events-none">
+                            <div class="border-b border-outline-variant/10 w-full h-0"></div>
+                            <div class="border-b border-outline-variant/10 w-full h-0"></div>
+                            <div class="border-b border-outline-variant/10 w-full h-0"></div>
+                            <div class="border-b border-outline-variant/10 w-full h-0"></div>
+                            <div class="border-b border-outline-variant/20 w-full h-0"></div>
+                        </div>
+                        <!-- Bars -->
+                        <div class="flex-1 ml-10 flex items-end justify-between h-[calc(100%-1.5rem)] pb-1 space-x-1 sm:space-x-2">
+                            <div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 30%">
+                                <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-variant text-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">30k</div>
+                            </div>
+                            <div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 45%">
+                                <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-variant text-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">45k</div>
+                            </div>
+                            <div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 25%"></div>
+                            <div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 60%"></div>
+                            <div class="w-full bg-gradient-to-t from-[#10B981]/20 to-[#06B6D4]/60 rounded-t-sm border-t border-[#06B6D4] hover:from-[#10B981]/40 hover:to-[#06B6D4]/80 transition-all group relative cursor-pointer" style="height: 85%"></div>
+                            <div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 55%"></div>
+                            <div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 40%"></div>
+                            <div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 70%"></div>
+                            <div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 90%"></div>
+                            <div class="w-full bg-gradient-to-t from-[#10B981]/20 to-[#06B6D4]/60 rounded-t-sm border-t border-[#06B6D4] hover:from-[#10B981]/40 hover:to-[#06B6D4]/80 transition-all group relative cursor-pointer" style="height: 100%">
+                                <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-variant text-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">100k Peak</div>
+                            </div>
+                            <div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 65%"></div>
+                            <div class="w-full bg-gradient-to-t from-[#10B981]/10 to-[#06B6D4]/40 rounded-t-sm hover:from-[#10B981]/30 hover:to-[#06B6D4]/60 transition-all group relative cursor-pointer" style="height: 50%"></div>
+                        </div>
+                    </div>
+                    <!-- X-axis labels -->
+                    <div class="flex justify-between ml-10 mt-2 text-xs text-on-surface-variant font-label-sm relative z-10">
+                        <span class="">00:00</span>
+                        <span class="">04:00</span>
+                        <span class="">08:00</span>
+                        <span class="">12:00</span>
+                        <span class="">16:00</span>
+                        <span class="">20:00</span>
+                    </div>
+                </div>
+                <!-- Top Sending Users List -->
+                <div class="glass-panel rounded-xl p-6 flex flex-col">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-6">Top Senders (24h)</h3>
+                    <div class="space-y-4 flex-1">
+                        <!-- User 1 -->
+                        <div class="flex items-center justify-between p-2 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
+                            <div class="flex items-center space-x-3">
+                                <div class="relative">
+                                    <img alt="User 1" class="w-10 h-10 rounded-full object-cover border border-outline-variant/30 group-hover:border-[#06B6D4] transition-colors" data-alt="A small, stylized avatar of a highly active user in a digital network. Neon cyan accents on a dark background. The image should feel energetic and modern, fitting a high-tech messaging platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX8oAINlYrrWGaiwntdXsEGsoadLxeHdm6AHLJpzhfVLp7UlvzOduiqZyrmiqyGkONdnhYTQe23O3CPr4-AoEul7OfO4AofQxNDe60d59bIw5ToHKn81kfkWIvqKMRT7Bsya4o8Wbxwr5ehs5qfG-c6UPemsSYJWXudhUNPTrqLWjVf_ElzUVkQVVuEpPF7puPvaHOuXCBml_mKn3AV2N23pitTP9u5KHHZg6-NnELze7D6UgLXmSV">
+                                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-surface rounded-full flex items-center justify-center">
+                                        <div class="w-2.5 h-2.5 bg-[#10B981] rounded-full"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-body-md text-body-md text-on-surface font-medium leading-none">System_Bot_Alpha</p>
+                                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Automated Alerts</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-label-md text-label-md text-[#06B6D4]">12,450</p>
+                                <p class="text-xs text-on-surface-variant">msgs</p>
+                            </div>
+                        </div>
+                        <!-- User 2 -->
+                        <div class="flex items-center justify-between p-2 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
+                            <div class="flex items-center space-x-3">
+                                <div class="relative">
+                                    <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold border border-outline-variant/30 group-hover:border-primary transition-colors">
                                         JD
                                     </div>
-</div>
-<div>
-<p class="font-body-md text-body-md text-on-surface font-medium leading-none">John Doe (Admin)</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Global Broadcasts</p>
-</div>
-</div>
-<div class="text-right">
-<p class="font-label-md text-label-md text-on-surface">8,102</p>
-<p class="text-xs text-on-surface-variant">msgs</p>
-</div>
-</div>
-<!-- User 3 -->
-<div class="flex items-center justify-between p-2 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
-<div class="flex items-center space-x-3">
-<div class="relative">
-<img alt="User 3" class="w-10 h-10 rounded-full object-cover border border-outline-variant/30 group-hover:border-primary transition-colors" data-alt="A sleek, modern profile picture of a marketing director. Subtle violet and dark blue lighting. The image emphasizes a professional yet slightly futuristic glassmorphic aesthetic appropriate for a premium messaging app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeOTQFmD-clfo7pqCoCP5aTrZtXwHkGJr4vXc94PclDs3gO2cklJGqREC83MOlZ3fYsCa41OFLqayQ4iZk_Rp2W31CrwssuzgRYTGSDoFLUrPNTrdDXIPU4MQz4aM2dbjTYBR7nnSwsipn-KNEtkrFmiBjNfPoMmmhM4_Q1khJ8sgnk9Y2Ila1h6n8Mum7bfz4o6h79bDsiVQiTuK1aQso8hNMQmON-rPuj-c4OewM7BsLM66de7H8">
-</div>
-<div>
-<p class="font-body-md text-body-md text-on-surface font-medium leading-none">Marketing_Team_A</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Campaigns</p>
-</div>
-</div>
-<div class="text-right">
-<p class="font-label-md text-label-md text-on-surface">5,230</p>
-<p class="text-xs text-on-surface-variant">msgs</p>
-</div>
-</div>
-<!-- User 4 -->
-<div class="flex items-center justify-between p-2 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group opacity-70">
-<div class="flex items-center space-x-3">
-<div class="relative">
-<div class="w-10 h-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold border border-outline-variant/30">
-<span class="material-symbols-outlined text-sm">api</span>
-</div>
-</div>
-<div>
-<p class="font-body-md text-body-md text-on-surface font-medium leading-none">Webhook_Int_1</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">API Integrations</p>
-</div>
-</div>
-<div class="text-right">
-<p class="font-label-md text-label-md text-on-surface">3,981</p>
-<p class="text-xs text-on-surface-variant">msgs</p>
-</div>
-</div>
-</div>
-<button class="w-full mt-4 py-2 border border-outline-variant/30 rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-white/5 transition-colors">
+                                </div>
+                                <div>
+                                    <p class="font-body-md text-body-md text-on-surface font-medium leading-none">John Doe (Admin)</p>
+                                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Global Broadcasts</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-label-md text-label-md text-on-surface">8,102</p>
+                                <p class="text-xs text-on-surface-variant">msgs</p>
+                            </div>
+                        </div>
+                        <!-- User 3 -->
+                        <div class="flex items-center justify-between p-2 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
+                            <div class="flex items-center space-x-3">
+                                <div class="relative">
+                                    <img alt="User 3" class="w-10 h-10 rounded-full object-cover border border-outline-variant/30 group-hover:border-primary transition-colors" data-alt="A sleek, modern profile picture of a marketing director. Subtle violet and dark blue lighting. The image emphasizes a professional yet slightly futuristic glassmorphic aesthetic appropriate for a premium messaging app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeOTQFmD-clfo7pqCoCP5aTrZtXwHkGJr4vXc94PclDs3gO2cklJGqREC83MOlZ3fYsCa41OFLqayQ4iZk_Rp2W31CrwssuzgRYTGSDoFLUrPNTrdDXIPU4MQz4aM2dbjTYBR7nnSwsipn-KNEtkrFmiBjNfPoMmmhM4_Q1khJ8sgnk9Y2Ila1h6n8Mum7bfz4o6h79bDsiVQiTuK1aQso8hNMQmON-rPuj-c4OewM7BsLM66de7H8">
+                                </div>
+                                <div>
+                                    <p class="font-body-md text-body-md text-on-surface font-medium leading-none">Marketing_Team_A</p>
+                                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Campaigns</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-label-md text-label-md text-on-surface">5,230</p>
+                                <p class="text-xs text-on-surface-variant">msgs</p>
+                            </div>
+                        </div>
+                        <!-- User 4 -->
+                        <div class="flex items-center justify-between p-2 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group opacity-70">
+                            <div class="flex items-center space-x-3">
+                                <div class="relative">
+                                    <div class="w-10 h-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold border border-outline-variant/30">
+                                        <span class="material-symbols-outlined text-sm">api</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-body-md text-body-md text-on-surface font-medium leading-none">Webhook_Int_1</p>
+                                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">API Integrations</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-label-md text-label-md text-on-surface">3,981</p>
+                                <p class="text-xs text-on-surface-variant">msgs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 py-2 border border-outline-variant/30 rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-white/5 transition-colors">
                         View Complete List
                     </button>
-</div>
-</div>
-<!-- Categories Breakdown -->
-<div class="glass-panel rounded-xl p-6">
-<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Traffic by Category</h3>
-<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-<div class="p-4 rounded-lg bg-surface-container/50 border border-outline-variant/20 hover:border-[#10B981]/30 transition-colors">
-<div class="flex justify-between items-center mb-2">
-<div class="flex items-center space-x-2">
-<span class="w-3 h-3 rounded-full bg-[#10B981]"></span>
-<span class="font-label-md text-label-md text-on-surface">System</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">45%</span>
-</div>
-<div class="w-full bg-surface-variant rounded-full h-1">
-<div class="bg-[#10B981] h-1 rounded-full" style="width: 45%"></div>
-</div>
-</div>
-<div class="p-4 rounded-lg bg-surface-container/50 border border-outline-variant/20 hover:border-primary/30 transition-colors">
-<div class="flex justify-between items-center mb-2">
-<div class="flex items-center space-x-2">
-<span class="w-3 h-3 rounded-full bg-primary"></span>
-<span class="font-label-md text-label-md text-on-surface">Direct</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">30%</span>
-</div>
-<div class="w-full bg-surface-variant rounded-full h-1">
-<div class="bg-primary h-1 rounded-full" style="width: 30%"></div>
-</div>
-</div>
-<div class="p-4 rounded-lg bg-surface-container/50 border border-outline-variant/20 hover:border-[#06B6D4]/30 transition-colors">
-<div class="flex justify-between items-center mb-2">
-<div class="flex items-center space-x-2">
-<span class="w-3 h-3 rounded-full bg-[#06B6D4]"></span>
-<span class="font-label-md text-label-md text-on-surface">Groups</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">15%</span>
-</div>
-<div class="w-full bg-surface-variant rounded-full h-1">
-<div class="bg-[#06B6D4] h-1 rounded-full" style="width: 15%"></div>
-</div>
-</div>
-<div class="p-4 rounded-lg bg-surface-container/50 border border-outline-variant/20 hover:border-tertiary/30 transition-colors">
-<div class="flex justify-between items-center mb-2">
-<div class="flex items-center space-x-2">
-<span class="w-3 h-3 rounded-full bg-tertiary"></span>
-<span class="font-label-md text-label-md text-on-surface">Marketing</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">10%</span>
-</div>
-<div class="w-full bg-surface-variant rounded-full h-1">
-<div class="bg-tertiary h-1 rounded-full" style="width: 10%"></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</main>
+                </div>
+            </div>
+            <!-- Categories Breakdown -->
+            <div class="glass-panel rounded-xl p-6">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-6">Traffic by Category</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-lg bg-surface-container/50 border border-outline-variant/20 hover:border-[#10B981]/30 transition-colors">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-[#10B981]"></span>
+                                <span class="font-label-md text-label-md text-on-surface">System</span>
+                            </div>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant">45%</span>
+                        </div>
+                        <div class="w-full bg-surface-variant rounded-full h-1">
+                            <div class="bg-[#10B981] h-1 rounded-full" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-lg bg-surface-container/50 border border-outline-variant/20 hover:border-primary/30 transition-colors">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-primary"></span>
+                                <span class="font-label-md text-label-md text-on-surface">Direct</span>
+                            </div>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant">30%</span>
+                        </div>
+                        <div class="w-full bg-surface-variant rounded-full h-1">
+                            <div class="bg-primary h-1 rounded-full" style="width: 30%"></div>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-lg bg-surface-container/50 border border-outline-variant/20 hover:border-[#06B6D4]/30 transition-colors">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-[#06B6D4]"></span>
+                                <span class="font-label-md text-label-md text-on-surface">Groups</span>
+                            </div>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant">15%</span>
+                        </div>
+                        <div class="w-full bg-surface-variant rounded-full h-1">
+                            <div class="bg-[#06B6D4] h-1 rounded-full" style="width: 15%"></div>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-lg bg-surface-container/50 border border-outline-variant/20 hover:border-tertiary/30 transition-colors">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-tertiary"></span>
+                                <span class="font-label-md text-label-md text-on-surface">Marketing</span>
+                            </div>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant">10%</span>
+                        </div>
+                        <div class="w-full bg-surface-variant rounded-full h-1">
+                            <div class="bg-tertiary h-1 rounded-full" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
 
 
 
@@ -496,4 +514,5 @@
 
 
 
-</body></html>
+</body>
+</html>

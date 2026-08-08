@@ -80,10 +80,21 @@
 
     <!-- Footer -->
     <div class="pt-4 mt-auto border-t border-outline-variant/20 space-y-1">
+
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg group text-decoration-none" href="/Admin/Index">
+                <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-on-surface transition-colors">manage_accounts</span>
+                <span class="font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Yönetim Paneli</span>
+            </a>
+        }
+       
+
         <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-on-surface transition-all duration-200 rounded-lg group text-decoration-none" href="/Profile/Index">
             <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-on-surface transition-colors">manage_accounts</span>
             <span class="font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Profilim</span>
         </a>
+        
         <a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-white/10 hover:text-error transition-all duration-200 rounded-lg group text-decoration-none" href="/Auth/Logout">
             <span class="material-symbols-outlined text-[20px] shrink-0">logout</span>
             <span class="font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">Çıkış Yap</span>

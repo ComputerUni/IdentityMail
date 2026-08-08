@@ -1,5 +1,6 @@
 ﻿using IdentityMailProject.DTOs.UserDtos;
 using IdentityMailProject.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -61,6 +62,12 @@ namespace IdentityMailProject.Controllers
                 return View(loginDto);
             }
 
+            if(user != null && await _userManager.IsLockedOutAsync(user))
+            {
+                return RedirectToAction("AccountLocked", "Auth");
+            }
+
+
             var result = await _signInManager.PasswordSignInAsync(user, loginDto.Password, false, false);
 
             if(!result.Succeeded)
@@ -69,13 +76,26 @@ namespace IdentityMailProject.Controllers
                 return View(loginDto);
             }
 
-            return RedirectToAction("Index", "Message");
+            if(await _userManager.IsInRoleAsync(user, "Admin"))
+            {
+                return RedirectToAction("Index", "Admin");
+            }
+            else
+            {
+                return RedirectToAction("Index", "Message");
+            }
         }
 
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
             return RedirectToAction("Login");
+        }
+
+        [AllowAnonymous]
+        public IActionResult AccountLocked()
+        {
+            return View();
         }
 
     }

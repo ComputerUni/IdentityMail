@@ -1,0 +1,37 @@
+﻿<nav id="sidebar" class="fixed left-0 top-0 h-full -translate-x-full md:translate-x-0 w-[260px] md:w-[var(--sidebar-width-collapsed)] md:hover:w-[var(--sidebar-width-expanded)] bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-xl border-r border-outline-variant/15 shadow-xl shadow-primary/5 flex flex-col py-gutter px-4 z-50 transition-all duration-300 group overflow-hidden">
+    <div class="flex items-center space-x-3 mb-8 px-2 w-full">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#10B981] to-[#06B6D4] flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.4)] shrink-0"><span class="material-symbols-outlined text-background text-sm" style="font-variation-settings: &quot;FILL&quot; 1;">rocket_launch</span></div>
+        <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 invisible group-hover:visible">
+            <h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary whitespace-nowrap">OmniMessage</h1>
+            <p class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">System Interface</p>
+        </div>
+    </div>
+    <div class="flex-1 overflow-y-auto custom-scrollbar space-y-1">
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/30 shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all font-label-md text-label-md scale-[0.98] opacity-100" href="/Admin/Index">
+            <span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Admin Dashboard</span>
+        </a>
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="/Admin/Users">
+            <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">manage_accounts</span>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Kullanıcı Yönetimi</span>
+        </a>
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
+            <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">flag</span>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Şikayetler</span>
+        </a>
+    </div>
+    <div class="mt-auto pt-6 border-t border-outline-variant/15 space-y-1">
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item" href="/Message/Index">
+            <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">mail</span>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Mesajlaşma</span>
+        </a>
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item" href="#">
+            <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">settings</span>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Ayarlar</span>
+        </a>
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-error hover:bg-error/10 transition-colors font-label-md text-label-md group/item" href="/Auth/Logout">
+            <span class="material-symbols-outlined transition-colors duration-200 shrink-0">logout</span>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Çıkış Yap</span>
+        </a>
+    </div>
+</nav>

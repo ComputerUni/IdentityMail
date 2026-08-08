@@ -19,6 +19,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddIdentity<AppUser, AppRole>(options =>
 {
     options.User.RequireUniqueEmail = true;
+    options.Lockout.AllowedForNewUsers = true;
 
 }).AddEntityFrameworkStores<AppDbContext>()
 .AddErrorDescriber<CustomErrorDescriber>();
@@ -66,5 +67,16 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+
+using var scope = app.Services.CreateScope();
+var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<AppRole>>();
+
+if (!await roleManager.RoleExistsAsync("Admin"))
+    await roleManager.CreateAsync(new AppRole { Name = "Admin" });
+
+if (!await roleManager.RoleExistsAsync("User"))
+    await roleManager.CreateAsync(new AppRole { Name = "User" });
+
 
 app.Run();

@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html class="dark" lang="en" style="">
+
+@await Component.InvokeAsync("_AdminLayoutHead")
+
+<body class="text-on-background font-body-md overflow-x-hidden min-h-screen">
+
+    @await Component.InvokeAsync("_AdminLayoutTopBar")
+
+    @await Component.InvokeAsync("_AdminLayoutSideBar")
+
+    <main class="pt-16 md:ml-[var(--sidebar-width-collapsed)] min-h-screen p-container-margin-desktop transition-all duration-300 bg-[#0F172A] bg-background">
+        <div class="max-w-7xl mx-auto space-y-8">
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="font-display-lg text-display-lg text-on-surface mb-1">System Overview</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant">Real-time metrics and administration for OmniMessage.</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#06B6D4]/10 text-[#06B6D4] border border-[#06B6D4]/30 shadow-[0_0_10px_rgba(6,182,212,0.2)]">
+                        <span class="w-1.5 h-1.5 bg-[#06B6D4] rounded-full mr-1.5 animate-pulse"></span>
+                        System Operational
+                    </span>
+                    <button class="glass-panel text-on-surface px-4 py-2 rounded-lg hover:bg-white/10 transition-colors font-label-md text-label-md flex items-center space-x-2">
+                        <span class="material-symbols-outlined text-sm">download</span>
+                        <span class="">Export Report</span>
+                    </button>
+                </div>
+            </div>
+
+            @await Component.InvokeAsync("_AdminLayoutDashboardStats")
+
+            @await Component.InvokeAsync("_AdminLayoutTopSenders")
+
+            @await Component.InvokeAsync("_AdminLayoutCategoryStats")
+
+        </div>
+    </main>
+
+</body>
+</html>

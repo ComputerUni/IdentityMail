@@ -1,0 +1,43 @@
+﻿@model List<AdminUserListDto>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+    @foreach (var user in Model)
+    {
+        <div class="glass-panel rounded-xl p-4 flex flex-col items-center gap-3 hover:bg-white/5 transition-colors">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-white/10">
+                @if (!string.IsNullOrEmpty(user.ProfileImageUrl))
+                {
+                    <img src="@user.ProfileImageUrl" alt="@user.UserName" class="w-full h-full object-cover" />
+                }
+                else
+                {
+                    <div class="w-full h-full bg-white/10 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-surface-variant">person</span>
+                    </div>
+                }
+            </div>
+            <div class="text-center">
+                <p class="font-label-lg text-label-lg text-on-surface">@user.FirstName @user.LastName</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">@user.UserName</p>
+            </div>
+
+
+            <p class="font-body-sm text-body-sm text-on-surface-variant truncate w-full text-center">@user.Email</p>
+
+            <form method="post" asp-controller="Admin"
+                  asp-action="@(user.IsLocked ? "SetUserActive" : "SetUserPassive")">
+                <input type="hidden" name="id" value="@user.Id" />
+                <button type="submit" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-label-sm font-label-sm transition-colors
+                    @(user.IsLocked
+                        ? "bg-error/10 text-error border border-error/30 hover:bg-error/20"
+                        : "bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/30 hover:bg-[#10B981]/20")">
+                    <span class="material-symbols-outlined text-sm">
+                        @(user.IsLocked ? "lock" : "lock_open")
+                    </span>
+                    @(user.IsLocked ? "Pasif" : "Aktif")
+                </button>
+            </form>
+
+        </div>
+    }
+</div>

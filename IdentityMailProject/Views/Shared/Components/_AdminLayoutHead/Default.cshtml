@@ -1,0 +1,133 @@
+﻿<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>OmniMessage - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "on-surface-variant": "#cbc4d2",
+                            "on-secondary-container": "#bfb2da",
+                            "on-surface": "#e6e0e9",
+                            "on-background": "#e6e0e9",
+                            "inverse-on-surface": "#322f35",
+                            "tertiary": "#e7c365",
+                            "primary-container": "#6750a4",
+                            "background": "#141218",
+                            "surface-bright": "#3b383e",
+                            "inverse-primary": "#6750a4",
+                            "inverse-surface": "#e6e0e9",
+                            "tertiary-fixed-dim": "#e7c365",
+                            "on-primary": "#381e72",
+                            "on-primary-fixed": "#22005d",
+                            "secondary-container": "#4d4465",
+                            "on-primary-container": "#e0d2ff",
+                            "surface-dim": "#141218",
+                            "surface-container-lowest": "#0f0d13",
+                            "on-tertiary-container": "#503d00",
+                            "on-tertiary-fixed": "#241a00",
+                            "secondary": "#cdc0e9",
+                            "primary-fixed": "#e9ddff",
+                            "on-secondary-fixed": "#1f1635",
+                            "error-container": "#93000a",
+                            "outline-variant": "#494551",
+                            "on-primary-fixed-variant": "#4f378a",
+                            "surface-container": "#211f24",
+                            "on-error-container": "#ffdad6",
+                            "surface-variant": "#36343a",
+                            "secondary-fixed-dim": "#cdc0e9",
+                            "surface-tint": "#cfbcff",
+                            "primary": "#cfbcff",
+                            "on-error": "#690005",
+                            "on-tertiary-fixed-variant": "#594400",
+                            "tertiary-fixed": "#ffdf93",
+                            "secondary-fixed": "#e9ddff",
+                            "tertiary-container": "#c9a74d",
+                            "surface-container-low": "#1d1b20",
+                            "surface-container-highest": "#36343a",
+                            "on-secondary-fixed-variant": "#4b4263",
+                            "error": "#ffb4ab",
+                            "surface-container-high": "#2b292f",
+                            "surface": "#141218",
+                            "on-tertiary": "#3e2e00",
+                            "outline": "#948e9c",
+                            "primary-fixed-dim": "#cfbcff",
+                            "on-secondary": "#342b4b"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "gutter": "24px",
+                            "sidebar-width-expanded": "260px",
+                            "sidebar-width-collapsed": "72px",
+                            "container-margin-mobile": "16px",
+                            "unit": "8px",
+                            "container-margin-desktop": "32px"
+                        },
+                        "fontFamily": {
+                            "headline-md": ["Inter"],
+                            "headline-lg-mobile": ["Inter"],
+                            "label-sm": ["JetBrains Mono"],
+                            "body-sm": ["Inter"],
+                            "display-lg": ["Inter"],
+                            "label-md": ["JetBrains Mono"],
+                            "body-md": ["Inter"],
+                            "body-lg": ["Inter"],
+                            "headline-lg": ["Inter"]
+                        },
+                        "fontSize": {
+                            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                            "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                        }
+                    }
+                }
+            }
+    </script>
+    <style>
+            body {
+                background-color: #0F172A;
+            }
+
+            .admin-gradient {
+                background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%);
+            }
+
+            .admin-accent {
+                color: #10B981;
+            }
+
+            .admin-accent-border {
+                border-color: rgba(16, 185, 129, 0.5);
+            }
+
+            .glass-panel {
+                background: rgba(30, 41, 59, 0.7);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255,255,255,0.05);
+            }
+
+            <style >
+                :root {
+                    --sidebar-width-collapsed: 72px;
+                    --sidebar-width-expanded: 260px;
+                }
+        </style>
+    </style>
+</head>
