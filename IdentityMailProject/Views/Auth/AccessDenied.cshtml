@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Hesap Pasif";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+@await Component.InvokeAsync("_UserLayoutHead")
+<body class="min-h-screen bg-[#0F172A] flex items-center justify-center">
+
+    <div class="flex flex-col items-center gap-6 max-w-md w-full mx-auto px-6">
+
+        <div class="w-24 h-24 rounded-full bg-error/10 border border-error/30 shadow-[0_0_40px_rgba(239,68,68,0.2)] flex items-center justify-center">
+            <span class="material-symbols-outlined text-error" style="font-size: 48px; font-variation-settings: 'FILL' 1;">block</span>
+        </div>
+
+        <div class="text-center space-y-2">
+            <h1 class="font-display-md text-display-md text-error">Erişim Reddedildi</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+                Bu sayfaya erişim yetkiniz bulunmuyor.
+            </p>
+        </div>
+
+        <div class="w-full glass-panel rounded-xl p-4 border border-error/20 bg-error/5 flex items-start gap-3">
+            <span class="material-symbols-outlined text-error shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">info</span>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Bu sayfaya erişmek için gerekli role sahip değilsiniz.
+            </p>
+        </div>
+        <a href="/Auth/Login" class="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-error/10 text-error border border-error/30 hover:bg-error/20 transition-colors font-label-md text-label-md">
+            <span class="material-symbols-outlined text-sm">arrow_back</span>
+
+        </a>
+
+    </div>
+
+</body>
+</html>

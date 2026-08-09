@@ -2,12 +2,14 @@
 using IdentityMailProject.Context;
 using IdentityMailProject.DTOs.UserMessageDtos;
 using IdentityMailProject.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace IdentityMailProject.Controllers
 {
+    [Authorize]
     public class DraftMailController(AppDbContext _context, UserManager<AppUser> _userManager, IMapper _mapper) : Controller
     {
         [HttpGet]

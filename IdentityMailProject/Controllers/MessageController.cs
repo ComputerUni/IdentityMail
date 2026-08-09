@@ -82,7 +82,7 @@ namespace IdentityMailProject.Controllers
             message.IsRead = true;
             await _context.SaveChangesAsync();
 
-            var replies = await _context.UserMessages.Include(x => x.Sender).Where(x => x.ParentMessageId == id).ToListAsync();
+            var replies = await _context.UserMessages.Include(x => x.Sender).Where(x => x.ParentMessageId == id && !x.IsHidden).ToListAsync();
             foreach(var reply in replies)
             {
                 reply.IsRead = true;

@@ -156,6 +156,39 @@ namespace IdentityMailProject.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("IdentityMailProject.Entities.Report", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MessageId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ReportedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MessageId");
+
+                    b.HasIndex("ReportedByUserId");
+
+                    b.ToTable("Reports");
+                });
+
             modelBuilder.Entity("IdentityMailProject.Entities.UserMessage", b =>
                 {
                     b.Property<int>("Id")
@@ -172,6 +205,9 @@ namespace IdentityMailProject.Migrations
                         .HasColumnType("int");
 
                     b.Property<bool>("IsDraft")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsHidden")
                         .HasColumnType("bit");
 
                     b.Property<bool>("IsImportant")
@@ -325,6 +361,25 @@ namespace IdentityMailProject.Migrations
                         .HasForeignKey("AppUserId");
 
                     b.Navigation("AppUser");
+                });
+
+            modelBuilder.Entity("IdentityMailProject.Entities.Report", b =>
+                {
+                    b.HasOne("IdentityMailProject.Entities.UserMessage", "Message")
+                        .WithMany()
+                        .HasForeignKey("MessageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("IdentityMailProject.Entities.AppUser", "ReportedByUser")
+                        .WithMany()
+                        .HasForeignKey("ReportedByUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Message");
+
+                    b.Navigation("ReportedByUser");
                 });
 
             modelBuilder.Entity("IdentityMailProject.Entities.UserMessage", b =>

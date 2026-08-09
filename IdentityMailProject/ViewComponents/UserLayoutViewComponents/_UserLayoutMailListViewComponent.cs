@@ -31,7 +31,7 @@ namespace IdentityMailProject.ViewComponents.UserLayoutViewComponents
             var page = int.TryParse(HttpContext.Request.Query["page"], out int p) ? p : 1;
 
             var user = await _userManager.FindByNameAsync(User.Identity.Name);
-            var messages = await _context.UserMessages.Include(x => x.Sender).Include(x => x.Category).Where(x => x.ReceiverId == user.Id && x.ReceiverDeleted == false && x.ParentMessageId == null).ToListAsync();
+            var messages = await _context.UserMessages.Include(x => x.Sender).Include(x => x.Category).Where(x => x.ReceiverId == user.Id && x.ReceiverDeleted == false && x.ParentMessageId == null && !x.IsHidden).ToListAsync();
 
             if (isRead.HasValue)
             {

@@ -1,83 +1,55 @@
-﻿@model List<UserMessage>
+﻿@model ChartsAndRecentViewModel
+
+@{
+    var maxCount = Model.SentCounts.Max() == 0 ? 1 : Model.SentCounts.Max();
+}
 
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-    <!-- Message Activity Chart (Abstract Representation) -->
     <div class="lg:col-span-8 glass-panel rounded-xl p-6 flex flex-col">
         <div class="flex justify-between items-center mb-6">
-            <h3 class="font-headline-md text-headline-md text-on-surface">Message Volume</h3>
-            <div class="bg-surface-container-high rounded-lg p-1 flex">
-                <button class="px-3 py-1 text-label-sm font-label-sm rounded-md bg-surface-variant text-on-surface">7 Days</button>
-                <button class="px-3 py-1 text-label-sm font-label-sm rounded-md text-on-surface-variant hover:text-on-surface">30 Days</button>
-            </div>
+            <h3 class="font-headline-md text-headline-md text-on-surface">Mesaj Aktivitesi</h3>
         </div>
-        <!-- Faux Chart Area -->
         <div class="flex-1 min-h-[250px] chart-grid relative flex items-end justify-between pt-10 pb-4 px-2">
-            <!-- Y-axis labels -->
             <div class="absolute left-0 top-0 h-full flex flex-col justify-between text-[10px] text-on-surface-variant/50 font-label-sm pb-8">
-                <span class="">100</span><span class="">75</span><span class="">50</span><span class="">25</span><span class="">0</span>
+                <span>@maxCount</span>
+                <span>@(maxCount * 3 / 4)</span>
+                <span>@(maxCount / 2)</span>
+                <span>@(maxCount / 4)</span>
+                <span>0</span>
             </div>
-            <!-- Chart Bars & Data Points -->
-            <!-- Mon -->
-            <div class="w-8 flex flex-col items-center justify-end h-full gap-2 group">
-                <div class="w-2 bg-primary/80 rounded-t-sm relative group-hover:bg-primary transition-colors" style="height: 40%;">
-                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">42</div>
+
+            @for (int i = 0; i < Model.DayLabels.Count; i++)
+            {
+                var count = Model.SentCounts[i];
+                var heightPercent = (int)((double)count / maxCount * 100);
+                var isMax = count == Model.SentCounts.Max();
+
+                <div class="w-8 flex flex-col items-center justify-end h-full gap-2 group relative">
+                    @if (isMax)
+                    {
+                        <div class="absolute bottom-6 w-full bg-primary/20 blur-xl" style="height: @heightPercent%"></div>
+                    }
+                    <div class="w-2 rounded-t-sm relative @(isMax ? "bg-primary shadow-[0_0_10px_rgba(207,188,255,0.8)]" : "bg-primary/60 group-hover:bg-primary transition-colors")"
+                         style="height: @heightPercent%;">
+                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                            @count
+                        </div>
+                    </div>
+                    <span class="text-[10px] @(isMax ? "text-primary font-bold" : "text-on-surface-variant") font-label-sm">
+                        @Model.DayLabels[i]
+                    </span>
                 </div>
-                <span class="text-[10px] text-on-surface-variant font-label-sm">Mon</span>
-            </div>
-            <!-- Tue -->
-            <div class="w-8 flex flex-col items-center justify-end h-full gap-2 group">
-                <div class="w-2 bg-primary/60 rounded-t-sm relative group-hover:bg-primary transition-colors" style="height: 65%;">
-                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">68</div>
-                </div>
-                <span class="text-[10px] text-on-surface-variant font-label-sm">Tue</span>
-            </div>
-            <!-- Wed -->
-            <div class="w-8 flex flex-col items-center justify-end h-full gap-2 group">
-                <div class="w-2 bg-primary/40 rounded-t-sm relative group-hover:bg-primary transition-colors" style="height: 30%;">
-                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">31</div>
-                </div>
-                <span class="text-[10px] text-on-surface-variant font-label-sm">Wed</span>
-            </div>
-            <!-- Thu (Peak) -->
-            <div class="w-8 flex flex-col items-center justify-end h-full gap-2 group relative">
-                <!-- Glow effect behind peak -->
-                <div class="absolute bottom-6 w-full h-[85%] bg-primary/20 blur-xl"></div>
-                <div class="w-2 bg-primary rounded-t-sm relative shadow-[0_0_10px_rgba(207,188,255,0.8)]" style="height: 85%;">
-                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">94</div>
-                </div>
-                <span class="text-[10px] text-primary font-label-sm font-bold">Thu</span>
-            </div>
-            <!-- Fri -->
-            <div class="w-8 flex flex-col items-center justify-end h-full gap-2 group">
-                <div class="w-2 bg-primary/70 rounded-t-sm relative group-hover:bg-primary transition-colors" style="height: 55%;">
-                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">57</div>
-                </div>
-                <span class="text-[10px] text-on-surface-variant font-label-sm">Fri</span>
-            </div>
-            <!-- Sat -->
-            <div class="w-8 flex flex-col items-center justify-end h-full gap-2 group">
-                <div class="w-2 bg-primary/30 rounded-t-sm relative group-hover:bg-primary transition-colors" style="height: 15%;">
-                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">12</div>
-                </div>
-                <span class="text-[10px] text-on-surface-variant font-label-sm">Sat</span>
-            </div>
-            <!-- Sun -->
-            <div class="w-8 flex flex-col items-center justify-end h-full gap-2 group">
-                <div class="w-2 bg-primary/40 rounded-t-sm relative group-hover:bg-primary transition-colors" style="height: 25%;">
-                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">26</div>
-                </div>
-                <span class="text-[10px] text-on-surface-variant font-label-sm">Sun</span>
-            </div>
+            }
         </div>
     </div>
-    <!-- Recent Conversations -->
+
     <div class="lg:col-span-4 glass-panel rounded-xl p-6 flex flex-col">
         <div class="flex justify-between items-center mb-6">
             <h3 class="font-headline-md text-headline-md text-on-surface">Gönderilenler</h3>
-            <a href="/Message/ReceiveMailList/" class="text-primary hover:text-primary-fixed-dim text-label-sm font-label-sm transition-colors">Hepsini Gör</a>
+            <a href="/Message/SentMailList/" class="text-primary hover:text-primary-fixed-dim text-label-sm font-label-sm transition-colors">Hepsini Gör</a>
         </div>
         <div class="flex-1 space-y-4 overflow-y-auto pr-2">
-            @foreach (var message in Model)
+            @foreach (var message in Model.RecentMessages)
             {
                 <div class="flex items-start gap-3 p-3 rounded-lg hover:bg-surface-container-high/50 cursor-pointer transition-colors">
                     <div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs border border-primary/30 shrink-0">
@@ -91,7 +63,6 @@
                         <p class="font-body-sm text-body-sm text-on-surface-variant truncate">@message.Subject</p>
                     </div>
                 </div>
-
             }
         </div>
     </div>

@@ -12,7 +12,14 @@ namespace IdentityMailProject.ViewComponents.AdminLayoutViewComponents
         public async Task<IViewComponentResult> InvokeAsync()
         {
             var users = await _userManager.Users.ToListAsync();
-            var usersDto = _mapper.Map<List<AdminUserListDto>>(users);
+            var usersDto = new List<AdminUserListDto>();
+            foreach(var user in users)
+            {
+                var dto = _mapper.Map<AdminUserListDto>(user);
+                dto.Role = (await _userManager.GetRolesAsync(user)).ToList();
+                usersDto.Add(dto);
+            }
+
             return View(usersDto);
         }
     }

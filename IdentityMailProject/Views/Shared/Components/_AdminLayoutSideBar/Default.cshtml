@@ -2,8 +2,8 @@
     <div class="flex items-center space-x-3 mb-8 px-2 w-full">
         <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#10B981] to-[#06B6D4] flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.4)] shrink-0"><span class="material-symbols-outlined text-background text-sm" style="font-variation-settings: &quot;FILL&quot; 1;">rocket_launch</span></div>
         <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 invisible group-hover:visible">
-            <h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary whitespace-nowrap">OmniMessage</h1>
-            <p class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">System Interface</p>
+            <h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary whitespace-nowrap">Meridian</h1>
+            <p class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">Admin Arayüzü</p>
         </div>
     </div>
     <div class="flex-1 overflow-y-auto custom-scrollbar space-y-1">
@@ -15,17 +15,21 @@
             <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">manage_accounts</span>
             <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Kullanıcı Yönetimi</span>
         </a>
-        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="#">
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item opacity-100" href="/Admin/Reports">
             <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">flag</span>
             <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Şikayetler</span>
         </a>
     </div>
     <div class="mt-auto pt-6 border-t border-outline-variant/15 space-y-1">
-        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item" href="/Message/Index">
-            <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">mail</span>
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Mesajlaşma</span>
-        </a>
-        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item" href="#">
+        @if (User.IsInRole("User"))
+        {
+            <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item" href="/Message/Index">
+                <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">mail</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Mesajlaşma</span>
+            </a>
+        }
+
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-white/10 transition-colors font-label-md text-label-md group/item" href="/Profile/Index">
             <span class="material-symbols-outlined group-hover/item:text-on-surface transition-colors duration-200 shrink-0">settings</span>
             <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden group-hover:block">Ayarlar</span>
         </a>

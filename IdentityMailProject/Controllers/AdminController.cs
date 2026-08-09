@@ -38,5 +38,20 @@ namespace IdentityMailProject.Controllers
             await _userManager.SetLockoutEndDateAsync(user, DateTimeOffset.MaxValue);
             return RedirectToAction("Users");
         }
+
+        [HttpPost]
+        public async Task<IActionResult> AssignRole(string userId, string role)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            var roles = await _userManager.GetRolesAsync(user);
+            await _userManager.RemoveFromRolesAsync(user, roles);
+            await _userManager.AddToRoleAsync(user, role);
+            return RedirectToAction("Users");
+        }
+
+        public IActionResult Reports()
+        {
+            return View();
+        }
     }
 }

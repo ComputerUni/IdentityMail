@@ -19,12 +19,18 @@
         </div>
         <h3 class="font-headline-md text-headline-md text-on-surface">@Model.FirstName @Model.LastName</h3>
         <div class="w-full flex gap-2 justify-center mt-4">
-            <span class="px-3 py-1 bg-[#164e63] text-[#67e8f9] rounded-full font-label-sm text-label-sm border border-[#0891b2]/30 flex items-center gap-1">
-                <span class="material-symbols-outlined text-[14px]">shield_person</span> Admin
-            </span>
-            <span class="px-3 py-1 bg-surface-container-high text-on-surface rounded-full font-label-sm text-label-sm border border-outline-variant/30">
-                Active
-            </span>
+            @if (User.IsInRole("Admin"))
+            {
+                <span class="px-3 py-1 bg-[#164e63] text-[#67e8f9] rounded-full font-label-sm text-label-sm border border-[#0891b2]/30 flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">shield_person</span> Admin
+                </span>
+            }
+            else
+            {
+                <span class="px-3 py-1 bg-surface-container-high text-on-surface rounded-full font-label-sm text-label-sm border border-outline-variant/30 flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">person</span> User
+                </span>
+            }
         </div>
     </div>
 </div>

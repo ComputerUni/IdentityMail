@@ -30,5 +30,6 @@ namespace IdentityMailProject.Context
 
         public DbSet<UserMessage> UserMessages { get; set; }
         public DbSet<Category> Categories { get; set; }
+        public DbSet<Report> Reports { get; set; }
     }
 }

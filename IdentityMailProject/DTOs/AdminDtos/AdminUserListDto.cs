@@ -9,5 +9,6 @@
         public string? ProfileImageUrl { get; set; }
         public string UserName { get; set; }
         public bool IsLocked { get; set; }
+        public List<string> Role { get; set; }
     }
 }

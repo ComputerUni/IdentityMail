@@ -19,5 +19,6 @@
         public Category? Category { get; set; }   
         public int? ParentMessageId { get; set; }
         public UserMessage? ParentMessage { get; set; }
+        public bool IsHidden { get; set; }
     }
 }

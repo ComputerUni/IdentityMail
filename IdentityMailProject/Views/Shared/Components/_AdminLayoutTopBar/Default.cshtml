@@ -1,25 +1,26 @@
-﻿<header class="fixed top-0 left-0 md:left-[var(--sidebar-width-collapsed)] right-0 z-40 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-outline-variant/15 flex justify-between items-center h-16 px-gutter transition-all duration-300 bg-[#0F172A]/80">
+﻿@model AppUser
+
+<header class="fixed top-0 left-0 md:left-[var(--sidebar-width-collapsed)] right-0 z-40 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-outline-variant/15 flex justify-between items-center h-16 px-gutter transition-all duration-300 bg-[#0F172A]/80">
     <div class="flex items-center gap-3">
         <button class="md:hidden text-on-surface-variant hover:text-on-surface" onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full')">
             <span class="material-symbols-outlined">menu</span>
         </button>
-        <!-- Search placeholder -->
-        <div class="relative hidden md:flex items-center">
-            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-opacity-50">search</span>
-            <input class="bg-[#0F172A] border border-outline-variant/30 text-on-surface rounded-full py-2 pl-10 pr-4 text-body-sm focus:outline-none focus:border-[#10B981] focus:ring-1 focus:ring-[#10B981]/50 w-64 transition-all glass-panel dark:bg-surface-container-low" placeholder="Search system..." type="text">
-        </div>
+        
     </div>
-    <div class="flex items-center space-x-6">
-        <button class="text-on-surface-variant hover:text-primary transition-colors duration-200 relative group">
-            <span class="material-symbols-outlined">notifications</span>
-            <span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-error ring-2 ring-surface"></span>
-            <div class="absolute top-full right-0 mt-2 w-64 glass-panel rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden border border-outline-variant/20">
-                <div class="p-3 border-b border-outline-variant/20"><span class="font-label-md text-label-md">System Alerts</span></div>
-                <div class="p-3 text-body-sm text-on-surface-variant hover:bg-white/5 cursor-pointer">High server load detected in eu-west-1.</div>
+    <div class="flex items-center space-x-3 cursor-pointer">
+        @if (!string.IsNullOrEmpty(Model?.ProfileImageUrl))
+        {
+            <img class="w-8 h-8 rounded-full border border-[#10B981] shadow-[0_0_10px_rgba(16,185,129,0.3)] object-cover" src="@Model.ProfileImageUrl">
+        }
+        else
+        {
+            <div class="w-8 h-8 rounded-full border border-[#10B981] bg-primary/20 text-primary flex items-center justify-center font-bold text-xs">
+                @Model?.FirstName?.Substring(0, 1)
             </div>
-        </button>
-        <div class="flex items-center space-x-3 cursor-pointer">
-            <img alt="User Profile" class="w-8 h-8 rounded-full border border-[#10B981] shadow-[0_0_10px_rgba(16,185,129,0.3)] object-cover" data-alt="A professional headshot of a system administrator in a high-tech environment. Cool blue and teal lighting highlights their face. Modern server racks are faintly visible in the deeply blurred background, emphasizing technical expertise and a glassmorphic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWjDw4lu8Tk2JPhQysAct6vR6D7cDgQbs1VuDh4tYjJnXLheuSe75mnJ4Irqs6AQvnE25l_5-s153PBgjZdJKQwGU-e42_PWBM7QqnPnlTkvzXTwHwdP8B6UwetwUPuIPMqYV4KyFKRKQjrkGSDFQvJ5lIqN1WKYc1OIOQCQdcfRidyWXlUaFB5TN59kHKV7sdUXj8RJ4ymdjPIfBwvd76O-b7SA82uNLS4twgf6e2bLH2Ka7odWA9">
+        }
+        <div class="hidden md:block">
+            <p class="font-label-md text-label-md text-on-surface leading-none">@Model?.FirstName @Model?.LastName</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">@Model?.UserName</p>
         </div>
     </div>
 </header>

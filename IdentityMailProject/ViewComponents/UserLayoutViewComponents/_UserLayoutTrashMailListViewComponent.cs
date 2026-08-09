@@ -29,7 +29,7 @@ namespace IdentityMailProject.ViewComponents.UserLayoutViewComponents
 
             var page = int.TryParse(HttpContext.Request.Query["page"], out int p) ? p : 1;
 
-            var trash = await _context.UserMessages.Include(x => x.Sender).Include(x => x.Receiver).Where(x => (x.ReceiverId == user.Id && x.ReceiverDeleted == true || x.SenderId == user.Id && x.SenderDeleted == true)).ToListAsync();
+            var trash = await _context.UserMessages.Include(x => x.Sender).Include(x => x.Receiver).Where(x => (x.ReceiverId == user.Id && x.ReceiverDeleted == true || x.SenderId == user.Id && x.SenderDeleted == true) && !x.IsHidden).ToListAsync();
 
             trash = sortOrder == "asc" ? trash.OrderBy(x => x.SendDate).ToList() : trash.OrderByDescending(x => x.SendDate).ToList();
 
@@ -52,7 +52,6 @@ namespace IdentityMailProject.ViewComponents.UserLayoutViewComponents
             {
                 trash = trash.Where(x => x.SendDate <= endDate).ToList();
             }
-
 
             return View(trash.ToPagedList(page,8));
         }

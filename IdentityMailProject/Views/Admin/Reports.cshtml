@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html class="dark" lang="en" style="">
+
+@await Component.InvokeAsync("_AdminLayoutHead")
+
+<body class="text-on-background font-body-md overflow-x-hidden min-h-screen">
+
+    @await Component.InvokeAsync("_AdminLayoutTopBar")
+
+    @await Component.InvokeAsync("_AdminLayoutSideBar")
+
+    <main class="pt-16 md:ml-[var(--sidebar-width-collapsed)] min-h-screen p-container-margin-desktop transition-all duration-300 bg-[#0F172A] bg-background">
+        <div class="max-w-7xl mx-auto space-y-8">
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="font-display-lg text-display-lg text-on-surface mb-1">Şikayetler</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant">Anlık gelen şikayetlerinizi buradan yönetin.</p>
+                </div>
+          
+            </div>
+
+            @await Component.InvokeAsync("_AdminLayoutReports")
+
+        </div>
+    </main>
+
+</body>
+</html>

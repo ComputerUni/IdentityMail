@@ -1,10 +1,12 @@
 ﻿using IdentityMailProject.Context;
 using IdentityMailProject.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IdentityMailProject.Controllers
 {
+    [Authorize]
     public class CategoryController(AppDbContext _context, UserManager<AppUser> _userManager) : Controller
     {
         public IActionResult Index()

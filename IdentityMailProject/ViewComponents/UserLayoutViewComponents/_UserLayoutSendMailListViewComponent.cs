@@ -23,7 +23,7 @@ namespace IdentityMailProject.ViewComponents.UserLayoutViewComponents
 
             DateTime? endDate = DateTime.TryParse(HttpContext.Request.Query["endDate"], out DateTime eDate) ? eDate : null;
 
-            var receiveMail = await _context.UserMessages.Include(x => x.Receiver).Include(x => x.Category).Where(x => x.SenderId == user.Id && x.SenderDeleted == false && x.ParentMessageId == null).ToListAsync();
+            var receiveMail = await _context.UserMessages.Include(x => x.Receiver).Include(x => x.Category).Where(x => x.SenderId == user.Id && x.SenderDeleted == false && x.ParentMessageId == null && !x.IsHidden).ToListAsync();
 
             receiveMail = sortOrder == "asc" ? receiveMail.OrderBy(x => x.SendDate).ToList() : receiveMail.OrderByDescending(x => x.SendDate).ToList();
 

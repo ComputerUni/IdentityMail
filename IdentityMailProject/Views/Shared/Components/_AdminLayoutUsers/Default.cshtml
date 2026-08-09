@@ -38,6 +38,33 @@
                 </button>
             </form>
 
+            <div class="flex flex-wrap gap-1 justify-center mb-2">
+                @foreach (var role in user.Role)
+                {
+                    <span class="px-2 py-0.5 rounded-full text-xs font-medium
+                        @(role == "Admin"
+                            ? "bg-[#06B6D4]/10 text-[#06B6D4] border border-[#06B6D4]/30"
+                            : "bg-white/10 text-on-surface-variant border border-white/10")">
+                        @role
+                    </span>
+                }
+            </div>
+
+            <form method="post" asp-action="AssignRole" asp-controller="Admin">
+                <input type="hidden" name="userId" value="@user.Id" />
+                <select name="role" class="bg-white/10 text-on-surface-variant border border-white/10 rounded-lg px-3 py-1.5 text-sm">
+                    <option value="">Kullanıcı Tipini Seçiniz</option>
+                    <option value="Admin" selected="@(user.Role.Contains("Admin") ? "selected" : null)">Admin</option>
+                    <option value="User" selected="@(user.Role.Contains("User") ? "selected" : null)">User</option>
+                </select>
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/30 hover:bg-[#10B981]/20 transition-colors text-sm">
+                    Ata
+                </button>
+
+            </form>
+
+           
+
         </div>
     }
 </div>

@@ -1,8 +1,10 @@
 ﻿using IdentityMailProject.Context;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IdentityMailProject.Controllers
 {
+    [Authorize]
     public class ImportantMailController(AppDbContext _context) : Controller
     {
 

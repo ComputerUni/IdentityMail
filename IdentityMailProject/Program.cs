@@ -30,6 +30,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Auth/Login";
     options.LogoutPath = "/Auth/Logout";
     options.Cookie.Name = "IdentityMailCookie";
+    options.AccessDeniedPath = "/Auth/AccessDenied";
 });
 
 builder.Services.AddSession(options =>

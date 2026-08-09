@@ -42,6 +42,7 @@ namespace IdentityMailProject.Controllers
                 return View(registerDto);
             }
 
+            await _userManager.AddToRoleAsync(user, "User");
             return RedirectToAction("Login");
 
         }
@@ -86,6 +87,7 @@ namespace IdentityMailProject.Controllers
             }
         }
 
+        [Authorize]
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
@@ -94,6 +96,12 @@ namespace IdentityMailProject.Controllers
 
         [AllowAnonymous]
         public IActionResult AccountLocked()
+        {
+            return View();
+        }
+
+        [AllowAnonymous]
+        public IActionResult AccessDenied()
         {
             return View();
         }
