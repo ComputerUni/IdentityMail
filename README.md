@@ -4,17 +4,16 @@
 
 ## 📋 İçindekiler
 
-- [Proje Özellikleri](#proje-özellikleri)
-- [Teknoloji Stack](#teknoloji-stack)
-- [Sistem Mimarisi](#sistem-mimarisi)
-- [Veritabanı Şeması](#veritabanı-şeması)
-- [Kurulum ve Çalıştırma](#kurulum-ve-çalıştırma)
-- [Kullanıcı Arayüzü ve Kontroller](#kullanıcı-arayüzü-ve-kontroller)
-- [API Endpointları](#api-endpointları)
-- [Kimlik Doğrulama ve Yetkilendirme](#kimlik-doğrulama-ve-yetkilendirme)
-- [Dosya Yapısı](#dosya-yapısı)
-- [Önemli Özellikler](#önemli-özellikler)
-
+- [Proje Özellikleri](#-proje-özellikleri)
+- [Teknoloji Stack](#-teknoloji-stack)
+- [Sistem Mimarisi](#-sistem-mimarisi)
+- [Veritabanı Şeması](#-veritabanı-şeması)
+- [Kurulum ve Çalıştırma](#-kurulum-ve-çalıştırma)
+- [Kullanıcı Arayüzü ve Kontroller](#-kullanıcı-arayüzü-ve-kontroller)
+- [API Endpointları](#-api-endpointları)
+- [Kimlik Doğrulama ve Yetkilendirme](#-kimlik-doğrulama-ve-yetkilendirme)
+- [Dosya Yapısı](#-dosya-yapısı)
+- [Önemli Özellikler](#-önemli-özellikler)
 ---
 
 ## 🎯 Proje Özellikleri
