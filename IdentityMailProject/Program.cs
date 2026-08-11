@@ -1,6 +1,8 @@
 using IdentityMailProject.Context;
 using IdentityMailProject.CustomValidation;
 using IdentityMailProject.Entities;
+using IdentityMailProject.Services;
+using IdentityMailProject.Settings;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
@@ -22,7 +24,8 @@ builder.Services.AddIdentity<AppUser, AppRole>(options =>
     options.Lockout.AllowedForNewUsers = true;
 
 }).AddEntityFrameworkStores<AppDbContext>()
-.AddErrorDescriber<CustomErrorDescriber>();
+.AddErrorDescriber<CustomErrorDescriber>()
+.AddDefaultTokenProviders();
 
 
 builder.Services.ConfigureApplicationCookie(options =>
@@ -39,6 +42,10 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
+
+builder.Services.Configure<MailSettings>(
+    builder.Configuration.GetSection("MailSettings"));
+builder.Services.AddScoped<IMailService, MailService>();
 
 
 builder.Services.AddControllersWithViews();

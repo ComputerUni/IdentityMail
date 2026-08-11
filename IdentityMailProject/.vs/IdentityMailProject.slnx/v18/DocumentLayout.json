@@ -3,8 +3,52 @@
   "WorkspaceRootPath": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\views\\auth\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:views\\auth\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\services\\mailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:services\\mailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\settings\\mailsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:settings\\mailsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\dtos\\authdtos\\resetpassworddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:dtos\\authdtos\\resetpassworddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\services\\imailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:services\\imailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\views\\auth\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:views\\auth\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|c:\\users\\burhan\\desktop\\identity\\identitymailproject\\entities\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8845EBA1-BCB0-4C41-7E61-D3A557F67EE3}|IdentityMailProject.csproj|solutionrelative:entities\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,7 +58,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 743,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 13,
           "Children": [
             {
               "$type": "Bookmark",
@@ -34,15 +78,164 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-11T20:34:37.464Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ResetPassword.cshtml",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Auth\\ResetPassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\Auth\\ResetPassword.cshtml",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Auth\\ResetPassword.cshtml",
+              "RelativeToolTip": "Views\\Auth\\ResetPassword.cshtml",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAAAIoAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-11T20:33:12.738Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ResetPasswordDto.cs",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\DTOs\\AuthDtos\\ResetPasswordDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\AuthDtos\\ResetPasswordDto.cs",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\DTOs\\AuthDtos\\ResetPasswordDto.cs",
+              "RelativeToolTip": "DTOs\\AuthDtos\\ResetPasswordDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T20:21:43.368Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAIwBMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T19:32:14.482Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MailService.cs",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Services\\MailService.cs",
+              "RelativeDocumentMoniker": "Services\\MailService.cs",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Services\\MailService.cs",
+              "RelativeToolTip": "Services\\MailService.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwC0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T19:32:07.506Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IMailService.cs",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Services\\IMailService.cs",
+              "RelativeDocumentMoniker": "Services\\IMailService.cs",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Services\\IMailService.cs",
+              "RelativeToolTip": "Services\\IMailService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T19:31:44.249Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MailSettings.cs",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Settings\\MailSettings.cs",
+              "RelativeDocumentMoniker": "Settings\\MailSettings.cs",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Settings\\MailSettings.cs",
+              "RelativeToolTip": "Settings\\MailSettings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T19:31:13.449Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-08-11T18:16:50.801Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ForgotPassword.cshtml",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Auth\\ForgotPassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\Auth\\ForgotPassword.cshtml",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Auth\\ForgotPassword.cshtml",
+              "RelativeToolTip": "Views\\Auth\\ForgotPassword.cshtml",
+              "ViewState": "AgIAAJ0AAAAAAAAAAAAIwMgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-11T18:13:47.705Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Controllers\\AuthController.cs",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAgwL4AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T18:13:23.532Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "Login.cshtml",
               "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Auth\\Login.cshtml",
               "RelativeDocumentMoniker": "Views\\Auth\\Login.cshtml",
               "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Views\\Auth\\Login.cshtml",
               "RelativeToolTip": "Views\\Auth\\Login.cshtml",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAswDEAAAA4AAAAAAAAAA==",
+              "ViewState": "AgIAAKQAAAAAAAAAAAAAANwAAABrAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-08-09T18:30:21.259Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 743,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "AppUser.cs",
+              "DocumentMoniker": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Entities\\AppUser.cs",
+              "RelativeDocumentMoniker": "Entities\\AppUser.cs",
+              "ToolTip": "C:\\Users\\BURHAN\\Desktop\\Identity\\IdentityMailProject\\Entities\\AppUser.cs",
+              "RelativeToolTip": "Entities\\AppUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T19:27:27.094Z",
               "EditorCaption": ""
             }
           ]

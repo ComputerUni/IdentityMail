@@ -1,12 +1,14 @@
-﻿using IdentityMailProject.DTOs.UserDtos;
+﻿using IdentityMailProject.DTOs.AuthDtos;
+using IdentityMailProject.DTOs.UserDtos;
 using IdentityMailProject.Entities;
+using IdentityMailProject.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IdentityMailProject.Controllers
 {
-    public class AuthController(UserManager<AppUser> _userManager, SignInManager<AppUser> _signInManager) : Controller
+    public class AuthController(UserManager<AppUser> _userManager, SignInManager<AppUser> _signInManager, IMailService _mailService) : Controller
     {
         public IActionResult Register()
         {
@@ -43,6 +45,15 @@ namespace IdentityMailProject.Controllers
             }
 
             await _userManager.AddToRoleAsync(user, "User");
+
+            var token = Guid.NewGuid().ToString();
+            user.EmailConfirmToken = token;
+            await _userManager.UpdateAsync(user);
+
+            var link = Url.Action("ConfirmEmail", "Auth", new { token = token, email = user.Email }, Request.Scheme);
+
+            await _mailService.SendEmailConfirmationAsync(user.Email, link);
+
             return RedirectToAction("Login");
 
         }
@@ -68,6 +79,12 @@ namespace IdentityMailProject.Controllers
                 return RedirectToAction("AccountLocked", "Auth");
             }
 
+            if(!user.IsEmailConfirmed)
+            {
+                ModelState.AddModelError(string.Empty, "Lütfen e-posta adresinizi doğrulayın.");
+                return View(loginDto);
+            }
+
 
             var result = await _signInManager.PasswordSignInAsync(user, loginDto.Password, false, false);
 
@@ -87,6 +104,101 @@ namespace IdentityMailProject.Controllers
             }
         }
 
+        [HttpGet]
+        public async Task<IActionResult> ConfirmEmail(string token, string email)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+
+            if(user == null || user.EmailConfirmToken != token)
+            {
+                return RedirectToAction("Login");
+            }
+
+            user.IsEmailConfirmed = true;
+            user.EmailConfirmToken = null;
+            await _userManager.UpdateAsync(user);
+
+            return RedirectToAction("Login");
+        }
+
+        [HttpGet]
+        public IActionResult ForgotPassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ForgotPassword(string email)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+
+            if(user == null)
+            {
+                ModelState.AddModelError(string.Empty, "Bu mail sistemde kayıtlı değil");
+                return View();
+            }
+
+            var token = Guid.NewGuid().ToString();
+            user.PasswordResetToken = token;
+            user.PasswordResetTokenExpiry = DateTime.UtcNow.AddHours(1);
+            await _userManager.UpdateAsync(user);
+
+            var link = Url.Action("ResetPassword", "Auth", new { token = token, email = user.Email }, Request.Scheme);
+            await _mailService.SendPasswordResetAsync(user.Email, link);
+
+            return RedirectToAction("Login");
+        }
+
+        [HttpGet]
+        public IActionResult ResetPassword(string token, string email)
+        {
+            var model = new ResetPasswordDto { Token = token, Email = email };
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ResetPassword(ResetPasswordDto resetPasswordDto)
+        {
+            var user = await _userManager.FindByEmailAsync(resetPasswordDto.Email);
+
+            if(user == null || user.PasswordResetToken != resetPasswordDto.Token)
+            {
+                ModelState.AddModelError(string.Empty, "Geçersiz işlem");
+                return View(resetPasswordDto);
+            }
+
+            if(user.PasswordResetTokenExpiry < DateTime.UtcNow)
+            {
+                ModelState.AddModelError(string.Empty, "Link süresi dolmuş");
+                return View(resetPasswordDto);
+            }
+
+            if(resetPasswordDto.NewPassword != resetPasswordDto.ConfirmPassword)
+            {
+                ModelState.AddModelError(string.Empty, "Şifreler birbiriyle uyumlu değil");
+                return View(resetPasswordDto);
+            }
+
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+            var result = await _userManager.ResetPasswordAsync(user, token, resetPasswordDto.NewPassword);
+
+            if(!result.Succeeded)
+            {
+                foreach(var error in result.Errors)
+                {
+                    ModelState.AddModelError(error.Code, error.Description);
+                }
+                return View(resetPasswordDto);
+            }
+
+            user.PasswordResetToken = null;
+            user.PasswordResetTokenExpiry = null;
+            await _userManager.UpdateAsync(user);
+
+            return RedirectToAction("Login");
+        }
+
+
         [Authorize]
         public async Task<IActionResult> Logout()
         {
@@ -105,6 +217,8 @@ namespace IdentityMailProject.Controllers
         {
             return View();
         }
+
+        
 
     }
 }

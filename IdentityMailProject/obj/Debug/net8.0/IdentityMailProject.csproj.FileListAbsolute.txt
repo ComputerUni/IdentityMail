@@ -11,7 +11,9 @@ C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\AutoMapper
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Azure.Core.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Azure.Identity.dll
+C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\BouncyCastle.Cryptography.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Humanizer.dll
+C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\MailKit.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.Internal.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
@@ -49,6 +51,7 @@ C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Microsoft.
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\MimeKit.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\Mono.TextTemplating.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\System.ClientModel.dll
 C:\Users\BURHAN\Desktop\Identity\IdentityMailProject\bin\Debug\net8.0\System.CodeDom.dll

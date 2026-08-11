@@ -9,5 +9,9 @@ namespace IdentityMailProject.Entities
         public string? ProfileImageUrl { get; set; }
         public List<UserMessage> SentMessages { get; set; }
         public List<UserMessage> ReceivedMessages { get; set; }
+        public string? EmailConfirmToken { get; set; }
+        public bool IsEmailConfirmed { get; set; }
+        public string? PasswordResetToken { get; set; }
+        public DateTime? PasswordResetTokenExpiry { get; set; }
     }
 }
