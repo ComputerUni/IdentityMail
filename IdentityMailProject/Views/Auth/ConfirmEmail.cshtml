@@ -1,0 +1,136 @@
+﻿@{
+    ViewData["Title"] = "E-posta Doğrulama";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>E-posta Doğrulandı - Meridian</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "surface-container-highest": "#323537",
+                            "background": "#101415",
+                            "on-surface": "#e0e3e5",
+                            "surface-bright": "#363a3b",
+                            "primary": "#bec6e0",
+                            "surface-container-high": "#272a2c",
+                            "secondary": "#d2bbff",
+                            "outline": "#909097",
+                            "on-surface-variant": "#c6c6cd",
+                            "secondary-container": "#6001d1",
+                            "surface-container-lowest": "#0b0f10",
+                            "surface-container-low": "#191c1e",
+                            "surface-variant": "#323537",
+                            "surface-dim": "#101415",
+                            "surface": "#101415",
+                            "primary-container": "#0f172a",
+                            "outline-variant": "#45464d",
+                            "surface-container": "#1d2022",
+                            "secondary-fixed": "#eaddff",
+                            "secondary-fixed-dim": "#d2bbff",
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "xl": "32px",
+                            "lg": "24px",
+                            "xs": "4px",
+                            "md": "16px",
+                            "sm": "8px",
+                        },
+                        "fontFamily": {
+                            "body-md": ["Inter"],
+                            "display": ["Inter"],
+                            "headline-sm": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "label-md": ["Inter"],
+                            "body-sm": ["Inter"],
+                        },
+                        "fontSize": {
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        }
+                    },
+                },
+            }
+    </script>
+    <style>
+            .glass-card {
+                background: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .btn-gradient {
+                background: linear-gradient(135deg, #6001d1 0%, #d2bbff 100%);
+                transition: all 0.3s ease;
+            }
+
+                .btn-gradient:hover {
+                    box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+                    transform: translateY(-1px);
+                }
+
+            .bg-organic {
+                background: radial-gradient(circle at top left, rgba(96, 1, 209, 0.15), transparent 40%), radial-gradient(circle at bottom right, rgba(210, 187, 255, 0.1), transparent 40%), #101415;
+            }
+    </style>
+</head>
+<body class="bg-organic min-h-screen flex items-center justify-center text-on-surface font-body-md relative overflow-hidden">
+
+    <!-- Background shapes -->
+    <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-secondary-container/10 blur-[100px] pointer-events-none"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-primary-container/20 blur-[120px] pointer-events-none"></div>
+
+    <main class="w-full max-w-md p-md relative z-10">
+        <div class="glass-card rounded-xl p-xl shadow-2xl flex flex-col gap-lg items-center text-center">
+
+            <!-- Icon Header -->
+            <div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center mx-auto mb-sm shadow-sm">
+                <span class="material-symbols-outlined text-[32px] text-secondary">mark_email_read</span>
+            </div>
+
+            <!-- Title & Description -->
+            <div class="w-full mb-sm">
+                <h1 class="font-display text-headline-lg text-primary tracking-tight mb-xs">E-postanız Doğrulandı!</h1>
+                <p class="font-body-sm text-on-surface-variant">
+                    Hesabınız başarıyla aktifleştirildi. Artık güvenle giriş yapabilirsiniz.
+                </p>
+            </div>
+
+            <!-- Action Button -->
+            <a href="/Auth/Login" class="btn-gradient w-full rounded-lg py-[12px] px-lg flex items-center justify-center gap-sm text-surface-container-lowest font-headline-sm text-sm no-underline">
+                <span>Giriş Yap</span>
+                <span class="material-symbols-outlined text-[20px]">login</span>
+            </a>
+
+            <!-- Footer -->
+            <div class="w-full text-center mt-md border-t border-white/5 pt-md">
+                <p class="font-body-sm text-on-surface-variant">
+                    Meridian Güvenli İletişim Platformu
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

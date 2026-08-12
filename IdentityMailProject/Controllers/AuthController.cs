@@ -107,18 +107,24 @@ namespace IdentityMailProject.Controllers
         [HttpGet]
         public async Task<IActionResult> ConfirmEmail(string token, string email)
         {
+            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(token))
+            {
+                return RedirectToAction("Login");
+            }
+
             var user = await _userManager.FindByEmailAsync(email);
 
             if(user == null || user.EmailConfirmToken != token)
             {
-                return RedirectToAction("Login");
+                TempData["Message"] = "Geçersiz veya süresi dolmuş doğrulama bağlantısı";
+                return View("ConfirmEmailError");
             }
 
             user.IsEmailConfirmed = true;
             user.EmailConfirmToken = null;
             await _userManager.UpdateAsync(user);
 
-            return RedirectToAction("Login");
+            return View();
         }
 
         [HttpGet]
